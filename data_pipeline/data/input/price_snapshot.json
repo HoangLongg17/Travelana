@@ -1,0 +1,571 @@
+{
+  "collected_at": "2026-12-01T10:53:24.798390+00:00",
+  "status": "candidates_only_not_seed_ready",
+  "note": "Review identity, dates, unit, conditions and reuse permission before import. No rating values fabricated. Declared hotel prices are not necessarily booking rates.",
+  "attraction_sources": [
+    {
+      "url": "https://cttdt.danangportal.gov.vn/vi/w/muc-thu-phi-tham-quan-cac-cong-trinh-van-hoa-thuoc-bao-tang-da-nang-va-bao-tang-dieu-khac-cham-da-nang",
+      "final_url": "https://cttdt.danangportal.gov.vn/vi/w/muc-thu-phi-tham-quan-cac-cong-trinh-van-hoa-thuoc-bao-tang-da-nang-va-bao-tang-dieu-khac-cham-da-nang",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "price_rows": [],
+      "fee_lines": [
+        "Về mức thu phí tham quan, đối với người Việt Nam và người nước ngoài (trừ các trường hợp được miễn phí), mức thu tại Bảo tàng Điêu khắc Chăm Đà Nẵng (số 01 Trưng Nữ Vương, phường Hải Châu, thành phố Đà Nẵng) là 60.000 đồng/người/lượt. Đối với công dân thường trú tại thành phố Đà Nẵng và sinh viên, học viên các trường đại học, cao đẳng, trung cấp, trường dạy nghề, mức thu là 20.000 đồng/người/lượt.",
+        "Tại Bảo tàng Đà Nẵng (số 31 Trần Phú, phường Hải Châu, thành phố Đà Nẵng), mức phí tham quan là 50.000 đồng/người/lượt đối với khách tham quan thông thường và 20.000 đồng/người/lượt đối với công dân thường trú tại Đà Nẵng cùng sinh viên, học viên các cơ sở đào tạo.",
+        "Đối với Bảo tàng Mỹ thuật Đà Nẵng (số 78 Lê Duẩn, phường Hải Châu, thành phố Đà Nẵng), mức thu được quy định là 40.000 đồng/người/lượt đối với khách tham quan thông thường và 20.000 đồng/người/lượt đối với công dân thường trú tại thành phố Đà Nẵng, sinh viên và học viên.",
+        "Tại Bảo tàng Đà Nẵng - Cơ sở 2 (số 281 Phan Bội Châu, phường Bàn Thạch, thành phố Đà Nẵng), mức thu là 20.000 đồng/người/lượt đối với khách tham quan thông thường và 10.000 đồng/người/lượt đối với công dân thường trú tại thành phố Đà Nẵng, sinh viên và học viên."
+      ]
+    },
+    {
+      "url": "https://cttdt.danangportal.gov.vn/en/web/dng/w/tu-10-8-ap-dung-muc-phi-tham-quan-20000-40000-dong-tai-cac-cong-trinh-van-hoa-tren-dia-ban-da-nang",
+      "final_url": "https://cttdt.danangportal.gov.vn/en/web/dng/w/tu-10-8-ap-dung-muc-phi-tham-quan-20000-40000-dong-tai-cac-cong-trinh-van-hoa-tren-dia-ban-da-nang",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "price_rows": [],
+      "fee_lines": [
+        "Sửa đổi, bổ sung khoản 2 Điều 2 như sau: Theo quy định mới, mức thu phí tham quan được áp dụng thống nhất đối với người Việt Nam và người nước ngoài. Cụ thể, phí tham quan Đô thị cổ Hội An là 20.000 đồng/người/công trình; Khu đền tháp Mỹ Sơn là 40.000 đồng/người/lượt; Tháp Chăm Bằng An, Tháp Chăm Chiên Đàn, Tháp Chăm Khương Mỹ và Bảo tàng Văn hóa Sa Huỳnh - Chămpa cùng có mức thu 20.000 đồng/người/lượt."
+      ]
+    },
+    {
+      "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/tu-ngay-10-8-phi-tham-quan-khu-di-tich-lich-su-van-hoa-rung-dua-bay-mau-30000-dong-nguoi-luot",
+      "final_url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/tu-ngay-10-8-phi-tham-quan-khu-di-tich-lich-su-van-hoa-rung-dua-bay-mau-30000-dong-nguoi-luot",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "price_rows": [],
+      "fee_lines": [
+        "UBND cấp xã nơi có Khu di tích lịch sử văn hóa rừng dừa Bảy Mẫu là tổ chức thu phí, với mức thu 30.000 đồng/người/lượt."
+      ]
+    }
+  ],
+  "hotel_sources": [
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-titan-da-nang",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-titan-da-nang",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "KHÁCH SẠN TITAN ĐÀ NẴNG"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Hạng phòng tiêu chuẩn ( Double)",
+          "-đồng/phòng/ngày(đêm)-",
+          "700,000 ₫"
+        ],
+        [
+          "",
+          "Hạng phòng SUP( double)",
+          "-đồng/phòng/ngày(đêm)-",
+          "800,000 ₫"
+        ],
+        [
+          "",
+          "Deluxe Triple",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,000,000 ₫"
+        ],
+        [
+          "",
+          "TITAN FAMILY",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,200,000 ₫"
+        ],
+        [
+          "",
+          "TITAN OCEAN APARTMENT",
+          "-đồng/phòng/ngày(đêm)-",
+          "500,000 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-crowne-plaza-danang",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-crowne-plaza-danang",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "KHÁCH SẠN CROWNE PLAZA DANANG"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Ocean Suite",
+          "-đồng/phòng/ngày(đêm)-",
+          "14,950,000 ₫"
+        ],
+        [
+          "",
+          "Executive Suite",
+          "-đồng/phòng/ngày(đêm)-",
+          "69,000,000 ₫"
+        ],
+        [
+          "",
+          "Presidential Suite",
+          "-đồng/phòng/ngày(đêm)-",
+          "138,000,000 ₫"
+        ],
+        [
+          "",
+          "Executive City",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,625,000 ₫"
+        ],
+        [
+          "",
+          "Premier City",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,800,000 ₫"
+        ],
+        [
+          "",
+          "Executive Garden",
+          "-đồng/phòng/ngày(đêm)-",
+          "4,125,000 ₫"
+        ],
+        [
+          "",
+          "Premier garden",
+          "-đồng/phòng/ngày(đêm)-",
+          "4,475,000 ₫"
+        ],
+        [
+          "",
+          "Executive Ocean",
+          "-đồng/phòng/ngày(đêm)-",
+          "4,600,000 ₫"
+        ],
+        [
+          "",
+          "Premier Ocean",
+          "-đồng/phòng/ngày(đêm)-",
+          "4,800,000 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-hoa-phong",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-hoa-phong",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "Khách sạn HOA PHONG"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Phòng Deluxe",
+          "-đồng/phòng/ngày(đêm)-",
+          "800,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe",
+          "-đồng/phòng/ngày(đêm)-",
+          "900,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "700,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "850,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,200,000 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-tre-xanh-ben-cang",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-tre-xanh-ben-cang",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "Khách Sạn Tre Xanh Bên Cảng"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Phòng Standard",
+          "-đồng/phòng/ngày(đêm)-",
+          "600,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Standard",
+          "-đồng/phòng/ngày(đêm)-",
+          "700,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Standard",
+          "-đồng/phòng/ngày(đêm)-",
+          "900,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "700,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "800,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,000,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe",
+          "-đồng/phòng/ngày(đêm)-",
+          "900,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,000,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,200,000 ₫"
+        ],
+        [
+          "",
+          "VIP(đơn)",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,200,000 ₫"
+        ],
+        [
+          "",
+          "VIP(đôi)",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,400,000 ₫"
+        ],
+        [
+          "",
+          "VIP(đôi)",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,600,000 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/olalani-resort-condotel",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/olalani-resort-condotel",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "Olalani Resort & Condotel"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Deluxe Sea View",
+          "-đồng/phòng/ngày(đêm)-",
+          "400,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe",
+          "-đồng/phòng/ngày(đêm)-",
+          "6,500,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe",
+          "-đồng/phòng/ngày(đêm)-",
+          "6,500,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Grand",
+          "-đồng/phòng/ngày(đêm)-",
+          "12,000,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Executive",
+          "-đồng/phòng/ngày(đêm)-",
+          "18,000,000 ₫"
+        ],
+        [
+          "",
+          "Excutive suites",
+          "-đồng/phòng/ngày(đêm)-",
+          "25,000,000 ₫"
+        ],
+        [
+          "",
+          "Apartment",
+          "-đồng/phòng/ngày(đêm)-",
+          "40,000,000 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/the-blossom-resort-da-nang",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/the-blossom-resort-da-nang",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "The Blossom Resort Da Nang"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Phòng Superior King - Garden view",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,657,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior King - Garden view & River view",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,657,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior King - Upper Garden & River view",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,742,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Delux twins - Garden & River view",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,861,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe King - Street view",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,572,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Premier King - Garden & River view",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,861,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe King - Garden view",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,657,500 ₫"
+        ],
+        [
+          "",
+          "Villa king - in room steam sauna",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,561,500 ₫"
+        ],
+        [
+          "",
+          "Villa twins - in room steam sauna",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,221,500 ₫"
+        ],
+        [
+          "",
+          "Villa executive - Garden view",
+          "-đồng/phòng/ngày(đêm)-",
+          "4,666,500 ₫"
+        ],
+        [
+          "",
+          "Vill King - Lake view",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,391,500 ₫"
+        ],
+        [
+          "",
+          "Villa 2 Bed room - River view",
+          "-đồng/phòng/ngày(đêm)-",
+          "4,241,500 ₫"
+        ],
+        [
+          "",
+          "Villa Suite - Garden view",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,986,500 ₫"
+        ],
+        [
+          "",
+          "Villa King - River view",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,646,500 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/eden-plaza-danang-hotel",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/eden-plaza-danang-hotel",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "EDEN PLAZA DANANG HOTEL"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Phòng Superior TWN",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,246,300 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior DBL",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,246,300 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe DBL",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,472,900 ₫"
+        ],
+        [
+          "",
+          "Phòng Deluxe TWN",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,472,900 ₫"
+        ],
+        [
+          "",
+          "Phòng Premier Deluxe DBL",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,699,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Premier Deluxe TWN",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,699,500 ₫"
+        ],
+        [
+          "",
+          "Phòng Suite",
+          "-đồng/phòng/ngày(đêm)-",
+          "2,266,000 ₫"
+        ],
+        [
+          "",
+          "Apartment",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,059,100 ₫"
+        ],
+        [
+          "",
+          "Premier Apartment",
+          "-đồng/phòng/ngày(đêm)-",
+          "3,965,500 ₫"
+        ],
+        [
+          "",
+          "Giường phụ (Extrabed)",
+          "-đồng/phòng/ngày(đêm)-",
+          "453,200 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-gia-phuc",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-gia-phuc",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "Khách sạn Gia Phúc"
+      ],
+      "price_rows": [
+        [
+          "",
+          "Phòng Standard",
+          "-đồng/phòng/ngày(đêm)-",
+          "300,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "450,000 ₫"
+        ]
+      ]
+    },
+    {
+      "url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-thanh-tien",
+      "final_url": "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-thanh-tien",
+      "status": "ok",
+      "reuse_permission": "review_required",
+      "headings": [
+        "Khách sạn Thành Tiến"
+      ],
+      "price_rows": [
+        [
+          "",
+          "VIP(đôi)",
+          "-đồng/phòng/ngày(đêm)-",
+          "1,080,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Standard",
+          "-đồng/phòng/ngày(đêm)-",
+          "300,000 ₫"
+        ],
+        [
+          "",
+          "Phòng Superior",
+          "-đồng/phòng/ngày(đêm)-",
+          "350,000 ₫"
+        ],
+        [
+          "",
+          "Twin Room",
+          "-đồng/phòng/ngày(đêm)-",
+          "500,000 ₫"
+        ]
+      ]
+    }
+  ],
+  "hotel_catalog": {
+    "url": "https://kekhaigia.danang.gov.vn/",
+    "final_url": "https://kekhaigia.danang.gov.vn/",
+    "status": "ok",
+    "reuse_permission": "review_required",
+    "detail_links": [
+      "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-tre-xanh-ben-cang",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/olalani-resort-condotel",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/the-blossom-resort-da-nang",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-hoa-phong",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/eden-plaza-danang-hotel",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-titan-da-nang",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-crowne-plaza-danang",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-gia-phuc",
+      "https://kekhaigia.danang.gov.vn/chi-tiet/khach-san-thanh-tien"
+    ]
+  },
+  "counts": {
+    "attraction_candidate_rows": 6,
+    "hotel_candidate_rows": 68,
+    "hotel_pages_with_prices": 9
+  }
+}

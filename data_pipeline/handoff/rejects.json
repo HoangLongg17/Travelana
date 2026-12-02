@@ -1,0 +1,38 @@
+[
+  {
+    "place_id": "cf81fe8a7d128ce9dca5719653be31062d95dbce7efe2323ba7c899532a95c66",
+    "reason": "Missing province",
+    "original": {
+      "place_id": "cf81fe8a7d128ce9dca5719653be31062d95dbce7efe2323ba7c899532a95c66",
+      "name": "Hải Vân Quan",
+      "kind": "attraction",
+      "province": null,
+      "area": null,
+      "category": "attraction",
+      "address": "Đèo Hải Vân",
+      "description": null,
+      "latitude": 16.1877471,
+      "longitude": 108.1312899,
+      "price": null,
+      "rating": null,
+      "source_id": "osm",
+      "source_name": "OpenStreetMap",
+      "source_url": "https://www.openstreetmap.org/way/466418347",
+      "external_id": "way/466418347",
+      "collected_at": "2026-12-01T12:08:23.897745+00:00",
+      "manual_override": false,
+      "osm_fee": null,
+      "osm_charge": null,
+      "osm_charge_conditional": null,
+      "osm_fee_conditional": null,
+      "province_conflict": [
+        "Huế",
+        "Đà Nẵng"
+      ],
+      "price_reference": null,
+      "fee_status": "unknown",
+      "fee_status_source": null,
+      "data_status": "local_development_preview"
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "original_sha256": {
+    "train-00000-of-00001.csv": "75431a485a2ad2f8a19406aa30ed807ea1b140c20bd19113ab1b343b3632bd08",
+    "train-00000-of-00001 (2).csv": "f63dba2c8e6e23302f1bd16e501d37bc5e1e2fec6f3117f0ab90263ffce7b086",
+    "attractions(2).json": "c14fd8181b33fb89c6c94fcc8166716e4c8e44ad9dfc80e31169067b7fbc2add",
+    "hotels(2).json": "a06173cc94b15b97d9191752dffecdf43131d5053bb6ed29191438be31165b98",
+    "travel_price_candidates.json": "0d6217a6ac0b3000ad581a5bcadfa9c724364db7af23d28cd7518492768dbeb0"
+  },
+  "vihorec_interactions_transformation": "Removed user_id from original CSV after verifying there were no exact duplicate original rows; retain duplicate-looking anonymous events, as they may be distinct users. No review identities exported.",
+  "osm_snapshot": "v1.1 sampled 30 named attractions, collected 2026-11-29; not national coverage",
+  "price_snapshot": "User-collected candidate snapshot, 2026-12-01; publication/reuse rights and conditions pending review"
+}

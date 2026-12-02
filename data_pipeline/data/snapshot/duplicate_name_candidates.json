@@ -1,0 +1,123 @@
+[
+  {
+    "kind": "attraction",
+    "province": "Đà Nẵng",
+    "normalized_name": "cau an hoi",
+    "place_ids": [
+      "47e97528aaabded6d857a6802f453683b7ac72bd0a9d77b0487cd47bce60eae7",
+      "88710ac0d8d41e6757967d8fb3f01505c3e1a73ac13b798253e7fa5f9528e52e",
+      "ec90ffec997f1b1c46f9be9c324c217567e4bdbcc7d19027122e2141b11bafdb"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hà Nội",
+    "normalized_name": "cho dem",
+    "place_ids": [
+      "b489a845b1c14f12966b7d4eb643cfd042763d07ea2996e47fb99e9dee9dc957",
+      "f1a022f3b4014d5d94bd7ee31e3bc21522f75e5c7d669d7c56179fe811e31b18"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hà Nội",
+    "normalized_name": "khi vang",
+    "place_ids": [
+      "26645b69f09e6b04b1d9127e8ff40a056676fbaa28999221f2e16de8191e2947",
+      "3afe3e0c35c826105ff52f535c82135fa4cba18d40acce7df7c369f361863930",
+      "7a51531abcace0afc41510194600b8b0b1112a8b345c5cca71206ead76349e6f"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hà Nội",
+    "normalized_name": "ca sau",
+    "place_ids": [
+      "0d18c733eb0095191fcc11c68c35e5939ae7e9bc7fe51f8745e0081a53c73695",
+      "4bd0f184687c7eea194a10c2b6b510431df72cafd9e631be7044da2712706dcb"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hà Nội",
+    "normalized_name": "",
+    "place_ids": [
+      "3ae835a41018af14da4540cc0e26cf960aefc0b3c4ac225fb05512bd2a08cd34",
+      "c82e60b53400be89fe655f9ca27629949903561ab5ef98845fad13aa91e88410"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hà Nội",
+    "normalized_name": "den dai lo",
+    "place_ids": [
+      "2b2d06386a376ab3fff3f2f10a9240e41cdf5ac61ee64ab32257faf589f4f3ce",
+      "85cf5191ebf75f0f7d25ad0b3a6a9859972bcfc25945447587930c4323b9fd54"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hà Nội",
+    "normalized_name": "ba ngoc chuyen ca canh",
+    "place_ids": [
+      "f13a1d7dc746722e72f20e79042b6e1ac08db8809f182c25cd825be8ba722e58",
+      "806b355daf59446c1a00ec5ab5bfbdd972736e3c47450ff0f9ccc6dcbe61eac3"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hà Nội",
+    "normalized_name": "nai",
+    "place_ids": [
+      "a4711b28ea9e559fefa0e76f41f911a70b3cbfd7df5f19a963ce2da28ba9fb92",
+      "81c5b1992cf6803290b81c151122109099f6fe53e638693a6cd02be14ca41e2d"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Huế",
+    "normalized_name": "trung tam thanh thieu nhi hue",
+    "place_ids": [
+      "065d77f4504110aaf8aaa2bf65d2d96836840ec3647a59cc8afb3ca97b26147d",
+      "291858a1b0f9efafcfad99d7568e9073e467fd5ef5b456327a6f5b93af34620b"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Huế",
+    "normalized_name": "ironwood foot bridge",
+    "place_ids": [
+      "24f0c0b8eb05a4f51827c248ee6c51e781cd7d959857809b947506b0e8f66c24",
+      "10ab08de0b3bbe1a172d5ea5e7d5b987e82d9d02d1706a2839be1947435e1c80"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Hải Phòng",
+    "normalized_name": "hospital cave",
+    "place_ids": [
+      "fe8561a0370b548987a1b43ca900e6bd245e1f76c0a02406ce0d39d90291943d",
+      "255f5fc88cadfa464193169556a3cdc1914f2c32b4d12124b6cb7c9602f9a8c0",
+      "8b1f7b031602b84e2873dd437e9d3ba0faae44b52d6073ded89864fdfb79ab2b"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Thành phố Hồ Chí Minh",
+    "normalized_name": "video show place",
+    "place_ids": [
+      "5af0cc063ce25ffc885ae25e042aa66e16d6fc8cd54a82dac7175fc8be904060",
+      "361cfb1f7a84d2d724f7f3013d0c49770be3973148922188e70f59d00a5b31ae",
+      "9e9d8924e7520fefb27885f4811f6dadf68a7f3b4a8bea46c7f40091a585fb4c"
+    ]
+  },
+  {
+    "kind": "attraction",
+    "province": "Thành phố Hồ Chí Minh",
+    "normalized_name": "dinh ham rong",
+    "place_ids": [
+      "fc1c4e96382624170a40a2974c8e93d8cfd428a4a1934cb2943bfd429f72a87d",
+      "4ba512a68b92bcd9929c35a16aa80220e8d69d144fc9095f139c373b7432732f"
+    ]
+  }
+]

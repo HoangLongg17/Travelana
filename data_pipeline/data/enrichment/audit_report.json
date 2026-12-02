@@ -1,0 +1,74 @@
+{
+  "status": "analysis_preview_not_seed_ready",
+  "source_manifest_verified": {
+    "hotels.json": true,
+    "hotels.csv": true,
+    "attractions.json": true,
+    "attractions.csv": true,
+    "places.csv": true,
+    "hotel_ratings_by_platform.csv": true,
+    "attraction_fee_candidates.csv": true,
+    "hotel_declared_price_candidates.csv": true,
+    "price_summary.csv": true,
+    "rating_summary.csv": true,
+    "duplicate_name_candidates.json": true,
+    "data_sources.json": true,
+    "quality_report.json": true
+  },
+  "source_archive_group_counts": {
+    "hotel": {
+      "count": 560,
+      "rated": 560,
+      "priced": 0,
+      "both": 0,
+      "coordinates": 0,
+      "address": 0
+    },
+    "attraction": {
+      "count": 635,
+      "rated": 0,
+      "priced": 18,
+      "both": 0,
+      "coordinates": 635,
+      "address": 132
+    }
+  },
+  "display_preview_counts": {
+    "hotel": {
+      "count": 560,
+      "rated": 560,
+      "priced": 0,
+      "both": 0,
+      "coordinates": 0,
+      "address": 0
+    },
+    "attraction": {
+      "count": 629,
+      "rated": 0,
+      "priced": 18,
+      "both": 0,
+      "coordinates": 629,
+      "address": 132
+    }
+  },
+  "suppressed_osm_display_records": 6,
+  "same_name_groups": 13,
+  "coordinate_candidates": {
+    "candidate_needs_identity_and_rights_review": 19,
+    "rejected_location_outlier": 1,
+    "rejected_generic_name": 1
+  },
+  "hanoi_tariff_candidates": 10,
+  "hanoi_tariff_name_links": 2,
+  "price_types": {
+    "published_admission_fee": 4,
+    "osm_general_entry_free": 14
+  },
+  "limitations": [
+    "No candidate coordinates or new historical tariffs promoted to verified records.",
+    "OSM grouping is a display decision, not proof of identity. Other duplicate and category issues remain.",
+    "Hotel ratings historical and same-platform only. No room prices or attraction ratings verified.",
+    "Coverage not representative, only five provinces queried successfully.",
+    "Source rights and schema review still required before public release or Firestore seed."
+  ]
+}

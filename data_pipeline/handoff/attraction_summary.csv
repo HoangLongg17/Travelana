@@ -1,0 +1,43 @@
+﻿province,category,fee_status,records
+Huế,attraction,osm_marked_free,1
+Huế,attraction,unknown,64
+Huế,gallery,unknown,3
+Huế,museum,unknown,12
+Huế,viewpoint,unknown,6
+Hà Nội,aquarium,unknown,4
+Hà Nội,attraction,osm_marked_paid,1
+Hà Nội,attraction,unknown,116
+Hà Nội,gallery,unknown,13
+Hà Nội,museum,osm_marked_free,4
+Hà Nội,museum,osm_marked_paid,6
+Hà Nội,museum,unknown,27
+Hà Nội,theme_park,unknown,3
+Hà Nội,viewpoint,osm_marked_free,2
+Hà Nội,viewpoint,unknown,9
+Hà Nội,zoo,osm_marked_paid,2
+Hà Nội,zoo,unknown,2
+Hải Phòng,attraction,unknown,30
+Hải Phòng,gallery,osm_marked_free,1
+Hải Phòng,gallery,unknown,1
+Hải Phòng,museum,osm_marked_free,1
+Hải Phòng,museum,osm_marked_paid,2
+Hải Phòng,museum,unknown,5
+Hải Phòng,theme_park,unknown,2
+Hải Phòng,viewpoint,unknown,7
+Thành phố Hồ Chí Minh,attraction,unknown,94
+Thành phố Hồ Chí Minh,gallery,unknown,4
+Thành phố Hồ Chí Minh,museum,osm_marked_free,2
+Thành phố Hồ Chí Minh,museum,osm_marked_paid,3
+Thành phố Hồ Chí Minh,museum,unknown,50
+Thành phố Hồ Chí Minh,theme_park,unknown,7
+Thành phố Hồ Chí Minh,viewpoint,osm_marked_paid,1
+Thành phố Hồ Chí Minh,viewpoint,unknown,15
+Đà Nẵng,attraction,unknown,75
+Đà Nẵng,gallery,osm_marked_free,1
+Đà Nẵng,gallery,unknown,4
+Đà Nẵng,museum,osm_marked_free,2
+Đà Nẵng,museum,osm_marked_paid,8
+Đà Nẵng,museum,unknown,19
+Đà Nẵng,theme_park,unknown,6
+Đà Nẵng,viewpoint,unknown,12
+Đà Nẵng,zoo,unknown,1

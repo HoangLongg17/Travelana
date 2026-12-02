@@ -1,0 +1,375 @@
+{
+  "total": 1188,
+  "by_kind": {
+    "attraction": 628,
+    "hotel": 560
+  },
+  "by_province": {
+    "Đà Nẵng": 247,
+    "Thành phố Hồ Chí Minh": 244,
+    "Hà Nội": 189,
+    "Lâm Đồng": 156,
+    "Huế": 131,
+    "Khánh Hòa": 78,
+    "An Giang": 55,
+    "Hải Phòng": 49,
+    "Gia Lai": 39
+  },
+  "by_area": [
+    {
+      "kind": "attraction",
+      "province": "Huế",
+      "area": null,
+      "n": 86
+    },
+    {
+      "kind": "attraction",
+      "province": "Hà Nội",
+      "area": null,
+      "n": 189
+    },
+    {
+      "kind": "attraction",
+      "province": "Hải Phòng",
+      "area": null,
+      "n": 49
+    },
+    {
+      "kind": "attraction",
+      "province": "Thành phố Hồ Chí Minh",
+      "area": null,
+      "n": 176
+    },
+    {
+      "kind": "attraction",
+      "province": "Đà Nẵng",
+      "area": null,
+      "n": 128
+    },
+    {
+      "kind": "hotel",
+      "province": "An Giang",
+      "area": "Phú Quốc",
+      "n": 55
+    },
+    {
+      "kind": "hotel",
+      "province": "Gia Lai",
+      "area": "Quy Nhơn",
+      "n": 39
+    },
+    {
+      "kind": "hotel",
+      "province": "Huế",
+      "area": "Huế",
+      "n": 45
+    },
+    {
+      "kind": "hotel",
+      "province": "Khánh Hòa",
+      "area": "Nha Trang",
+      "n": 78
+    },
+    {
+      "kind": "hotel",
+      "province": "Lâm Đồng",
+      "area": "Phan Thiết",
+      "n": 59
+    },
+    {
+      "kind": "hotel",
+      "province": "Lâm Đồng",
+      "area": "Đà Lạt",
+      "n": 97
+    },
+    {
+      "kind": "hotel",
+      "province": "Thành phố Hồ Chí Minh",
+      "area": "Vũng Tàu",
+      "n": 68
+    },
+    {
+      "kind": "hotel",
+      "province": "Đà Nẵng",
+      "area": "Hội An",
+      "n": 47
+    },
+    {
+      "kind": "hotel",
+      "province": "Đà Nẵng",
+      "area": "Đà Nẵng",
+      "n": 72
+    }
+  ],
+  "attraction_categories": {
+    "attraction": 381,
+    "museum": 141,
+    "viewpoint": 52,
+    "gallery": 27,
+    "theme_park": 18,
+    "zoo": 5,
+    "aquarium": 4
+  },
+  "attraction_fee_status": {
+    "unknown": 591,
+    "osm_marked_paid": 23,
+    "osm_marked_free": 14
+  },
+  "attraction_fee_by_source": [
+    {
+      "source_name": "OpenStreetMap",
+      "status": "osm_marked_free",
+      "n": 14
+    },
+    {
+      "source_name": "OpenStreetMap",
+      "status": "osm_marked_paid",
+      "n": 23
+    },
+    {
+      "source_name": "OpenStreetMap",
+      "status": "unknown",
+      "n": 591
+    }
+  ],
+  "coordinate_coverage": {
+    "hotel": {
+      "valid": 0,
+      "missing": 560
+    },
+    "attraction": {
+      "valid": 628,
+      "missing": 0
+    }
+  },
+  "hotel_rating": {
+    "valid": 560,
+    "missing": 0,
+    "groups": [
+      {
+        "rating_source": "ViHoRec / booking",
+        "scale_min": 1.0,
+        "scale_max": 10.0,
+        "n": 164,
+        "min": 5.166666666666667,
+        "max": 10.0,
+        "mean": 7.569200088692652,
+        "source_urls": [
+          "https://huggingface.co/datasets/MinhDS/ViHoRec"
+        ],
+        "period_start": "2020-01-10",
+        "period_end": "2023-12-09"
+      },
+      {
+        "rating_source": "ViHoRec / ivivu",
+        "scale_min": 1.0,
+        "scale_max": 10.0,
+        "n": 260,
+        "min": 4.0,
+        "max": 10.0,
+        "mean": 7.728991192965803,
+        "source_urls": [
+          "https://huggingface.co/datasets/MinhDS/ViHoRec"
+        ],
+        "period_start": "2011-10-15",
+        "period_end": "2023-12-09"
+      },
+      {
+        "rating_source": "ViHoRec / traveloka",
+        "scale_min": 1.0,
+        "scale_max": 10.0,
+        "n": 136,
+        "min": 6.083333333333333,
+        "max": 9.461111111111112,
+        "mean": 7.646724261789006,
+        "source_urls": [
+          "https://huggingface.co/datasets/MinhDS/ViHoRec"
+        ],
+        "period_start": "2015-01-02",
+        "period_end": "2023-09-30"
+      }
+    ],
+    "available": true,
+    "min": null,
+    "max": null,
+    "mean": null
+  },
+  "hotel_distributions": [
+    {
+      "rating_source": "ViHoRec / booking",
+      "scale_min": 1.0,
+      "scale_max": 10.0,
+      "hotels": 164,
+      "score_bins": [
+        {
+          "lower": 1.0,
+          "upper": 6.0,
+          "upper_inclusive": false,
+          "hotels": 4
+        },
+        {
+          "lower": 6.0,
+          "upper": 7.0,
+          "upper_inclusive": false,
+          "hotels": 19
+        },
+        {
+          "lower": 7.0,
+          "upper": 8.0,
+          "upper_inclusive": false,
+          "hotels": 114
+        },
+        {
+          "lower": 8.0,
+          "upper": 9.0,
+          "upper_inclusive": false,
+          "hotels": 19
+        },
+        {
+          "lower": 9.0,
+          "upper": 10.0,
+          "upper_inclusive": true,
+          "hotels": 8
+        }
+      ],
+      "reviews_known": 164,
+      "reviews_missing": 0,
+      "representative_reviews": 7128,
+      "review_count_bins": {
+        "0": 0,
+        "1–9": 41,
+        "10–49": 69,
+        "50–99": 34,
+        "100+": 20
+      }
+    },
+    {
+      "rating_source": "ViHoRec / ivivu",
+      "scale_min": 1.0,
+      "scale_max": 10.0,
+      "hotels": 260,
+      "score_bins": [
+        {
+          "lower": 1.0,
+          "upper": 6.0,
+          "upper_inclusive": false,
+          "hotels": 7
+        },
+        {
+          "lower": 6.0,
+          "upper": 7.0,
+          "upper_inclusive": false,
+          "hotels": 51
+        },
+        {
+          "lower": 7.0,
+          "upper": 8.0,
+          "upper_inclusive": false,
+          "hotels": 83
+        },
+        {
+          "lower": 8.0,
+          "upper": 9.0,
+          "upper_inclusive": false,
+          "hotels": 89
+        },
+        {
+          "lower": 9.0,
+          "upper": 10.0,
+          "upper_inclusive": true,
+          "hotels": 30
+        }
+      ],
+      "reviews_known": 260,
+      "reviews_missing": 0,
+      "representative_reviews": 3467,
+      "review_count_bins": {
+        "0": 0,
+        "1–9": 153,
+        "10–49": 100,
+        "50–99": 5,
+        "100+": 2
+      }
+    },
+    {
+      "rating_source": "ViHoRec / traveloka",
+      "scale_min": 1.0,
+      "scale_max": 10.0,
+      "hotels": 136,
+      "score_bins": [
+        {
+          "lower": 1.0,
+          "upper": 6.0,
+          "upper_inclusive": false,
+          "hotels": 0
+        },
+        {
+          "lower": 6.0,
+          "upper": 7.0,
+          "upper_inclusive": false,
+          "hotels": 5
+        },
+        {
+          "lower": 7.0,
+          "upper": 8.0,
+          "upper_inclusive": false,
+          "hotels": 110
+        },
+        {
+          "lower": 8.0,
+          "upper": 9.0,
+          "upper_inclusive": false,
+          "hotels": 17
+        },
+        {
+          "lower": 9.0,
+          "upper": 10.0,
+          "upper_inclusive": true,
+          "hotels": 4
+        }
+      ],
+      "reviews_known": 136,
+      "reviews_missing": 0,
+      "representative_reviews": 5597,
+      "review_count_bins": {
+        "0": 0,
+        "1–9": 17,
+        "10–49": 78,
+        "50–99": 26,
+        "100+": 15
+      }
+    }
+  ],
+  "hotel_price": {
+    "valid": 0,
+    "missing": 560,
+    "groups": [],
+    "available": false,
+    "min": null,
+    "max": null,
+    "mean": null
+  },
+  "attraction_price": {
+    "valid": 4,
+    "missing": 624,
+    "groups": [
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "NQ 47/2026/NQ-HĐND, Điều 2 khoản 2; khách phổ thông Việt Nam/nước ngoài, không thuộc diện miễn hoặc giảm; hiệu lực từ 10/06/2026. Phí công bố, không phải báo giá trực tiếp.",
+        "n": 4,
+        "min": 20000.0,
+        "max": 60000.0,
+        "mean": 42500.0,
+        "source_urls": [
+          "https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-quyet-47-2026-NQ-HDND-muc-thu-phi-tham-quan-cong-trinh-van-hoa-Bao-tang-Dieu-khac-Cham-Da-Nang-711974.aspx"
+        ],
+        "period_start": "2026-12-01",
+        "period_end": "2026-12-01"
+      }
+    ],
+    "available": true,
+    "min": 20000.0,
+    "max": 60000.0,
+    "mean": 42500.0
+  }
+}

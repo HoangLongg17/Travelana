@@ -1,0 +1,29 @@
+[
+  {
+    "source_id": "vihorec",
+    "name": "ViHoRec",
+    "url": "https://huggingface.co/datasets/MinhDS/ViHoRec",
+    "license": "CC BY-NC 4.0 (publisher declaration)",
+    "scope": "Historical hotel reviews; noncommercial academic use",
+    "collected_at": "2026-11-29T16:36:32.325241+00:00",
+    "notes": "Cite arXiv:2607.12946; no reviewer identifiers; upstream rights/public distribution pending review."
+  },
+  {
+    "source_id": "osm",
+    "name": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "scope": "Five successfully collected provinces/cities; not representative",
+    "collected_at": "2026-12-01T12:09:04.083946+00:00",
+    "notes": "© OpenStreetMap contributors; attribution and share-alike apply; review combined publication."
+  },
+  {
+    "source_id": "dn_47_2026",
+    "name": "HĐND thành phố Đà Nẵng, NQ 47/2026/NQ-HĐND",
+    "url": "https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-quyet-47-2026-NQ-HDND-muc-thu-phi-tham-quan-cong-trinh-van-hoa-Bao-tang-Dieu-khac-Cham-Da-Nang-711974.aspx",
+    "license": "Statutory fee facts; Article 15(2),(3) IP Law excludes legislation and data from copyright",
+    "scope": "Four general-admission tariffs effective 2026-06-10; no copy of article text",
+    "collected_at": "2026-12-01T10:53:24.798390+00:00",
+    "notes": "Official listing: https://1022.vn/van-ban-phap-quy/quy-dinh-muc-thu-doi-tuong-che-do-thu-nop-quan-ly-va-su-dung-phi-tham-quan-cac-cong-trinh-van-hoa-thuoc-bao-tang-da-nang-va-bao-tang-dieu-khac-cham-da-nang/; legal basis: https://thuvienphapluat.vn/van-ban/So-huu-tri-tue/Van-ban-hop-nhat-160-2026-VBHN-LQ-VPQH-Luat-So-huu-tri-tue-728317.aspx?tab=3; verify changes before current-price claims."
+  }
+]

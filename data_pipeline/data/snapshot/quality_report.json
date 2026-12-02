@@ -1,0 +1,180 @@
+{
+  "version": "2.1",
+  "status": "preview_not_seed_ready",
+  "generated_at": "2026-12-01T12:09:27.626344+00:00",
+  "scope": "Vietnam; coverage as reported, not nationwide representative sample",
+  "groups": {
+    "hotel": {
+      "count": 560,
+      "rated": 560,
+      "priced": 0,
+      "both": 0,
+      "coordinates": 0,
+      "address": 0,
+      "province": 560
+    },
+    "attraction": {
+      "count": 635,
+      "rated": 0,
+      "priced": 18,
+      "both": 0,
+      "coordinates": 635,
+      "address": 132,
+      "province": 634
+    }
+  },
+  "hotel_etl": {
+    "raw_hotels": 560,
+    "valid_hotels": 560,
+    "raw_interactions": 18267,
+    "valid_interactions": 18267,
+    "rejected_interactions": 0,
+    "rating_platform_counts": {
+      "booking": 7595,
+      "traveloka": 6273,
+      "ivivu": 4399
+    },
+    "unique_hotels_by_platform": {
+      "booking": 174,
+      "ivivu": 311,
+      "traveloka": 163
+    },
+    "primary_rating_policy": "Choose highest review count for each hotel; do not aggregate or compare across platforms as a single scale. Use rating_by_platform or hotel_ratings_by_platform.csv for same-platform comparison."
+  },
+  "osm_collection": {
+    "mode": "online",
+    "success": [
+      {
+        "province": "Hà Nội",
+        "elements": 189,
+        "valid": 189
+      },
+      {
+        "province": "Huế",
+        "elements": 88,
+        "valid": 88
+      },
+      {
+        "province": "Hải Phòng",
+        "elements": 51,
+        "valid": 51
+      },
+      {
+        "province": "Đà Nẵng",
+        "elements": 131,
+        "valid": 131
+      },
+      {
+        "province": "Thành phố Hồ Chí Minh",
+        "elements": 177,
+        "valid": 177
+      }
+    ],
+    "failed": [
+      {
+        "province": "Cần Thơ",
+        "error": "502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter"
+      },
+      {
+        "province": "Tuyên Quang",
+        "error": "502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter"
+      }
+    ],
+    "unmatched_boundaries": [],
+    "api_url": "https://overpass-api.de/api/interpreter",
+    "unattempted": [
+      "Lào Cai",
+      "Thái Nguyên",
+      "Phú Thọ",
+      "Bắc Ninh",
+      "Hưng Yên",
+      "Ninh Bình",
+      "Quảng Trị",
+      "Quảng Ngãi",
+      "Gia Lai",
+      "Khánh Hòa",
+      "Lâm Đồng",
+      "Đắk Lắk",
+      "Đồng Nai",
+      "Tây Ninh",
+      "Vĩnh Long",
+      "Đồng Tháp",
+      "Cà Mau",
+      "An Giang",
+      "Cao Bằng",
+      "Điện Biên",
+      "Hà Tĩnh",
+      "Lai Châu",
+      "Lạng Sơn",
+      "Nghệ An",
+      "Quảng Ninh",
+      "Thanh Hóa",
+      "Sơn La"
+    ],
+    "requested_provinces": [
+      "Hà Nội",
+      "Huế",
+      "Hải Phòng",
+      "Đà Nẵng",
+      "Thành phố Hồ Chí Minh",
+      "Cần Thơ",
+      "Tuyên Quang",
+      "Lào Cai",
+      "Thái Nguyên",
+      "Phú Thọ",
+      "Bắc Ninh",
+      "Hưng Yên",
+      "Ninh Bình",
+      "Quảng Trị",
+      "Quảng Ngãi",
+      "Gia Lai",
+      "Khánh Hòa",
+      "Lâm Đồng",
+      "Đắk Lắk",
+      "Đồng Nai",
+      "Tây Ninh",
+      "Vĩnh Long",
+      "Đồng Tháp",
+      "Cà Mau",
+      "An Giang",
+      "Cao Bằng",
+      "Điện Biên",
+      "Hà Tĩnh",
+      "Lai Châu",
+      "Lạng Sơn",
+      "Nghệ An",
+      "Quảng Ninh",
+      "Thanh Hóa",
+      "Sơn La"
+    ],
+    "complete": false
+  },
+  "price_candidates": {
+    "published_fee_rows": 11,
+    "museum_rows_linked_preview": 4,
+    "declared_room_rate_rows": 68,
+    "declared_hotel_names": 9,
+    "approved_room_rate_matches": 0
+  },
+  "supplement": {
+    "accepted": 0,
+    "rejected": []
+  },
+  "source_reviews_approved": [],
+  "quality_gates": {
+    "hotel_count_at_least_30": true,
+    "attraction_count_at_least_30": true,
+    "hotel_both_at_least_30": false,
+    "attraction_both_at_least_30": false,
+    "national_osm_collection_complete": false,
+    "source_reuse_review_complete": false
+  },
+  "passes_full_data_gate": false,
+  "limitations": [
+    "Hotel review ratings historical; compare same-platform records.",
+    "Declared rates not booking prices; do not mix price_kind or units.",
+    "Missing values stay null; do not substitute star classification for review scores.",
+    "No public release/Firestore seeding before identity, source rights and schema review.",
+    "Candidate count is not verified unique real-world entities; OSM IDs are not deduped across different object IDs."
+  ]
+}

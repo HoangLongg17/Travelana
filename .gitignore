@@ -6,8 +6,6 @@ venv/
 .pytest_cache/
 
 # Dataset and generated output
-data_pipeline/data/
-data_pipeline/handoff/
 data_pipeline/evidence/
 *.vta-lock
 

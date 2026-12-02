@@ -1,0 +1,39 @@
+{
+  "version": "3.2",
+  "status": "technical_handoff_internal",
+  "scope": "Selected Vietnamese destinations; no nationwide coverage",
+  "groups": {
+    "hotel": {
+      "count": 560,
+      "rated": 560,
+      "priced": 0,
+      "coordinates": 0
+    },
+    "attraction": {
+      "count": 628,
+      "rated": 0,
+      "priced": 4,
+      "coordinates": 628
+    }
+  },
+  "raw_display_candidates": 1189,
+  "rejected": 1,
+  "reviews": 18267,
+  "suppressed_display_records": 6,
+  "technical_gates": {
+    "same_platform_hotel_rating_samples": true,
+    "attraction_category_location_available": true,
+    "compatible_admission_fee_samples": true,
+    "unique_ids": true
+  },
+  "technical_ready": true,
+  "seed_ready": false,
+  "price_policy": "4 verified statutory tariff facts; all other price candidates quarantined; room prices null",
+  "source_rights": "ViHoRec CC BY-NC 4.0 publisher declaration; upstream rights and combined publication review remain. OSM ODbL attribution/share-alike. No public release or seed authorization implied.",
+  "remaining_limits": [
+    "No confirmed room prices or hotel coordinates; attraction ratings not required.",
+    "No independent verification of all OSM entities; possible aliases remain.",
+    "Use A preview payloads with UTC datetimes. B assigns server timestamps and checks write preconditions.",
+    "Group must review source permissions and approve import; Firestore/Streamlit integration outside A."
+  ]
+}

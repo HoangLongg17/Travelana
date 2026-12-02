@@ -1,0 +1,29 @@
+{
+  "pipeline_version": "2.1",
+  "status": "preview_not_seed_ready",
+  "input_sha256": {
+    "input_provenance.json": "f0cd16b7484097adfd3f2bb9462b549a2e330e96559adb37a941ea51faba841e",
+    "osm_danang_snapshot.json": "c14fd8181b33fb89c6c94fcc8166716e4c8e44ad9dfc80e31169067b7fbc2add",
+    "price_snapshot.json": "0d6217a6ac0b3000ad581a5bcadfa9c724364db7af23d28cd7518492768dbeb0",
+    "v1_hotel_ids.json": "333256aef939c7168b54034bd9ac559bd81aa207897dc48a4c52f532c8a20526",
+    "vihorec_hotels.csv": "75431a485a2ad2f8a19406aa30ed807ea1b140c20bd19113ab1b343b3632bd08",
+    "vihorec_interactions_anonymous.csv": "aac8b16e53d7fd3707f377c23e777f60573db768256d23995a52b1fa8a826275"
+  },
+  "supplement_sha256": null,
+  "source_review_sha256": null,
+  "output_sha256": {
+    "hotels.json": "77a8ddbb182c3eb20960202be3019b97383e4c68a0a95cc54430eed25e1f5375",
+    "hotels.csv": "90b9b2eb65e433ee7895a30ab2080e0e9a2e7e08e114dac5028591ccdaf7bebd",
+    "attractions.json": "5c606391f55c786df41a8d68e2378d6333f18e4873a9fff824741cf94e40f1a7",
+    "attractions.csv": "318a8bc41cd45cd0a6f1d8232babd0f3332d16aa94a298e07df65dfdbfc861d3",
+    "places.csv": "9d02b380a9fd36a8ed998e8d0f328c36b54ae4bb02ce7f5b6c7a148f51940a3f",
+    "hotel_ratings_by_platform.csv": "b95da9523b0f1e83bf41d3a86bccb3b6e35f19917b6b09ede5791285a66b88c1",
+    "attraction_fee_candidates.csv": "443ae3ce9824caf013ba93c6fe84d866ca3de54961ea032f7325fa15e9899343",
+    "hotel_declared_price_candidates.csv": "66633f9f12dd54742bc41e69dd282bd7b240802fb8f38e80dd4f78fab55d8765",
+    "price_summary.csv": "152f3ca17e3703f76da83de4da26a8a85d4d9599a06c3ed445ba6d6671b7e82d",
+    "rating_summary.csv": "882098bceea8fd09ceb925e289c2f06bf17a91b4518107118556ee47ecfd96b3",
+    "duplicate_name_candidates.json": "bd435404bd0f8b145e8af3d3dab15ccf723fed8788a68c14ca125213af89899d",
+    "data_sources.json": "d6b42629ce950bd2a34642523828542acac359151ba462c6e89b23ae89afc114",
+    "quality_report.json": "37d69e208c58621ce0ebb931ce2dfac24537cf8dc88f73d668cb3c027d5d2e82"
+  }
+}

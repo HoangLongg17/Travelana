@@ -1,0 +1,26 @@
+[
+  {
+    "source_id": "vihorec",
+    "url": "https://huggingface.co/datasets/MinhDS/ViHoRec",
+    "license": "CC BY-NC 4.0 (publisher declaration; upstream rights to review)",
+    "notes": "Historical review events 2011–2023; platform-specific; no user identifiers; not a current score."
+  },
+  {
+    "source_id": "osm",
+    "url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "notes": "© OpenStreetMap contributors; assess attribution and share-alike before distribution."
+  },
+  {
+    "source_id": "danang_fees",
+    "url": "https://cttdt.danangportal.gov.vn/",
+    "license": "review_required",
+    "notes": "Published fee facts; verify tariff conditions and reuse rights before deployment."
+  },
+  {
+    "source_id": "danang_declared_rates",
+    "url": "https://kekhaigia.danang.gov.vn/",
+    "license": "review_required",
+    "notes": "Declared room prices; not booking quotes; tariff applicability not verified."
+  }
+]
