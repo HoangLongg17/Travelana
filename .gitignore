@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Dataset and generated output
+data_pipeline/data/
+data_pipeline/handoff/
+data_pipeline/evidence/
+*.vta-lock
+
+# Credentials
+.env
+.env.*
+secrets.toml
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Archives
+*.zip
+*.rar
+
+# IDE
+.vscode/
+.idea/
+data_pipeline/docs/*.docx
