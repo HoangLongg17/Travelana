@@ -6,7 +6,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 
-from src.validation import BASE_FIELDS, FEE_FIELDS, REQUIRED, timestamp, validate_place
+from .validation import BASE_FIELDS, FEE_FIELDS, REQUIRED, timestamp, validate_place
 
 CSV_FIELDS = (*BASE_FIELDS, *FEE_FIELDS)
 

@@ -1,0 +1,3 @@
+-r data_pipeline/requirements.txt
+firebase-admin>=7.1,<8
+streamlit>=1.50,<2

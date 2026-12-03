@@ -1,0 +1,11 @@
+# Preserve the byte-level SHA-256 contracts of the Part A handoff on every OS.
+data_pipeline/data/enrichment/** text eol=lf
+data_pipeline/data/input/** text eol=lf
+data_pipeline/data/input/osm_danang_snapshot.json text eol=crlf
+data_pipeline/data/input/price_snapshot.json text eol=crlf
+data_pipeline/data/input/vihorec_hotels.csv text eol=crlf
+data_pipeline/data/snapshot/** text eol=crlf
+data_pipeline/handoff/** text eol=lf
+data_pipeline/handoff/places_import.csv text eol=crlf
+data_pipeline/handoff/review_only/attraction_fee_candidates.csv text eol=crlf
+data_pipeline/handoff/review_only/hotel_declared_price_candidates.csv text eol=crlf

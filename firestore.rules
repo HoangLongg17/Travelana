@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Streamlit serves guest projections and verifies Admin writes on the server.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

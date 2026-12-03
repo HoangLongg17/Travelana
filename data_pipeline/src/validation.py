@@ -4,7 +4,10 @@ from math import isfinite
 from numbers import Real
 from urllib.parse import urlsplit
 
-from collector_v2_1 import PROVINCES, coord_valid
+if __package__ == 'data_pipeline.src':
+    from ..collector_v2_1 import PROVINCES, coord_valid
+else:  # Standalone pipeline entry points in data_pipeline/.
+    from collector_v2_1 import PROVINCES, coord_valid
 
 REQUIRED = ('place_id', 'name', 'kind', 'province', 'source_id', 'source_name', 'source_url', 'collected_at')
 TEXT_FIELDS = ('area', 'category', 'address', 'description', 'external_id')
@@ -48,7 +51,7 @@ def _number(value, field):
     return value
 
 
-def _rating(value):
+def validate_rating(value):
     if value is None:
         return None
     if not isinstance(value, dict):
@@ -68,7 +71,7 @@ def _rating(value):
     return r
 
 
-def _price(value, place_id, kind, reviewed_free):
+def validate_price(value, place_id, kind, reviewed_free):
     if value is None:
         return None
     if not isinstance(value, dict):
@@ -85,6 +88,15 @@ def _price(value, place_id, kind, reviewed_free):
     if q['observed_at'] is not None:
         timestamp(q['observed_at'], 'price.observed_at', allow_date=True)
     return q
+
+
+def validate_fee_status(status, source):
+    status = status or 'unknown'
+    if status not in ('unknown', 'osm_marked_paid', 'osm_marked_free'):
+        raise ValueError('Invalid fee_status')
+    if source is not None or status != 'unknown':
+        source = _url(source, 'fee_status_source')
+    return status, source
 
 
 def validate_place(data, *, reviewed_free=frozenset()):
@@ -118,13 +130,8 @@ def validate_place(data, *, reviewed_free=frozenset()):
     p['manual_override'] = data.get('manual_override', False)
     if type(p['manual_override']) is not bool:
         raise ValueError('Invalid manual_override')
-    p['rating'] = _rating(p['rating'])
-    p['price'] = _price(p['price'], pid, p['kind'], reviewed_free)
+    p['rating'] = validate_rating(p['rating'])
+    p['price'] = validate_price(p['price'], pid, p['kind'], reviewed_free)
     if p['kind'] == 'attraction':
-        status = data.get('fee_status') or 'unknown'
-        if status not in ('unknown', 'osm_marked_paid', 'osm_marked_free'):
-            raise ValueError('Invalid fee_status')
-        p['fee_status'] = status
-        source = data.get('fee_status_source')
-        p['fee_status_source'] = _url(source, 'fee_status_source') if source is not None or status != 'unknown' else None
+        p['fee_status'], p['fee_status_source'] = validate_fee_status(data.get('fee_status'), data.get('fee_status_source'))
     return p
