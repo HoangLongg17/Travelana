@@ -8,7 +8,7 @@ from google.auth.credentials import AnonymousCredentials
 from google.auth.exceptions import GoogleAuthError
 from google.cloud.firestore import Client
 
-from .errors import TravelanaError
+from .errors import TravelanaError, log_event
 
 
 def setting(key, default=None):
@@ -30,7 +30,7 @@ def project_id():
 def emulator_hosts():
     db_host = os.getenv("FIRESTORE_EMULATOR_HOST")
     auth_host = os.getenv("FIREBASE_AUTH_EMULATOR_HOST")
-    if db_host or auth_host:
+    if db_host is not None or auth_host is not None:
         hosts = [urlsplit("//" + (host or "")).hostname for host in (db_host, auth_host)]
         if not project_id().startswith("demo-") or any(h not in ("localhost", "127.0.0.1", "::1") for h in hosts):
             raise TravelanaError("Chế độ thử cần cả hai Emulator trên máy cục bộ và mã dự án bắt đầu bằng demo-.")
@@ -51,6 +51,7 @@ def get_app():
             credential, {"projectId": project_id(), "httpTimeout": 10}, name="travelana"
         )
     except (ValueError, GoogleAuthError, OSError) as exc:
+        log_event("INVALID_CONFIG", "initialize_firebase")
         raise TravelanaError("Cấu hình tài khoản dịch vụ Firebase chưa hợp lệ.") from exc
 
 
@@ -61,4 +62,5 @@ def get_db():
     try:
         return firestore.client(app=get_app())
     except (GoogleAuthError, ValueError, OSError) as exc:
+        log_event("INVALID_CONFIG", "connect_firestore")
         raise TravelanaError("Chưa kết nối được Firestore. Kiểm tra Google ADC hoặc cấu hình tài khoản dịch vụ.") from exc

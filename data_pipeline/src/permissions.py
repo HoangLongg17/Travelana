@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from src.export import CREDITS
+from .export import CREDITS
 
 
 def load_permissions(path):

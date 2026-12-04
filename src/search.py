@@ -1,7 +1,7 @@
 from data_pipeline.src.analytics import PRICE_GROUP, RATING_GROUP, filter_places, map_points, normalize_text, to_dataframe
 from data_pipeline.src.validation import validate_fee_status, validate_price, validate_rating
 
-from .errors import TravelanaError
+from .errors import InvalidStoredData, TravelanaError, log_event
 
 
 METRICS = {
@@ -11,23 +11,37 @@ METRICS = {
 SORTS = ("name_asc", "name_desc", "rating_desc", "rating_asc", "price_asc", "price_desc")
 
 
+def check_display_fields(record):
+    fields = ("place_id", "name", "province")
+    optional = ("area", "category", "address", "description", "source_name", "source_url")
+    if (not isinstance(record, dict) or record.get("kind") not in ("hotel", "attraction")
+            or any(not isinstance(record.get(k), str) or not record[k].strip() for k in fields)
+            or any(record.get(k) is not None and not isinstance(record[k], str) for k in optional)):
+        log_event("INVALID_RECORD", "read_place", record.get("place_id") if isinstance(record, dict) else None)
+        raise InvalidStoredData("Thông tin địa điểm trên Firestore sai định dạng. Vui lòng kiểm tra bản ghi nguồn.")
+
+
 def search_frame(records, reviewed_free=frozenset()):
     """Keep a place searchable even if an older document has unusable metrics."""
     rows = []
     for record in records:
+        check_display_fields(record)
         p = dict(record)
         try:
             p["price"] = validate_price(p.get("price"), p["place_id"], p["kind"], reviewed_free)
         except (ValueError, TypeError, KeyError, OverflowError):
+            log_event("INVALID_PRICE", "read_public_place", p["place_id"])
             p["price"] = None
         try:
             p["rating"] = validate_rating(p.get("rating")) if p.get("kind") == "hotel" else None
         except (ValueError, TypeError, OverflowError):
+            log_event("INVALID_RATING", "read_public_place", p["place_id"])
             p["rating"] = None
         if p.get("kind") == "attraction":
             try:
                 p["fee_status"], p["fee_status_source"] = validate_fee_status(p.get("fee_status"), p.get("fee_status_source"))
             except ValueError:
+                log_event("INVALID_FEE", "read_public_place", p["place_id"])
                 p.update(fee_status="unknown", fee_status_source=None)
         else:
             p.update(category=None, fee_status=None, fee_status_source=None)

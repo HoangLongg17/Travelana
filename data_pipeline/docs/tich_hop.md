@@ -58,24 +58,27 @@ Quyền xuất lấy từ cấu hình của máy chủ. Danh mục ba nguồn g�
 ## Yêu cầu cập nhật nguồn
 
 ```python
-from src.refresh import RefreshLog, request_refresh
+from data_pipeline.src.permissions import load_permissions
+from data_pipeline.src.refresh import request_refresh
+from src.auth import verify_admin_claims
+from src.services import get_service
 
-# B phải cung cấp adapter thực hiện hợp đồng RefreshLog bằng Firestore.
-# firestore_refresh_log là đối tượng do dịch vụ backend B cung cấp, không có sẵn trong A.
-log: RefreshLog = firestore_refresh_log
+# Các import trong ví dụ này chạy từ thư mục gốc Travelana.
+policy = load_permissions('data_pipeline/config/source_permissions.json')
+log = get_service().refresh_log(id_token)
 result = request_refresh(id_token, 'osm', 'Đà Nẵng', existing_records,
-                         verify_admin=verify_firebase_admin, approved_sources=policy['api_refresh'], log=log)
+                         verify_admin=verify_admin_claims, approved_sources=policy['api_refresh'], log=log)
 ```
 
-B cung cấp `verify_firebase_admin(token)` để xác minh token với kiểm tra thu hồi theo FR-12 và trả về claims tin cậy có `uid`, `admin is True`. A kiểm tra quyền trước khi gọi mạng. Chỉ bật khi quyền `api_refresh` cho `osm` đã được duyệt và adapter B đã được nghiệm thu. Mỗi yêu cầu tra ranh giới hành chính rồi lấy lại đúng các ID OSM hiện có của một trong năm địa phương. Mỗi truy vấn có timeout, giới hạn kích thước phản hồi và không tự lặp.
+B cung cấp `verify_admin_claims(token)` để xác minh token, kiểm tra thu hồi và trả về claims có `uid`, `admin is True`. Adapter kiểm tra lại quyền tài khoản và quyền nguồn ở cả bước đặt chỗ và kết thúc. Chức năng cập nhật trực tuyến phụ thuộc vào quyền `api_refresh` cho `osm`. Mỗi yêu cầu tra ranh giới hành chính rồi lấy lại đúng các ID OSM hiện có của một trong năm địa phương.
 
-### Hợp đồng `RefreshLog` cho B (không phải code Firestore đã triển khai)
+### Adapter Firestore của B cho hợp đồng `RefreshLog`
 
-- `start(source: str, province: str) -> str`: trong một transaction Firestore, kiểm tra quyền tại dịch vụ máy chủ, đọc document khóa theo nguồn (không theo tỉnh), và ghi đặt chỗ cùng nhật ký lần yêu cầu. Không gọi API bên trong transaction. Đề xuất `refresh_state/{source_id}` làm khóa điều phối riêng, `import_runs/{run_id}` lưu nhật ký với loại `api_refresh`, `source_id`, tỉnh, thời điểm bắt đầu/kết thúc và trạng thái refresh riêng; B thống nhất trường bổ sung trong KTHT/data dictionary trước khi triển khai. Có thể dùng document điều phối chuyên biệt khác nhưng phải giữ tính nguyên tử. Không dùng khóa toàn cục trong Python hoặc cache làm khóa production.
+- `start(source, province)` đọc phiên bản của `refresh_state/{source_id}` rồi kiểm tra phiên bản đó ngay lúc commit. Một giao dịch tạo hoặc cập nhật khóa và tạo `import_runs/{run_id}` với loại `api_refresh`, nguồn, tỉnh, UID và thời điểm bắt đầu. Mọi tỉnh cùng dùng một khóa của nguồn.
 - Giới hạn mặc định `COOLDOWN_SECONDS=60` từ lúc đặt chỗ, áp dụng chung mọi tỉnh và phiên cho một nguồn; `LEASE_SECONDS=300` bảo vệ yêu cầu đang chạy. Nếu chưa hết cooldown hoặc lease đang hoạt động, raise `RefreshBusy`. Nếu lease hết hạn, đánh dấu lần cũ `expired` và tạo lần mới trong cùng transaction. Dùng thời gian UTC đáng tin cậy phía backend, server timestamps cho nhật ký; kiểm tra sai lệch đồng hồ. Trả mã run duy nhất chỉ sau khi transaction được xác nhận; nếu lỗi/quota/kết quả commit không rõ thì từ chối gọi API và đối chiếu trạng thái, không retry mù.
 - `finish(run_id: str, status: str) -> None`: transaction xác nhận run còn là chủ khóa của nguồn, đang chạy và chưa hết lease; lưu `failed` hoặc `preview_ready` và thời điểm kết thúc. Giải phóng quyền chạy của chính run, vẫn giữ mốc cooldown. Nếu run đã hết hạn hoặc bị thay thế, raise `RefreshBusy`, không đổi khóa của run mới. Nếu không xác nhận được ghi trạng thái, báo lỗi, không trả preview thành công và không tự gọi lại nguồn.
 - Không lưu ID token/mật khẩu vào nhật ký. Quyền Admin và quyền nguồn phải kiểm tra lại trước thao tác ghi dữ liệu địa điểm sau preview. `preview_ready` không đồng nghĩa đã nhập thành công; nhật ký import thật dùng trạng thái/đếm riêng của B.
-- Phần A cung cấp hợp đồng hàm, logic nghiệp vụ và đối tượng mô phỏng trong `tests/test_part_a.py`. Thành viên B triển khai bộ kết nối Firestore và kiểm thử tranh chấp giao dịch giữa nhiều phiên/tiến trình, quota, timeout, lease hết hạn, trạng thái thất bại, lỗi commit và quyền. Thành viên C hiển thị trạng thái chờ/bận/lỗi/xem trước. Không sử dụng cơ sở dữ liệu cục bộ thay thế Firestore.
+- Adapter được triển khai tại `src/refresh_log.py` ở gốc dự án. Các ca `tests/test_fr10_emulator.py` dùng các client Firestore độc lập để kiểm tra cạnh tranh, hết thời gian giữ chỗ và lỗi commit. Thành viên C có thể dùng trạng thái chờ, bận, lỗi và xem trước khi tích hợp giao diện cập nhật nguồn.
 
 
 `result` ghi mã lần yêu cầu, ngày tải, mốc dữ liệu của nguồn nếu có, số ID yêu cầu, ID thiếu/lỗi và phương án nhập. Nguồn mất kết nối hoặc phản hồi một phần báo lỗi. ID không còn trong kết quả được liệt kê để rà soát. Chỉ các thuộc tính OSM đã đối chiếu được đề xuất cập nhật. Giá, địa chỉ đã kiểm chứng, chỉnh sửa thủ công và phiên bản B đang quản lý được bảo vệ. Trạng thái `preview_ready` và `import_status='not_started'` cho C biết lúc nào có thể hiển thị bước xác nhận.
