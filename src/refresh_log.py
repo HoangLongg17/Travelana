@@ -49,7 +49,8 @@ class FirestoreRefreshLog:
             if prior_id:
                 tx.update(run_reference(self.db, prior_id), {"status": "expired", "finished_at": SERVER_TIMESTAMP})
             tx.create(run, {"type": "api_refresh", "source_id": source, "province": province, "actor_uid": actor,
-                            "started_at": SERVER_TIMESTAMP, "finished_at": None, "status": "running"})
+                            "started_at": SERVER_TIMESTAMP, "finished_at": None, "status": "running",
+                            "import_status": "not_started"})
 
         try:
             run_transaction(self.db, run, "reserve_refresh", reserve)
@@ -85,7 +86,8 @@ class FirestoreRefreshLog:
                 raise RefreshBusy("Lượt cập nhật đã hết hạn hoặc đã được thay thế.")
             if info.get("actor_uid") != actor or info.get("source_id") != "osm":
                 raise ActionForbidden("Tài khoản này không sở hữu lượt cập nhật.")
-            tx.update(run, {"status": status, "finished_at": SERVER_TIMESTAMP})
+            tx.update(run, {"status": status, "finished_at": SERVER_TIMESTAMP,
+                            "error_summary": "Chưa lấy hoặc lưu được bản xem trước từ nguồn." if status == "failed" else None})
             tx.update(lock, {"active_run_id": None})
 
         try:

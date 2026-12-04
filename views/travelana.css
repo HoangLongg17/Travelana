@@ -73,6 +73,10 @@
 .st-key-ta_narrow { max-width:960px; margin-inline:auto; }
 .st-key-ta_narrow .ta-heading, .st-key-ta_admin_content .ta-heading, .st-key-ta_login_form .ta-heading { padding-top:7px; margin-bottom:15px; }
 .ta-section-title { font:600 17px/23px var(--ta-sans); margin:0; padding:0; color:var(--ta-ink); }
+.stApp .ta-import-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:3px 0 12px; padding:0; }
+.ta-import-steps li { border-top:4px solid var(--ta-line); border-radius:2px; padding:6px 0 0; color:var(--ta-muted); font:500 12px/17px var(--ta-sans); }
+.ta-import-steps li.reached { border-color:var(--ta-green); color:var(--ta-green); }
+.st-key-ta_catalog_tools .stDownloadButton button { min-height:43px; border:1px solid var(--ta-line); border-radius:6px; color:var(--ta-green); background:#fff; }
 .st-key-ta_catalog_tools, .st-key-ta_actions { align-items:center; }
 [class*="_page_controls"] .stButton button { min-height:30px; padding:2px 10px; font-size:12px; }
 .st-key-ta_catalog .ta-footer { margin-top:48px; }
@@ -91,7 +95,7 @@
 .ta-danger { background:#f7e6de; color:#a43c2b; }
 [class*="st-key-ta_danger_"] .stButton button { color:#fff; background:#a33d30; border-color:#a33d30; }
 [class*="st-key-ta_danger_"] .stButton button:hover:not(:disabled) { color:#fff; background:#842d23; border-color:#842d23; }
-.ta-details { padding:10px 15px; margin:0; border:1px solid var(--ta-line); border-radius:12px; background:#fff; overflow:hidden; }
+.stApp .ta-details { padding:10px 15px; margin:0; border:1px solid var(--ta-line); border-radius:12px; background:#fff; overflow:hidden; }
 .ta-details > div { display:grid; grid-template-columns:minmax(115px,188px) 1fr; gap:12px; padding:11px 0; border-bottom:1px solid var(--ta-line); font:400 13px/20px var(--ta-sans); }
 .ta-details > div:last-child { border-bottom:0; }
 .ta-details dt { color:var(--ta-muted); } .ta-details dd { margin:0; overflow-wrap:anywhere; }

@@ -1,6 +1,6 @@
 # Travelana
 
-Ứng dụng Streamlit cho FR03, FR04 và FR10 của Vietnam Travel Analytics. Khách mở **Tra cứu** để tìm khách sạn và điểm tham quan. Admin đăng nhập để quản lý địa điểm, nhập bộ bàn giao đã duyệt và xem kết quả trên Cloud Firestore.
+Ứng dụng Streamlit cho FR03, FR04, FR10 và FR11 của Vietnam Travel Analytics. Khách mở **Tra cứu** để tìm khách sạn, điểm tham quan và xuất kết quả được phép. Admin đăng nhập để quản lý địa điểm, nhập bộ bàn giao và cập nhật nguồn đã duyệt trên Cloud Firestore.
 
 ## Chạy với Firebase của nhóm
 
@@ -55,6 +55,17 @@ Trong **Quản trị**, đăng nhập rồi chọn **Thêm địa điểm** ho�
 - Khi mất phản hồi ghi, **Đối chiếu bản ghi** kiểm tra mã lần ghi hoặc xác nhận địa điểm đã được xóa. Với lượt nhập, **Đối chiếu nhật ký** đọc lại kết quả bằng mã lần nhập. Giao diện có thông báo riêng cho lỗi kết nối, hạn mức, quyền, dữ liệu sai và phiên bản đã thay đổi. Nhật ký kỹ thuật chứa thời điểm, mã lỗi, thao tác và mã tham chiếu đã băm.
 - Adapter `get_service().refresh_log(token)` dùng `refresh_state/{source_id}` và `import_runs/{run_id}`. Hạn chờ giữa hai lượt cùng nguồn là 60 giây. Quyền giữ chỗ của lượt đang chạy dài 300 giây. Quyền gọi API trực tuyến lấy từ `data_pipeline/config/source_permissions.json`.
 
+## Xuất CSV và cập nhật trực tuyến (FR11)
+
+Quyền của từng nguồn được cấu hình trên máy chủ trong `data_pipeline/config/source_permissions.json`. Hai danh sách mặc định rỗng. Khi nhóm duyệt quyền xuất, thêm mã nguồn tương ứng vào `public_csv` (`vihorec`, `osm`, `dn_47_2026`). Khi nhóm duyệt gọi Overpass, thêm `osm` vào `api_refresh`. Phê duyệt nhập bộ bàn giao, xuất CSV và gọi API là ba quyết định riêng.
+
+- **Tra cứu → Xuất CSV** tải toàn bộ kết quả theo bộ lọc và thứ tự đang xem, kể cả các trang tiếp theo. CSV dùng UTF-8 BOM, ghi công nguồn, xử lý ô có tiền tố công thức và chỉ xuất các cột công khai. Nếu một địa điểm, giá, điểm hoặc địa chỉ đã đối chiếu phụ thuộc vào nguồn chưa được duyệt, giao diện nêu lý do và cho phép người dùng thu hẹp bộ lọc.
+- **Quản trị → Nhập dữ liệu → API được phép** cho phép chọn một trong năm tỉnh/thành có dữ liệu OSM. **Kiểm tra dữ liệu** gọi Overpass cho các ID đã có trong tỉnh. **Xem trước kết quả** hiển thị số dòng dự kiến thay đổi, các ID thiếu hoặc lỗi, thời điểm lấy dữ liệu và mốc của nguồn nếu có. ViHoRec là bộ đánh giá lịch sử.
+- **Tiếp tục → Xác nhận nhập** ghi các thay đổi đã xem trước. Dịch vụ kiểm tra lại quyền của người lập yêu cầu, quyền nguồn và phiên bản Firestore. Các địa điểm đã chỉnh tay hoặc thay đổi trong lúc xem trước được giữ nguyên. Dữ liệu giá đã xác minh và địa chỉ hiện có được bảo toàn.
+- **Lịch sử nhập** liên kết lượt lấy API với lần ghi thực tế. Có thể mở lại bản xem trước và tiếp tục từ lô đã xác nhận qua phiên đăng nhập mới của cùng quản trị viên. Thao tác tiếp tục sử dụng bản đã lưu trên Firestore.
+
+Các điểm tích hợp trên `PlaceService` là `catalog_with_csv(filters, sort)`, `preview_api_update(token, province)` và `confirm_api_update(token, run_id)`. Hàm danh mục trả bảng, nội dung CSV hoặc lý do tắt tải xuống. Hàm xem trước trả mã yêu cầu, hàm xác nhận trả nhật ký kết quả. Mọi quyền nguồn được lấy từ máy chủ.
+
 ## Tích hợp cho nhóm
 
 - `src/services.py` cung cấp `get_service()`. Hàm `list_public_places(filters, sort)` trả DataFrame theo hợp đồng analytics của A. `scope_frame(kind, province)` trả dữ liệu để dựng các tùy chọn lọc. Khách chỉ thấy các cột được chọn ở giao diện. Collection `places` chứa các địa điểm đã cho phép hiển thị. Lưu trên màn hình quản lý sẽ đưa bản ghi vào danh mục này.
@@ -65,7 +76,7 @@ Trong **Quản trị**, đăng nhập rồi chọn **Thêm địa điểm** ho�
 
 ## Kiểm thử
 
-Trong terminal đã đặt ba biến Emulator ở trên, chạy bộ kiểm thử FR03, FR04 và FR10. Các ca tích hợp dùng Auth và Firestore Emulator. Các ca FR10 dùng namespace demo riêng để kiểm tra cạnh tranh giữa hai phiên, phục hồi khi mất phản hồi commit và nhập tiếp sau lỗi.
+Trong terminal đã đặt ba biến Emulator ở trên, chạy bộ kiểm thử FR03, FR04, FR10 và FR11. Các ca tích hợp dùng Auth và Firestore Emulator. Các ca FR11 bật quyền thử trong tiến trình kiểm thử và mô phỏng phản hồi Overpass để kiểm tra luồng từ xem trước tới xác nhận, tranh chấp phiên bản, mất phản hồi ghi và nhập tiếp sau lỗi.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v

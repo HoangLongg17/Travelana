@@ -7,17 +7,24 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 
 import streamlit as st
 
+from data_pipeline.src.analytics import to_dataframe
+from data_pipeline.src.export import export_filtered_csv
 from data_pipeline.src.import_adapter import firestore_payload
 from data_pipeline.src.permissions import load_permissions
+from data_pipeline.src.refresh import SCOPES, RefreshBusy, SourceError, SourceRateLimited, fetch_osm_scope, request_refresh
 from data_pipeline.src.validation import validate_fee_status, validate_place, validate_price, validate_rating
 from .auth import require_admin
-from .errors import ActionForbidden, Conflict, InvalidPlace, InvalidStoredData, PlaceNotFound, TravelanaError, WriteUncertain, log_event
+from .errors import (
+    ActionForbidden, Conflict, InvalidPlace, InvalidStoredData, PlaceNotFound, QuotaExceeded,
+    TravelanaError, WriteUncertain, log_event,
+)
 from .firestore_client import get_db, setting
 from .imports import HANDOFF, import_handoff, load_handoff, preview_counts
 from .refresh_log import FirestoreRefreshLog
 from .repository import PlaceRepository
 from .runs import read_run, recent_runs, run_info, run_reference
-from .search import check_display_fields, search_frame, search_places
+from .search import check_display_fields, public_records, search_frame, search_places
+from .source_updates import confirm_refresh, stage_preview
 
 
 FIELD_LABELS = {
@@ -69,25 +76,47 @@ class PlaceService:
         self._cache_ttl = cache_ttl
         self._cache = OrderedDict()
 
-    def scope_frame(self, kind=None, province=None):
+    def _snapshot(self, kind=None, province=None):
         with self._lock:
             key = (kind, province)
             cached = self._cache.get(key)
             if cached is not None and monotonic() < cached[0]:
                 self._cache.move_to_end(key)
-                return cached[1].copy()
-            frame = search_frame(self.repo.list_places(kind, province), self.reviewed_free)
+                return cached[1]
+            rows = public_records(self.repo.list_places(kind, province), self.reviewed_free)
+            snapshot = (to_dataframe(rows), rows)
             if self._cache_ttl > 0:
-                self._cache[key] = (monotonic() + self._cache_ttl, frame)
+                self._cache[key] = (monotonic() + self._cache_ttl, snapshot)
                 self._cache.move_to_end(key)
                 if len(self._cache) > 64:
                     self._cache.popitem(last=False)
-            return frame.copy()
+            return snapshot
+
+    def scope_frame(self, kind=None, province=None):
+        frame, _ = self._snapshot(kind, province)
+        return frame.copy()
 
     def list_public_places(self, filters=None, sort="name_asc"):
         filters = filters or {}
         frame = self.scope_frame(filters.get("kind"), filters.get("province"))
         return search_places(frame, filters, sort)
+
+    def catalog_with_csv(self, filters=None, sort="name_asc"):
+        """Return the displayed selection and its authorized CSV from the same Firestore read."""
+        filters = filters or {}
+        frame, rows = self._snapshot(filters.get("kind"), filters.get("province"))
+        selected = search_places(frame, filters, sort)
+        if selected.empty:
+            return selected, None, "Chưa có địa điểm phù hợp để xuất."
+        try:
+            approved = self.source_permissions()["public_csv"]
+            data = export_filtered_csv(selected, rows, approved_sources=approved)
+        except (PermissionError, TravelanaError) as exc:
+            return selected, None, str(exc)
+        except (ValueError, TypeError):
+            log_event("INVALID_EXPORT", "export_csv")
+            return selected, None, "Dữ liệu nguồn chưa hợp lệ để xuất CSV."
+        return selected, data, None
 
     def refresh(self):
         with self._lock:
@@ -184,22 +213,62 @@ class PlaceService:
             raise Conflict("Bộ bàn giao đã thay đổi. Hãy mở lại bản xem trước.")
         return import_handoff(self.repo.db, handoff, run_id, lambda: self.verify_admin(id_token), self.refresh)
 
+    def source_permissions(self):
+        try:
+            return load_permissions(HANDOFF.parent / "config" / "source_permissions.json")
+        except (OSError, TypeError, ValueError) as exc:
+            log_event("SOURCE_CONFIG", "read_source_permissions")
+            raise TravelanaError("Không đọc được cấu hình quyền sử dụng nguồn.") from exc
+
+    def _authorize_refresh(self, id_token, source):
+        actor = self.verify_admin(id_token)
+        if source not in self.source_permissions()["api_refresh"]:
+            log_event("SOURCE_FORBIDDEN", "authorize_refresh", source)
+            raise ActionForbidden("Nguồn chưa được duyệt để cập nhật trực tuyến.")
+        return actor
+
     def refresh_log(self, id_token):
         self.verify_admin(id_token)
+        return FirestoreRefreshLog(self.repo.db, lambda source: self._authorize_refresh(id_token, source))
 
-        def authorize(source):
-            actor = self.verify_admin(id_token)
-            try:
-                policy = load_permissions(HANDOFF.parent / "config" / "source_permissions.json")
-            except (OSError, TypeError, ValueError) as exc:
-                log_event("SOURCE_CONFIG", "authorize_refresh")
-                raise TravelanaError("Không đọc được cấu hình quyền cập nhật nguồn.") from exc
-            if source not in policy["api_refresh"]:
-                log_event("SOURCE_FORBIDDEN", "authorize_refresh", source)
-                raise ActionForbidden("Nguồn chưa được duyệt để cập nhật trực tuyến.")
-            return actor
+    def preview_api_update(self, id_token, province):
+        def authorize():
+            return self._authorize_refresh(id_token, "osm")
 
-        return FirestoreRefreshLog(self.repo.db, authorize)
+        actor = authorize()
+        if province not in SCOPES:
+            raise ActionForbidden("Tỉnh/thành nằm ngoài phạm vi OpenStreetMap đã cấu hình.")
+        records = self.repo.refresh_records(province)
+        if not records:
+            raise TravelanaError("Tỉnh/thành đã chọn chưa có địa điểm OpenStreetMap để cập nhật.")
+        originals = {p["place_id"]: p for p in records}
+        try:
+            preview = request_refresh(
+                id_token, "osm", province, records, verify_admin=lambda _: {"uid": actor, "admin": True},
+                approved_sources={"osm"}, log=self.refresh_log(id_token), fetch=fetch_osm_scope,
+                reviewed_free=self.reviewed_free,
+                prepare_preview=lambda p: stage_preview(self.repo.db, p, originals, authorize),
+            )
+        except TravelanaError:
+            raise
+        except RefreshBusy as exc:
+            raise Conflict(str(exc)) from exc
+        except SourceRateLimited as exc:
+            log_event("OSM_QUOTA", "preview_api_update")
+            raise QuotaExceeded("Overpass đang giới hạn số yêu cầu. Hãy thử lại sau.") from exc
+        except SourceError as exc:
+            log_event("OSM_UNAVAILABLE", "preview_api_update")
+            raise TravelanaError("Không đọc được phản hồi hợp lệ từ OpenStreetMap. Hãy xem lịch sử cập nhật.") from exc
+        except (ValueError, TypeError, KeyError) as exc:
+            log_event("INVALID_REFRESH_DATA", "preview_api_update")
+            raise InvalidStoredData("Định danh hoặc dữ liệu của địa điểm OSM chưa hợp lệ.") from exc
+        except RuntimeError as exc:
+            log_event("JOURNAL_UNCONFIRMED", "preview_api_update")
+            raise TravelanaError("Chưa xác nhận được nhật ký cập nhật. Hãy đối chiếu lịch sử trước khi thử lại.") from exc
+        return preview.run_id
+
+    def confirm_api_update(self, id_token, run_id):
+        return confirm_refresh(self.repo.db, run_id, lambda: self._authorize_refresh(id_token, "osm"), self.refresh)
 
 
 @st.cache_resource(show_spinner=False)

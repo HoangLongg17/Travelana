@@ -65,7 +65,17 @@ class PlaceRepository:
         return [dict(s.to_dict(), place_id=s.id) for s in snapshots]
 
     def list_places(self, kind=None, province=None):
-        return self._scope(kind, province, PUBLIC_FIELDS)
+        # These two identifiers are required on the server to check CSV attribution.
+        return self._scope(kind, province, (*PUBLIC_FIELDS, "source_id", "external_id"))
+
+    def refresh_records(self, province):
+        query = self.places.where(filter=FieldFilter("source_id", "==", "osm"))
+        query = query.where(filter=FieldFilter("province", "==", province)).where(filter=FieldFilter("kind", "==", "attraction"))
+        with database_errors("read_refresh_scope"):
+            docs = query.limit(MAX_SCOPE + 1).get(retry=READ_RETRY, timeout=TIMEOUT)
+        if len(docs) > MAX_SCOPE:
+            raise TravelanaError("Phạm vi cập nhật vượt giới hạn số địa điểm cho một lượt.")
+        return [dict(s.to_dict(), place_id=s.id, version=s.update_time) for s in docs]
 
     def get_public_place(self, place_id):
         with database_errors("read_public_place", place_id):

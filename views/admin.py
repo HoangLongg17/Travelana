@@ -7,7 +7,7 @@ from data_pipeline.collector_v2_1 import PROVINCES
 from data_pipeline.src.analytics import normalize_text
 from src.auth import login
 from src.errors import InvalidPlace, PlaceNotFound, SimilarNames, WriteUncertain
-from .imports import history, import_page, run_detail
+from .imports import api_review, api_source, history, import_page, run_detail
 from .layout import ADMIN_LABEL, CATEGORIES, FEES, KINDS, UNITS, details, go, heading, markdown_text, notice, pager, show
 
 
@@ -432,6 +432,10 @@ def admin_page(service, token, screen):
                 check_write(service, token)
             elif screen == "admin_import":
                 import_page(service, token)
+            elif screen == "admin_api":
+                api_source(service, token)
+            elif screen in ("admin_api_preview", "admin_api_confirm"):
+                api_review(service, token, screen == "admin_api_confirm")
             elif screen == "admin_history":
                 history(service, token)
             elif screen == "admin_run":

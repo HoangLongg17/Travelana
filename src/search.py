@@ -21,7 +21,7 @@ def check_display_fields(record):
         raise InvalidStoredData("Thông tin địa điểm trên Firestore sai định dạng. Vui lòng kiểm tra bản ghi nguồn.")
 
 
-def search_frame(records, reviewed_free=frozenset()):
+def public_records(records, reviewed_free=frozenset()):
     """Keep a place searchable even if an older document has unusable metrics."""
     rows = []
     for record in records:
@@ -46,7 +46,11 @@ def search_frame(records, reviewed_free=frozenset()):
         else:
             p.update(category=None, fee_status=None, fee_status_source=None)
         rows.append(p)
-    return to_dataframe(rows)
+    return rows
+
+
+def search_frame(records, reviewed_free=frozenset()):
+    return to_dataframe(public_records(records, reviewed_free))
 
 
 def metric_groups(frame, metric):

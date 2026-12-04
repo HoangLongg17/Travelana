@@ -55,19 +55,22 @@ Dịch vụ cung cấp `selected` và `records` từ cùng một lần đọc đ
 
 Quyền xuất lấy từ cấu hình của máy chủ. Danh mục ba nguồn gồm `vihorec`, `osm`, `dn_47_2026`. Kiểm tra áp dụng cả cho nguồn rating, giá, trạng thái phí và địa chỉ bốn bảo tàng có nguồn bổ sung. Chỉ một nguồn thiếu quyền cũng làm toàn bộ yêu cầu trả `PermissionError`. Danh sách quyền trong gói là rỗng. Guest chỉ được tải tập đã công bố khi tất cả nguồn liên quan được duyệt. Để thử hành vi mặc định từ dòng lệnh, chạy `python -X utf8 part_a.py export --kind attraction --province "Đà Nẵng" --output ket_qua.csv`. Kiểm thử `test_cli_denial_preserves_file_approved_policy_writes_filtered_csv` chạy cả nhánh cho phép và từ chối trong cấu hình tạm.
 
+Trong ứng dụng Streamlit, `service.catalog_with_csv(filters, sort)` trả `(selected, csv_bytes, reason)` từ cùng một lần đọc danh mục. CSV bao gồm tất cả các trang kết quả. Khi quyền thiếu hoặc kết quả rỗng, `csv_bytes` là `None` và `reason` giải thích lý do.
+
 ## Yêu cầu cập nhật nguồn
 
 ```python
-from data_pipeline.src.permissions import load_permissions
-from data_pipeline.src.refresh import request_refresh
-from src.auth import verify_admin_claims
 from src.services import get_service
 
-# Các import trong ví dụ này chạy từ thư mục gốc Travelana.
-policy = load_permissions('data_pipeline/config/source_permissions.json')
-log = get_service().refresh_log(id_token)
-result = request_refresh(id_token, 'osm', 'Đà Nẵng', existing_records,
-                         verify_admin=verify_admin_claims, approved_sources=policy['api_refresh'], log=log)
+# Khi Admin bấm "Kiểm tra dữ liệu", lưu run_id vào phiên giao diện.
+run_id = get_service().preview_api_update(id_token, 'Đà Nẵng')
+preview = get_service().get_import_run(id_token, run_id)
+```
+
+Chỉ xử lý sự kiện **Xác nhận nhập** khi quản trị viên đã xem các thay đổi.
+
+```python
+receipt = get_service().confirm_api_update(id_token, run_id)
 ```
 
 B cung cấp `verify_admin_claims(token)` để xác minh token, kiểm tra thu hồi và trả về claims có `uid`, `admin is True`. Adapter kiểm tra lại quyền tài khoản và quyền nguồn ở cả bước đặt chỗ và kết thúc. Chức năng cập nhật trực tuyến phụ thuộc vào quyền `api_refresh` cho `osm`. Mỗi yêu cầu tra ranh giới hành chính rồi lấy lại đúng các ID OSM hiện có của một trong năm địa phương.
@@ -81,7 +84,9 @@ B cung cấp `verify_admin_claims(token)` để xác minh token, kiểm tra thu 
 - Adapter được triển khai tại `src/refresh_log.py` ở gốc dự án. Các ca `tests/test_fr10_emulator.py` dùng các client Firestore độc lập để kiểm tra cạnh tranh, hết thời gian giữ chỗ và lỗi commit. Thành viên C có thể dùng trạng thái chờ, bận, lỗi và xem trước khi tích hợp giao diện cập nhật nguồn.
 
 
-`result` ghi mã lần yêu cầu, ngày tải, mốc dữ liệu của nguồn nếu có, số ID yêu cầu, ID thiếu/lỗi và phương án nhập. Nguồn mất kết nối hoặc phản hồi một phần báo lỗi. ID không còn trong kết quả được liệt kê để rà soát. Chỉ các thuộc tính OSM đã đối chiếu được đề xuất cập nhật. Giá, địa chỉ đã kiểm chứng, chỉnh sửa thủ công và phiên bản B đang quản lý được bảo vệ. Trạng thái `preview_ready` và `import_status='not_started'` cho C biết lúc nào có thể hiển thị bước xác nhận.
+`preview` ghi mã lần yêu cầu, ngày tải, mốc dữ liệu của nguồn nếu có, số ID yêu cầu, số ID thiếu hoặc sai, danh sách mẫu và số thay đổi dự kiến. Giao diện báo lỗi khi nguồn mất kết nối, bị giới hạn yêu cầu hoặc trả về phản hồi không hợp lệ. ID không còn trong kết quả được đếm để rà soát. Chỉ các thuộc tính OSM đã đối chiếu được đề xuất cập nhật. Giá, địa chỉ đã kiểm chứng, chỉnh sửa thủ công và phiên bản B đang quản lý được bảo vệ. Trạng thái `preview_ready` và `import_status='not_started'` cho C biết lúc nào có thể hiển thị bước xác nhận.
+
+Trong ứng dụng Streamlit, UI gọi `service.preview_api_update(id_token, province)`. Dịch vụ tự đọc các địa điểm từ Firestore và lưu các trường đề xuất cùng phiên bản từng document tại `import_runs/{run_id}/preview_batches/{index}` trước khi kết thúc lượt lấy nguồn. `service.get_import_run(id_token, run_id)` trả các số đếm, mẫu thay đổi, ngày lấy, mốc nguồn và trạng thái nhập. UI chỉ cần giữ mã lượt. Từ các dòng đã qua xem trước, `service.confirm_api_update(id_token, run_id)` tạo nhật ký `import_runs/apply-{run_id}` với loại `api_import`. Số liệu thực tế, vị trí lô kế tiếp và thay đổi địa điểm được commit cùng nhau. Hai nhật ký liên kết bằng `import_run_id` và `refresh_run_id`.
 
 ## Hồ sơ nguồn
 
