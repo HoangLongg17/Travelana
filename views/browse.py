@@ -70,9 +70,9 @@ def catalog(service):
         "attraction": "Tìm theo tên, khu vực, loại hình, tình trạng phí và giá vé có nguồn.",
     }.get(kind, "Tìm theo tên, khu vực hoặc loại hình tại các địa phương đã khảo sát.")
     try:
-        result = service.list_public_places(filters, sort)
+        result, csv_data, export_note = service.catalog_with_csv(filters, sort)
     except TravelanaError as exc:
-        result, load_error = None, str(exc)
+        result, csv_data, export_note = None, None, str(exc)
     if result is not None and result.empty and filters:
         with st.container(key="ta_narrow"):
             term, province = filters.get("query"), filters.get("province")
@@ -92,9 +92,14 @@ def catalog(service):
                       on_click=go, args=("search",))
             st.button("Bộ lọc & sắp xếp", width=185, key="ta_filters", on_click=go, args=("filter",))
             st.button("Làm mới", width=145, on_click=service.refresh)
-            st.button("Xuất CSV", width=145, disabled=True, help="Chức năng xuất cần quyền sử dụng dữ liệu nguồn.")
+            if csv_data is None:
+                st.button("Xuất CSV", width=145, disabled=True, help=export_note)
+            else:
+                st.download_button("Xuất CSV", csv_data, file_name="travelana-dia-diem.csv",
+                                   mime="text/csv; charset=utf-8", width=145, on_click="ignore",
+                                   help=f"Tải toàn bộ {len(result)} địa điểm theo bộ lọc và thứ tự hiện tại.")
         if result is None:
-            st.error(load_error)
+            st.error(export_note)
             return
         total = len(result)
         if not total:
@@ -115,6 +120,8 @@ def catalog(service):
                     col.button(f"**{title}**\n\n{sub}", width="stretch", key="place_" + row["place_id"],
                                on_click=open_place, args=(row["place_id"],))
         pager(total, PAGE_SIZE, "catalog_page")
+        if export_note:
+            st.caption("Xuất CSV · " + export_note)
 
 
 def search_screen():

@@ -3,6 +3,7 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from typing import Protocol
@@ -13,6 +14,7 @@ else:  # Standalone pipeline commands.
     from collector_v2_1 import OSM, osm_element, province_name
 from .import_adapter import ImportPreview, preview_import
 from .sources import FEES
+from .validation import timestamp
 
 SCOPES = ('Hà Nội', 'Huế', 'Hải Phòng', 'Đà Nẵng', 'Thành phố Hồ Chí Minh')
 EXTERNAL_ID = re.compile(r'(node|way|relation)/([1-9][0-9]*)')
@@ -21,6 +23,10 @@ API_TIMEOUT = 45
 
 
 class SourceError(RuntimeError):
+    pass
+
+
+class SourceRateLimited(SourceError):
     pass
 
 
@@ -43,6 +49,11 @@ def _query(ql):
         if len(payload) > MAX_RESPONSE:
             raise SourceError('Phản hồi vượt giới hạn kích thước.')
         result = json.loads(payload)
+    except HTTPError as exc:
+        exc.close()
+        if exc.code == 429:
+            raise SourceRateLimited('Overpass đang giới hạn số yêu cầu. Hãy thử lại sau.') from exc
+        raise SourceError('Không tải được phản hồi Overpass hợp lệ.') from exc
     except (ValueError, OSError) as exc:
         raise SourceError('Không tải được phản hồi Overpass hợp lệ.') from exc
     if not isinstance(result, dict) or result.get('remark') or not isinstance(result.get('elements'), list):
@@ -62,8 +73,12 @@ def fetch_osm_scope(province, external_ids, *, query=_query):
         by_type[match[1]].append(match[2])
     discovery = query('[out:json][timeout:25];area["ISO3166-1"="VN"]["admin_level"="2"]->.vn;'
                       'rel["boundary"="administrative"]["admin_level"="4"](area.vn);out tags;')
+    if not isinstance(discovery, dict) or discovery.get('remark') or not isinstance(discovery.get('elements'), list):
+        raise SourceError('Overpass trả danh sách ranh giới không hợp lệ.')
     boundaries = set()
     for e in discovery['elements']:
+        if not isinstance(e, dict) or not isinstance(e.get('tags', {}), dict):
+            raise SourceError('Thông tin ranh giới từ Overpass sai định dạng.')
         tags = e.get('tags') or {}
         if (e.get('type') == 'relation' and type(e.get('id')) is int and e['id'] > 0
                 and province_name(tags.get('name:vi') or tags.get('name')) == province):
@@ -129,7 +144,7 @@ def _merge_osm(old, new):
 
 
 def request_refresh(token, source_id, province, existing, *, verify_admin, approved_sources, log,
-                    fetch=fetch_osm_scope):
+                    fetch=fetch_osm_scope, prepare_preview=None, reviewed_free=frozenset()):
     """B injects its trusted, revocation-aware verifier; it returns verified claims or raises."""
     try:
         claims = verify_admin(token) if token else None
@@ -161,6 +176,14 @@ def request_refresh(token, source_id, province, existing, *, verify_admin, appro
         if not isinstance(response, dict) or response.get('remark') or not isinstance(response.get('elements'), list):
             raise SourceError('Phản hồi nguồn chưa đầy đủ.')
         metadata = response.get('osm3s') or {}
+        if not isinstance(metadata, dict):
+            raise SourceError('Mốc dữ liệu Overpass sai định dạng.')
+        source_timestamp = metadata.get('timestamp_osm_base')
+        if source_timestamp is not None:
+            try:
+                timestamp(source_timestamp, 'timestamp_osm_base')
+            except ValueError as exc:
+                raise SourceError('Mốc dữ liệu Overpass sai định dạng.') from exc
         fetched_at = datetime.now(timezone.utc).isoformat()
         old_ids = {key: p['place_id'] for key, p in known.items()}
         seen, invalid, rows = set(), [], []
@@ -179,9 +202,12 @@ def request_refresh(token, source_id, province, existing, *, verify_admin, appro
                 invalid.append(ext)
                 continue
             rows.append(_merge_osm(known[ext], new))
-        plan = preview_import(rows, scoped, mode='update')
-        result = RefreshPreview(run_id, source_id, province, fetched_at, metadata.get('timestamp_osm_base'),
+        plan = preview_import(rows, scoped, mode='update', reviewed_free=reviewed_free)
+        result = RefreshPreview(run_id, source_id, province, fetched_at, source_timestamp,
                                 len(known), sorted(set(known) - seen), invalid, plan)
+        if prepare_preview is not None:
+            # Keep the lease until the server has stored the exact candidates for confirmation.
+            prepare_preview(result)
     except Exception:
         try:
             log.finish(run_id, 'failed')
