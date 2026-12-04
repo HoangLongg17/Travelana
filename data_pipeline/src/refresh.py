@@ -7,9 +7,12 @@ from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from typing import Protocol
 
-from collector_v2_1 import OSM, osm_element, province_name
-from src.import_adapter import ImportPreview, preview_import
-from src.sources import FEES
+if __package__ == 'data_pipeline.src':
+    from ..collector_v2_1 import OSM, osm_element, province_name
+else:  # Standalone pipeline commands.
+    from collector_v2_1 import OSM, osm_element, province_name
+from .import_adapter import ImportPreview, preview_import
+from .sources import FEES
 
 SCOPES = ('Hà Nội', 'Huế', 'Hải Phòng', 'Đà Nẵng', 'Thành phố Hồ Chí Minh')
 EXTERNAL_ID = re.compile(r'(node|way|relation)/([1-9][0-9]*)')

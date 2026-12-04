@@ -1,7 +1,7 @@
 import streamlit as st
 
 from src.auth import require_admin
-from src.errors import AccessDenied, TravelanaError
+from src.errors import AccessDenied, StorageUnavailable, TravelanaError, log_event
 from src.services import get_service
 from views.admin import admin_page, login_page
 from views.browse import catalog, filter_screen, public_place, search_screen
@@ -31,13 +31,20 @@ def main():
         else:
             catalog(get_service())
     except AccessDenied as exc:
-        if token:
+        if token or screen.startswith("admin_"):
             st.session_state.clear()
             st.session_state["auth_notice"] = str(exc)
             show("login")
         st.error(str(exc))
+    except StorageUnavailable as exc:
+        st.error(str(exc))
+        st.button("Thử lại", key="retry_read")
     except TravelanaError as exc:
         st.error(str(exc))
+    except Exception:
+        # SDK errors and corrupt payloads can contain credentials or raw user input.
+        log_event("UNEXPECTED", "render_page")
+        st.error("Ứng dụng gặp lỗi khi xử lý yêu cầu. Hãy mở lại trang hoặc đối chiếu thao tác vừa thực hiện.")
     footer()
 
 

@@ -5,8 +5,11 @@ import re
 import unicodedata
 from datetime import date, datetime
 
-from collector_v2_1 import VIHOREC
-from src.sources import FEES, LEGAL, OFFICIAL
+if __package__ == 'data_pipeline.src':
+    from ..collector_v2_1 import VIHOREC
+else:
+    from collector_v2_1 import VIHOREC
+from .sources import FEES, LEGAL, OFFICIAL
 
 CREDITS = {
     'osm': '© OpenStreetMap contributors (ODbL 1.0) — https://www.openstreetmap.org/copyright',

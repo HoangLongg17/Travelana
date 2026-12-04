@@ -1,6 +1,6 @@
 # Travelana
 
-Ứng dụng Streamlit cho FR03 và FR04 của Vietnam Travel Analytics. Khách mở **Tra cứu** để tìm khách sạn và điểm tham quan. Admin đăng nhập để thêm, mở, sửa hoặc xóa địa điểm trong Cloud Firestore.
+Ứng dụng Streamlit cho FR03, FR04 và FR10 của Vietnam Travel Analytics. Khách mở **Tra cứu** để tìm khách sạn và điểm tham quan. Admin đăng nhập để quản lý địa điểm, nhập bộ bàn giao đã duyệt và xem kết quả trên Cloud Firestore.
 
 ## Chạy với Firebase của nhóm
 
@@ -44,7 +44,16 @@ $env:FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9197"
 
 Bộ bàn giao có 560 khách sạn và 628 điểm tham quan. Trong **Tra cứu**, mở **Bộ lọc & sắp xếp**, chọn **Điểm tham quan** và tỉnh **Đà Nẵng**. Nhập khoảng giá **20.000 đến 50.000 VND**, chọn **Giá thấp đến cao** rồi **Áp dụng**. Kết quả gồm Bảo tàng Đà Nẵng (cơ sở 2), Bảo tàng Mỹ thuật Đà Nẵng và Bảo tàng Đà Nẵng. Chọn một thẻ để xem hồ sơ địa điểm.
 
-Trong **Quản trị**, đăng nhập rồi chọn **Thêm địa điểm** hoặc **Tìm bản ghi**. Mở một bản ghi để xem thông tin và chọn **Sửa bản ghi** hoặc **Xóa bản ghi**. Dữ liệu thử tồn tại trong phiên Emulator. Gói phần A đang ghi `seed_ready=false` cho việc nhập vào dự án dùng chung.
+Trong **Quản trị**, đăng nhập rồi chọn **Thêm địa điểm** hoặc **Tìm bản ghi**. Mở một bản ghi để xem thông tin và chọn **Sửa bản ghi** hoặc **Xóa bản ghi**. Dữ liệu thử tồn tại trong phiên Emulator.
+
+## Đồng bộ và lịch sử nhập (FR10)
+
+- Trong **Quản trị → Nhập dữ liệu**, chọn tệp khách sạn ViHoRec hoặc điểm tham quan OpenStreetMap. Bản xem trước đối chiếu tệp với manifest và các địa điểm hiện có. **Xác nhận nhập** thêm các địa điểm còn thiếu, giữ bản đã sửa thủ công và ghi số thực tế theo từng lô vào `import_runs/{run_id}`.
+- **Quản trị → Lịch sử nhập** hiển thị 30 lần gần nhất. Chọn một lượt để xem nguồn, mã lần nhập, thời điểm theo giờ Việt Nam và số dòng đã xử lý. Với lượt bị gián đoạn, quản trị viên đã bắt đầu lượt đó có thể **Tiếp tục lần nhập** từ lô đã xác nhận. Cùng một mã lần nhập chỉ áp dụng cho cùng tài khoản và cùng nội dung tệp.
+- Danh mục và tổng quan dùng cache đọc tối đa 60 giây theo từng phạm vi truy vấn. Đặt `CACHE_TTL_SECONDS=0` để đọc Firestore mỗi lần. Sau khi thêm, sửa, xóa hoặc ghi một lô nhập, ứng dụng xóa cache của tiến trình đó. Các phiên cùng tiến trình thấy thay đổi ở lần tương tác tiếp theo. Ở tiến trình khác, **Làm mới** đọc ngay hoặc lần tải sau khi hết TTL sẽ đọc dữ liệu mới. Hồ sơ và lịch sử nhập đọc trực tiếp.
+- Dashboard, bản đồ và so sánh có thể dùng cùng DataFrame trả về từ `get_service().list_public_places(filters, sort)` cho `calculate_statistics`, `map_points` và `compare_places` của phần A. Các màn hình này do thành viên C tích hợp.
+- Khi mất phản hồi ghi, **Đối chiếu bản ghi** kiểm tra mã lần ghi hoặc xác nhận địa điểm đã được xóa. Với lượt nhập, **Đối chiếu nhật ký** đọc lại kết quả bằng mã lần nhập. Giao diện có thông báo riêng cho lỗi kết nối, hạn mức, quyền, dữ liệu sai và phiên bản đã thay đổi. Nhật ký kỹ thuật chứa thời điểm, mã lỗi, thao tác và mã tham chiếu đã băm.
+- Adapter `get_service().refresh_log(token)` dùng `refresh_state/{source_id}` và `import_runs/{run_id}`. Hạn chờ giữa hai lượt cùng nguồn là 60 giây. Quyền giữ chỗ của lượt đang chạy dài 300 giây. Quyền gọi API trực tuyến lấy từ `data_pipeline/config/source_permissions.json`.
 
 ## Tích hợp cho nhóm
 
@@ -52,11 +61,11 @@ Trong **Quản trị**, đăng nhập rồi chọn **Thêm địa điểm** ho�
 - `src/search.py` hỗ trợ từ khóa, loại địa điểm, tỉnh, khu vực, loại hình tham quan và tình trạng phí có nguồn. `rating_group` gồm nền tảng, đáy và đỉnh thang điểm. `price_group` gồm loại địa điểm, đơn vị và điều kiện giá VND. Các ngưỡng dùng `rating_min/max` hoặc `price_min/max`. Sắp xếp dùng `name_asc/desc`, `rating_asc/desc` hoặc `price_asc/desc`. Khi lọc hoặc sắp theo chỉ số, kết quả chỉ gồm mẫu hợp lệ trong một nhóm tương thích.
 - `create_place(token, draft_id, data)` trả ID. Giữ UUID của bản nháp đến khi xác nhận kết quả. Với mã ngoài, dịch vụ tạo UUID ổn định từ cặp nguồn và mã ngoài, đồng thời đối chiếu ID cũ của phần A. Các bản cùng tên, loại và tỉnh được đưa cho Admin rà soát.
 - `get_place(token, id)` trả bản ghi quản trị và `version` của Firestore. Truyền đúng phiên bản đã mở vào `update_place(token, id, data, version)` hoặc `delete_place(token, id, version, confirmed_id=id)`. Firestore kiểm tra phiên bản ngay lúc ghi. Các lần chỉnh tay đặt `manual_override=true`, lưu UID người sửa và thời gian máy chủ. `last_write_id` dùng để đối chiếu khi mất phản hồi.
-- Danh sách truy vấn theo loại và tỉnh, cache tối đa 60 giây. Thao tác ghi hoặc nút **Làm mới** xóa cache. Phạm vi trên 2.000 bản ghi yêu cầu thu hẹp để số kết quả phản ánh toàn bộ tập đã chọn.
+- Danh sách truy vấn theo loại và tỉnh. Phạm vi trên 2.000 bản ghi yêu cầu thu hẹp để số kết quả phản ánh toàn bộ tập đã chọn.
 
 ## Kiểm thử
 
-Trong terminal đã đặt ba biến Emulator ở trên, chạy bộ kiểm thử FR03/FR04. Các ca tích hợp cần cả Auth và Firestore Emulator. Các ca này tạo và dọn tài khoản, địa điểm thử của chính chúng.
+Trong terminal đã đặt ba biến Emulator ở trên, chạy bộ kiểm thử FR03, FR04 và FR10. Các ca tích hợp dùng Auth và Firestore Emulator. Các ca FR10 dùng namespace demo riêng để kiểm tra cạnh tranh giữa hai phiên, phục hồi khi mất phản hồi commit và nhập tiếp sau lỗi.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v

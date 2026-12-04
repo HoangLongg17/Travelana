@@ -6,7 +6,8 @@ import streamlit as st
 from data_pipeline.collector_v2_1 import PROVINCES
 from data_pipeline.src.analytics import normalize_text
 from src.auth import login
-from src.errors import InvalidPlace, PlaceNotFound, SimilarNames
+from src.errors import InvalidPlace, PlaceNotFound, SimilarNames, WriteUncertain
+from .imports import history, import_page, run_detail
 from .layout import ADMIN_LABEL, CATEGORIES, FEES, KINDS, UNITS, details, go, heading, markdown_text, notice, pager, show
 
 
@@ -50,6 +51,7 @@ def input_key(field):
 
 def saved(action, place_id, name):
     clear_editor()
+    st.session_state.pop("pending_write", None)
     st.session_state.update(admin_place_id=place_id, admin_result=(action, name))
     show("admin_saved")
 
@@ -212,6 +214,8 @@ def write_editor(service, token, record, data, confirmed=()):
     except SimilarNames as exc:
         st.session_state["edit_candidates"] = exc.candidates
         show("admin_duplicate")
+    except WriteUncertain as exc:
+        pending_write("updated" if "version" in record else "created", data["name"], exc)
     except InvalidPlace as exc:
         fields = {k for k in ("name", "kind", "province", "source_name", "source_url", "source_id") if not data.get(k)}
         if exc.field:
@@ -221,6 +225,42 @@ def write_editor(service, token, record, data, confirmed=()):
         st.session_state["edit_invalid"] = {"fields": sorted(fields), "message": str(exc)}
         show("admin_edit")
     saved(action, pid, data["name"])
+
+
+def pending_write(action, name, error):
+    st.session_state["pending_write"] = dict(action=action, name=name, place_id=error.reference, write_id=error.write_id)
+    show("admin_check_write")
+
+
+def check_write(service, token):
+    pending = st.session_state["pending_write"]
+    action, pid = pending["action"], pending["place_id"]
+    heading(ADMIN_LABEL, "Đối chiếu kết quả ghi", pending["name"])
+    notice("Chưa xác nhận được kết quả", "Hãy đọc lại bản ghi từ Firestore để kiểm tra thao tác vừa thực hiện.")
+    if st.button("Đối chiếu bản ghi", type="primary"):
+        try:
+            record = service.get_place(token, pid)
+        except PlaceNotFound:
+            record = None
+        if ((record is None and action == "deleted")
+                or (record and pending["write_id"] and record.get("last_write_id") == pending["write_id"])):
+            service.refresh()
+            saved(action, pid, pending["name"])
+        st.session_state["pending_write"]["checked"] = True
+        if record:
+            st.session_state["admin_place_id"] = pid
+            st.session_state["pending_write"]["found"] = True
+        else:
+            st.session_state["pending_write"]["found"] = False
+    if pending.get("checked"):
+        if pending["found"]:
+            st.info("Bản ghi đang tồn tại. Hãy mở phiên bản hiện tại để kiểm tra nội dung trước khi thao tác tiếp.")
+            st.button("Xem bản ghi hiện tại", on_click=go, args=("admin_detail",))
+        else:
+            st.info("Firestore chưa có bản ghi với mã này.")
+            if action == "created":
+                st.button("Về bản nháp", on_click=go, args=("admin_edit",))
+    st.button("Về danh sách", on_click=go, args=("admin_manage",))
 
 
 def duplicate_screen(service, token):
@@ -271,6 +311,7 @@ def manage(service, search=False):
             st.button("Thêm địa điểm", type="primary", on_click=open_editor)
             st.button("Tìm bản ghi", on_click=go, args=("admin_search",))
         query, kind, province = "", None, None
+    st.button("Làm mới", on_click=service.refresh)
     places = service.list_public_places({"kind": kind, "province": province, "query": query})
     st.html('<h2 class="ta-section-title">Bản ghi thao tác</h2>')
     if places.empty:
@@ -336,7 +377,10 @@ def delete_screen(service, token):
         st.button("Giữ bản ghi", type="primary", on_click=go, args=("admin_detail",))
         if st.button("Xác nhận xóa", key="ta_danger_confirm"):
             pid = record["place_id"]
-            service.delete_place(token, pid, record["version"], confirmed_id=pid)
+            try:
+                service.delete_place(token, pid, record["version"], confirmed_id=pid)
+            except WriteUncertain as exc:
+                pending_write("deleted", record["name"], exc)
             saved("deleted", pid, record["name"])
 
 
@@ -370,7 +414,7 @@ def admin_page(service, token, screen):
         with side, st.container(key="ta_rail"):
             st.html('<div class="ta-overline">QUẢN TRỊ DỮ LIỆU</div>')
             for label, route in (("Tổng quan", "admin_overview"), ("Địa điểm", "admin_manage"),
-                                 ("Nguồn dữ liệu", None), ("Nhập dữ liệu", None), ("Lịch sử nhập", None),
+                                 ("Nguồn dữ liệu", None), ("Nhập dữ liệu", "admin_import"), ("Lịch sử nhập", "admin_history"),
                                  ("Đăng xuất", "admin_logout")):
                 st.button(label, width="stretch", key="rail_" + label, disabled=route is None, on_click=go, args=(route,))
         with body, st.container(key="ta_admin_content"):
@@ -384,6 +428,14 @@ def admin_page(service, token, screen):
                 duplicate_screen(service, token)
             elif screen == "admin_delete":
                 delete_screen(service, token)
+            elif screen == "admin_check_write":
+                check_write(service, token)
+            elif screen == "admin_import":
+                import_page(service, token)
+            elif screen == "admin_history":
+                history(service, token)
+            elif screen == "admin_run":
+                run_detail(service, token)
             elif screen == "admin_discard":
                 discard_screen()
             elif screen == "admin_saved":
@@ -401,6 +453,8 @@ def admin_page(service, token, screen):
                 left, right = st.columns(2)
                 left.metric("Khách sạn", int(frame.kind.eq("hotel").sum()))
                 right.metric("Điểm tham quan", int(frame.kind.eq("attraction").sum()))
-                st.button("Quản lý địa điểm", type="primary", on_click=go, args=("admin_manage",))
+                with st.container(horizontal=True):
+                    st.button("Quản lý địa điểm", type="primary", on_click=go, args=("admin_manage",))
+                    st.button("Làm mới", on_click=service.refresh)
 
 

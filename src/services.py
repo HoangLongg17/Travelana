@@ -1,5 +1,6 @@
 import json
-from functools import lru_cache
+from collections import OrderedDict
+from math import isfinite
 from threading import RLock
 from time import monotonic
 from uuid import NAMESPACE_URL, UUID, uuid5
@@ -7,12 +8,16 @@ from uuid import NAMESPACE_URL, UUID, uuid5
 import streamlit as st
 
 from data_pipeline.src.import_adapter import firestore_payload
-from data_pipeline.src.validation import validate_place
+from data_pipeline.src.permissions import load_permissions
+from data_pipeline.src.validation import validate_fee_status, validate_place, validate_price, validate_rating
 from .auth import require_admin
-from .errors import InvalidPlace, TravelanaError, WriteUncertain
+from .errors import ActionForbidden, Conflict, InvalidPlace, InvalidStoredData, PlaceNotFound, TravelanaError, WriteUncertain, log_event
 from .firestore_client import get_db, setting
+from .imports import HANDOFF, import_handoff, load_handoff, preview_counts
+from .refresh_log import FirestoreRefreshLog
 from .repository import PlaceRepository
-from .search import search_frame, search_places
+from .runs import read_run, recent_runs, run_info, run_reference
+from .search import check_display_fields, search_frame, search_places
 
 
 FIELD_LABELS = {
@@ -56,19 +61,28 @@ def manual_place_id(draft_id, source_id, external_id):
 
 
 class PlaceService:
-    def __init__(self, repo, *, verify_admin=require_admin, reviewed_free=frozenset()):
+    def __init__(self, repo, *, verify_admin=require_admin, reviewed_free=frozenset(), cache_ttl=60):
         self.repo = repo
         self.verify_admin = verify_admin
         self.reviewed_free = reviewed_free
         self._lock = RLock()
-        self._cached_scope = lru_cache(maxsize=64)(self._read_scope)
-
-    def _read_scope(self, kind, province, ttl_window):
-        return search_frame(self.repo.list_places(kind, province), self.reviewed_free)
+        self._cache_ttl = cache_ttl
+        self._cache = OrderedDict()
 
     def scope_frame(self, kind=None, province=None):
         with self._lock:
-            return self._cached_scope(kind, province, int(monotonic() // 60)).copy()
+            key = (kind, province)
+            cached = self._cache.get(key)
+            if cached is not None and monotonic() < cached[0]:
+                self._cache.move_to_end(key)
+                return cached[1].copy()
+            frame = search_frame(self.repo.list_places(kind, province), self.reviewed_free)
+            if self._cache_ttl > 0:
+                self._cache[key] = (monotonic() + self._cache_ttl, frame)
+                self._cache.move_to_end(key)
+                if len(self._cache) > 64:
+                    self._cache.popitem(last=False)
+            return frame.copy()
 
     def list_public_places(self, filters=None, sort="name_asc"):
         filters = filters or {}
@@ -77,14 +91,36 @@ class PlaceService:
 
     def refresh(self):
         with self._lock:
-            self._cached_scope.cache_clear()
+            self._cache.clear()
 
     def get_place(self, id_token, place_id):
         self.verify_admin(id_token)
-        return self.repo.get_place(place_id)
+        try:
+            record = self.repo.get_place(place_id)
+        except PlaceNotFound:
+            self.refresh()
+            raise
+        check_display_fields(record)
+        try:
+            validate_price(record.get("price"), place_id, record["kind"], self.reviewed_free)
+            validate_rating(record.get("rating"))
+            if record["kind"] == "attraction":
+                validate_fee_status(record.get("fee_status"), record.get("fee_status_source"))
+            for field in ("latitude", "longitude"):
+                value = record.get(field)
+                if value is not None and (type(value) not in (int, float) or not isfinite(value)):
+                    raise ValueError
+        except (ValueError, TypeError, OverflowError) as exc:
+            log_event("INVALID_RECORD", "read_admin_place", place_id)
+            raise InvalidStoredData("Thông tin giá, phí, đánh giá hoặc tọa độ của bản ghi trên Firestore sai định dạng.") from exc
+        return record
 
     def public_detail(self, place_id):
-        record = self.repo.get_public_place(place_id)
+        try:
+            record = self.repo.get_public_place(place_id)
+        except PlaceNotFound:
+            self.refresh()
+            raise
         row = search_frame([record], self.reviewed_free).iloc[0].to_dict()
         row["description"] = record.get("description")
         row["collected_at"] = record.get("collected_at")
@@ -95,13 +131,14 @@ class PlaceService:
             validated = validate_place(dict(data, place_id=place_id), reviewed_free=self.reviewed_free)
             return firestore_payload(validated)
         except (ValueError, TypeError, OverflowError) as exc:
+            log_event("VALIDATION", "validate_place", place_id)
             field = str(exc).partition(" ")[2]
             raise InvalidPlace(validation_message(exc), field if field in FIELD_LABELS else None) from exc
 
     def _write(self, operation, *args):
         try:
             result = operation(*args)
-        except WriteUncertain:
+        except (WriteUncertain, Conflict, PlaceNotFound):
             self.refresh()
             raise
         self.refresh()
@@ -126,9 +163,54 @@ class PlaceService:
             raise TravelanaError("Cần xác nhận đúng địa điểm trước khi xóa.")
         self._write(self.repo.delete_place, place_id, expected_version)
 
+    def list_import_runs(self, id_token):
+        self.verify_admin(id_token)
+        return recent_runs(self.repo.db)
+
+    def get_import_run(self, id_token, run_id):
+        self.verify_admin(id_token)
+        snap = read_run(run_reference(self.repo.db, run_id))
+        return run_info(snap)
+
+    def preview_handoff(self, id_token, source):
+        self.verify_admin(id_token)
+        handoff = load_handoff(source)
+        return handoff.digest, preview_counts(self.repo.db, handoff)
+
+    def import_handoff(self, id_token, source, run_id, expected_digest):
+        self.verify_admin(id_token)
+        handoff = load_handoff(source)
+        if handoff.digest != expected_digest:
+            raise Conflict("Bộ bàn giao đã thay đổi. Hãy mở lại bản xem trước.")
+        return import_handoff(self.repo.db, handoff, run_id, lambda: self.verify_admin(id_token), self.refresh)
+
+    def refresh_log(self, id_token):
+        self.verify_admin(id_token)
+
+        def authorize(source):
+            actor = self.verify_admin(id_token)
+            try:
+                policy = load_permissions(HANDOFF.parent / "config" / "source_permissions.json")
+            except (OSError, TypeError, ValueError) as exc:
+                log_event("SOURCE_CONFIG", "authorize_refresh")
+                raise TravelanaError("Không đọc được cấu hình quyền cập nhật nguồn.") from exc
+            if source not in policy["api_refresh"]:
+                log_event("SOURCE_FORBIDDEN", "authorize_refresh", source)
+                raise ActionForbidden("Nguồn chưa được duyệt để cập nhật trực tuyến.")
+            return actor
+
+        return FirestoreRefreshLog(self.repo.db, authorize)
+
 
 @st.cache_resource(show_spinner=False)
 def get_service():
     entries = setting("reviewed_free", [])
     evidence = frozenset((v["place_id"], v["source_url"], v["conditions"]) for v in entries)
-    return PlaceService(PlaceRepository(get_db()), reviewed_free=evidence)
+    try:
+        ttl = int(setting("CACHE_TTL_SECONDS", 60))
+        if ttl < 0:
+            raise ValueError
+    except (ValueError, TypeError) as exc:
+        log_event("INVALID_CONFIG", "cache_ttl")
+        raise TravelanaError("CACHE_TTL_SECONDS phải là một số nguyên không âm.") from exc
+    return PlaceService(PlaceRepository(get_db()), reviewed_free=evidence, cache_ttl=ttl)

@@ -83,6 +83,7 @@ def catalog(service):
             with st.container(horizontal=True, key="ta_actions"):
                 st.button("Sửa từ khóa", type="primary", on_click=go, args=("search",))
                 st.button("Xóa bộ lọc", on_click=apply_filters, args=({},))
+                st.button("Làm mới", on_click=service.refresh)
         return
     with st.container(key="ta_catalog"):
         heading("DANH MỤC  /  " + KINDS.get(kind, "Việt Nam").upper(), "Tra cứu địa điểm", description)
@@ -296,6 +297,7 @@ def public_place(service):
             with st.container(horizontal=True):
                 st.button("So sánh mẫu", disabled=True)
                 st.button("Về danh sách", on_click=go, args=("catalog",))
+                st.button("Làm mới", on_click=service.refresh)
             st.caption("Mô tả · " + (row["description"] or "Chưa có dữ liệu"))
         query = ", ".join(v for v in (row["name"], row["address"], row["province"]) if v)
         st.link_button("Google Maps", "https://www.google.com/maps/search/?" + urlencode({"api": 1, "query": query}))
