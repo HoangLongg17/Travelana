@@ -1,10 +1,10 @@
 {
   "package_version": "3.3-rc5-price",
   "contract_version": "3.2",
-  "approved_for_seed": false,
-  "cloud_write_authorized": false,
+  "approved_for_seed": true,
+  "cloud_write_authorized": true,
   "public_csv_authorized": false,
   "api_refresh_authorized": false,
-  "scope": "local_review_only",
-  "reason": "Prior RC4/RC5 approvals do not cover normalized price conditions or new hashes"
+  "scope": "firebase_test_only",
+  "reason": "RC5 approved for Firebase test integration on 2026-12-05"
 }
