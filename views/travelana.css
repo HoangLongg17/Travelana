@@ -113,6 +113,11 @@
 .st-key-ta_login [data-testid="stHorizontalBlock"]:has(.ta-login-card) { display:grid; grid-template-columns:minmax(0,524fr) minmax(0,568fr); gap:6.5%; align-items:start; }
 .st-key-ta_login [data-testid="stHorizontalBlock"]:has(.ta-login-card) > [data-testid="stColumn"] { width:100%; min-width:0; }
 .st-key-ta_login_form { max-width:525px; }
+.stApp :is(.st-key-ta_invalid_email,.st-key-ta_invalid_password) :is([data-testid="stTextInputRootElement"],[data-baseweb="input"]) { border-color:#ad392b; }
+.stApp :is(.st-key-ta_invalid_email,.st-key-ta_invalid_password) input::placeholder { color:#ad392b; }
+@media (min-width:761px) {
+  .st-key-ta_login_form:has(.st-key-confirm_logout) .ta-heading h1 { min-height:2.52em; }
+}
 .ta-login-card { max-width:524px; overflow:hidden; border-radius:20px; background:#123b32; color:#fff; }
 .ta-login-card img { display:block; width:100%; aspect-ratio:524/409; object-fit:cover; }
 .ta-login-card > div { min-height:189px; padding:30px 28px 44px; }

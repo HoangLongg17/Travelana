@@ -1,5 +1,6 @@
 import unittest
 from pathlib import Path
+from time import time
 from unittest.mock import Mock, patch
 
 from firebase_admin import auth, exceptions
@@ -70,9 +71,12 @@ class SyncTests(unittest.TestCase):
             self.assertNotIn(raw, event + str(caught.exception))
 
     @patch("src.auth.get_app")
+    @patch("src.auth.auth.get_user")
     @patch("src.auth.auth.verify_id_token")
-    def test_auth_failure_types_and_revocation_check(self, verify, _get_app):
-        verify.return_value = {"admin": True, "uid": "qa"}
+    def test_auth_failure_types_and_revocation_check(self, verify, get_user, _get_app):
+        verify.return_value = {"admin": True, "uid": "qa", "exp": int(time()) + 3600}
+        get_user.return_value.custom_claims = {"admin": True}
+        get_user.return_value.disabled = False
         self.assertEqual(require_admin("opaque"), "qa")
         self.assertTrue(verify.call_args.kwargs["check_revoked"])
         for error, expected in ((auth.RevokedIdTokenError("revoked"), AccessDenied),

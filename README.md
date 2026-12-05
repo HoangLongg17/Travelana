@@ -1,6 +1,6 @@
 # Travelana
 
-Ứng dụng Streamlit cho FR03, FR04, FR10 và FR11 của Vietnam Travel Analytics. Khách mở **Tra cứu** để tìm khách sạn, điểm tham quan và xuất kết quả được phép. Admin đăng nhập để quản lý địa điểm, nhập bộ bàn giao và cập nhật nguồn đã duyệt trên Cloud Firestore.
+Ứng dụng Streamlit cho FR03, FR04, FR10, FR11 và FR12 của Vietnam Travel Analytics. Khách mở **Tra cứu** để tìm khách sạn, điểm tham quan và xuất kết quả được phép. Admin đăng nhập để quản lý địa điểm, nhập bộ bàn giao và cập nhật nguồn đã duyệt trên Cloud Firestore.
 
 ## Chạy với Firebase của nhóm
 
@@ -22,7 +22,30 @@ Chạy lệnh sau trong terminal mới để mở ứng dụng với dự án m�
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Đăng nhập Admin dùng tài khoản Email/Password mà chủ dự án đã cấp custom claim `admin=true`. Mỗi lệnh ghi xác minh lại ID token với `check_revoked=True`. Quy tắc trong `firestore.rules` chặn truy cập từ SDK phía trình duyệt. Streamlit gọi Admin SDK từ máy chủ.
+## Đăng nhập, đăng xuất và quyền quản trị (FR12)
+
+Khách có thể tra cứu ngay khi mở web. Nút **Quản trị** hoặc đường dẫn `/?page=admin` mở khu vực quản trị sau khi xác thực. Streamlit gửi email và mật khẩu đến Firebase Authentication, kiểm tra ID token bằng Admin SDK với `check_revoked=True` và đối chiếu claim `admin=true` của token với quyền hiện tại của tài khoản. Mỗi thao tác thêm, sửa, xóa, nhập và cập nhật nguồn đều kiểm tra quyền tại máy chủ. Chỉ ID token được giữ trong phiên Streamlit. Khi phiên hết hạn hoặc mất quyền, ứng dụng xóa token và bản nháp quản trị. **Đăng xuất → Đăng xuất** kết thúc phiên hiện tại và đưa người dùng về Tra cứu.
+
+### Cấp quyền cho một tài khoản
+
+1. Chủ dự án mở **Firebase Console → Authentication → Sign-in method** và bật **Email/Password**. Trong **Users**, chọn tài khoản có sẵn hoặc tạo tài khoản mới rồi sao chép UID.
+2. Trên máy quản trị, cấu hình Google Application Default Credentials (ADC) của chủ dự án hoặc người được ủy quyền đọc và cập nhật người dùng Firebase Authentication. Chạy lệnh dưới đây từ thư mục dự án, thay `UID_TAI_KHOAN` bằng UID vừa sao chép.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.admin_role grant UID_TAI_KHOAN --project travelana-21226
+```
+
+3. Người dùng mở **Quản trị** và đăng nhập bằng email/mật khẩu để nhận phiên có quyền mới.
+
+### Thu hồi quyền
+
+Chủ dự án dùng lệnh sau để gỡ claim Admin và thu hồi các phiên Firebase của tài khoản. Các custom claim khác được giữ lại. Nếu Firebase báo gián đoạn ở bước thu hồi phiên, chạy lại cùng lệnh. [Quyền tùy chỉnh trong Firebase](https://firebase.google.com/docs/auth/admin/custom-claims) · [Quản lý phiên Firebase](https://firebase.google.com/docs/auth/admin/manage-sessions)
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.admin_role revoke UID_TAI_KHOAN --project travelana-21226
+```
+
+Tài khoản chạy web chỉ cần quyền đọc trạng thái người dùng Firebase Auth và quyền truy cập dữ liệu Firestore phục vụ nghiệp vụ. Lệnh cấp, thu hồi claim chạy riêng bằng danh tính quản trị có quyền `firebaseauth.users.get` và `firebaseauth.users.update`. Quy tắc trong `firestore.rules` chặn truy cập trực tiếp từ client. Danh tính và quyền của người dùng nằm trong Firebase Authentication.
 
 ## Chạy thử cục bộ với dữ liệu phần A
 
@@ -57,7 +80,7 @@ Trong **Quản trị**, đăng nhập rồi chọn **Thêm địa điểm** ho�
 
 ## Xuất CSV và cập nhật trực tuyến (FR11)
 
-Quyền của từng nguồn được cấu hình trên máy chủ trong `data_pipeline/config/source_permissions.json`. Hai danh sách mặc định rỗng. Khi nhóm duyệt quyền xuất, thêm mã nguồn tương ứng vào `public_csv` (`vihorec`, `osm`, `dn_47_2026`). Khi nhóm duyệt gọi Overpass, thêm `osm` vào `api_refresh`. Phê duyệt nhập bộ bàn giao, xuất CSV và gọi API là ba quyết định riêng.
+Trong `data_pipeline/config/source_permissions.json`, danh sách `public_csv` cho phép xuất điểm tham quan OpenStreetMap (`osm`), khách sạn ViHoRec (`vihorec`) và dữ liệu giá vé Đà Nẵng (`dn_47_2026`). Danh sách `api_refresh` đang rỗng. Khi nhóm duyệt gọi Overpass, thêm `osm` vào danh sách này.
 
 - **Tra cứu → Xuất CSV** tải toàn bộ kết quả theo bộ lọc và thứ tự đang xem, kể cả các trang tiếp theo. CSV dùng UTF-8 BOM, ghi công nguồn, xử lý ô có tiền tố công thức và chỉ xuất các cột công khai. Nếu một địa điểm, giá, điểm hoặc địa chỉ đã đối chiếu phụ thuộc vào nguồn chưa được duyệt, giao diện nêu lý do và cho phép người dùng thu hẹp bộ lọc.
 - **Quản trị → Nhập dữ liệu → API được phép** cho phép chọn một trong năm tỉnh/thành có dữ liệu OSM. **Kiểm tra dữ liệu** gọi Overpass cho các ID đã có trong tỉnh. **Xem trước kết quả** hiển thị số dòng dự kiến thay đổi, các ID thiếu hoặc lỗi, thời điểm lấy dữ liệu và mốc của nguồn nếu có. ViHoRec là bộ đánh giá lịch sử.
@@ -76,7 +99,7 @@ Các điểm tích hợp trên `PlaceService` là `catalog_with_csv(filters, sor
 
 ## Kiểm thử
 
-Trong terminal đã đặt ba biến Emulator ở trên, chạy bộ kiểm thử FR03, FR04, FR10 và FR11. Các ca tích hợp dùng Auth và Firestore Emulator. Các ca FR11 bật quyền thử trong tiến trình kiểm thử và mô phỏng phản hồi Overpass để kiểm tra luồng từ xem trước tới xác nhận, tranh chấp phiên bản, mất phản hồi ghi và nhập tiếp sau lỗi.
+Trong terminal đã đặt ba biến Emulator ở trên, chạy bộ kiểm thử FR03, FR04, FR10, FR11 và FR12. Các ca tích hợp dùng Auth và Firestore Emulator. Các ca FR11 bật quyền thử trong tiến trình kiểm thử và mô phỏng phản hồi Overpass để kiểm tra luồng từ xem trước tới xác nhận, tranh chấp phiên bản, mất phản hồi ghi và nhập tiếp sau lỗi. Các ca FR12 kiểm tra quyền trên các đường ghi, đăng nhập, hết hạn, mất quyền và đăng xuất. Tài khoản cho các ca này được tạo tạm trong Auth Emulator.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v

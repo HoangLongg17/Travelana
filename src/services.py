@@ -15,7 +15,7 @@ from data_pipeline.src.refresh import SCOPES, RefreshBusy, SourceError, SourceRa
 from data_pipeline.src.validation import validate_fee_status, validate_place, validate_price, validate_rating
 from .auth import require_admin
 from .errors import (
-    ActionForbidden, Conflict, InvalidPlace, InvalidStoredData, PlaceNotFound, QuotaExceeded,
+    AccessDenied, ActionForbidden, Conflict, InvalidPlace, InvalidStoredData, PlaceNotFound, QuotaExceeded,
     TravelanaError, WriteUncertain, log_event,
 )
 from .firestore_client import get_db, setting
@@ -263,6 +263,8 @@ class PlaceService:
             log_event("INVALID_REFRESH_DATA", "preview_api_update")
             raise InvalidStoredData("Định danh hoặc dữ liệu của địa điểm OSM chưa hợp lệ.") from exc
         except RuntimeError as exc:
+            if isinstance(exc.__cause__, AccessDenied):
+                raise exc.__cause__ from None
             log_event("JOURNAL_UNCONFIRMED", "preview_api_update")
             raise TravelanaError("Chưa xác nhận được nhật ký cập nhật. Hãy đối chiếu lịch sử trước khi thử lại.") from exc
         return preview.run_id

@@ -5,29 +5,9 @@ import streamlit as st
 
 from data_pipeline.collector_v2_1 import PROVINCES
 from data_pipeline.src.analytics import normalize_text
-from src.auth import login
 from src.errors import InvalidPlace, PlaceNotFound, SimilarNames, WriteUncertain
 from .imports import api_review, api_source, history, import_page, run_detail
 from .layout import ADMIN_LABEL, CATEGORIES, FEES, KINDS, UNITS, details, go, heading, markdown_text, notice, pager, show
-
-
-def login_page():
-    with st.container(key="ta_login"):
-        cover, form = st.columns([524, 568])
-        with cover:
-            st.html('<div class="ta-login-card"><img src="app/static/hoi-an.png" alt="Phố cổ Hội An bên sông">'
-                    '<div><small>KHÔNG GIAN QUẢN TRỊ</small><h2>Vietnam Travel Analytics</h2>'
-                    '<p>Danh mục và nguồn dữ liệu du lịch Việt Nam.</p></div></div>')
-        with form, st.container(key="ta_login_form"):
-            heading("KHÔNG GIAN QUẢN TRỊ", "Đăng nhập quản trị", "Dành cho thành viên được cấp quyền quản lý dữ liệu.")
-            with st.form("login", clear_on_submit=True):
-                email = st.text_input("Email", placeholder="Nhập địa chỉ email", autocomplete="username")
-                password = st.text_input("Mật khẩu", placeholder="Nhập mật khẩu", type="password", autocomplete="current-password")
-                submitted = st.form_submit_button("Đăng nhập", type="primary")
-            if submitted:
-                st.session_state["id_token"] = login(email, password)
-                show("admin_manage")
-            st.button("Tiếp tục xem với vai trò khách", key="ta_guest_link", on_click=go, args=("catalog",))
 
 
 def clear_editor():
@@ -444,13 +424,6 @@ def admin_page(service, token, screen):
                 discard_screen()
             elif screen == "admin_saved":
                 saved_screen()
-            elif screen == "admin_logout":
-                heading("KHÔNG GIAN QUẢN TRỊ", "Đăng xuất khỏi quản trị?", "Phiên quản trị trên trình duyệt này sẽ kết thúc.")
-                with st.container(horizontal=True):
-                    if st.button("Đăng xuất", type="primary", key="confirm_logout"):
-                        st.session_state.clear()
-                        show("catalog")
-                    st.button("Ở lại", on_click=go, args=("admin_manage",))
             else:
                 heading("KHÔNG GIAN QUẢN TRỊ", "Tổng quan quản trị", "Quản lý danh mục địa điểm và nguồn dữ liệu khảo sát.")
                 frame = service.scope_frame()
