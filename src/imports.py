@@ -199,6 +199,8 @@ def import_handoff(db, handoff, run_id, authorize, invalidate):
         try:
             state = run_transaction(db, run, "import_batch", lambda tx: _batch(db, tx, run, handoff, actor))
         except TravelanaError as exc:
+            if authorize() != actor:
+                raise Conflict("Tài khoản thực hiện lần nhập đã thay đổi.")
             state = _record_interruption(db, run, handoff, actor, exc)
         finally:
             invalidate()

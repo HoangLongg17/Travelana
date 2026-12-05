@@ -3,22 +3,22 @@ import streamlit as st
 from src.auth import require_admin
 from src.errors import AccessDenied, StorageUnavailable, TravelanaError, log_event
 from src.services import get_service
-from views.admin import admin_page, login_page
+from views.admin import admin_page
+from views.auth import auth_page, end_session
 from views.browse import catalog, filter_screen, public_place, search_screen
-from views.layout import footer, show, styles, topbar
+from views.layout import footer, styles, topbar
 
 
 def main():
     st.set_page_config(page_title="Travelana · Tra cứu địa điểm", layout="wide")
     styles()
     token = st.session_state.get("id_token")
-    screen = st.session_state.get("screen", "catalog")
+    start_screen = "admin_manage" if st.query_params.get("page") == "admin" else "catalog"
+    screen = st.session_state.get("screen", start_screen)
     topbar(screen, bool(token))
-    if notice := st.session_state.pop("auth_notice", None):
-        st.warning(notice)
     try:
-        if screen == "login":
-            login_page()
+        if screen.startswith("login") or screen == "admin_logout":
+            auth_page(screen)
         elif screen.startswith("admin_"):
             require_admin(token)
             admin_page(get_service(), token, screen)
@@ -31,11 +31,8 @@ def main():
         else:
             catalog(get_service())
     except AccessDenied as exc:
-        if token or screen.startswith("admin_"):
-            st.session_state.clear()
-            st.session_state["auth_notice"] = str(exc)
-            show("login")
-        st.error(str(exc))
+        end_session(exc)
+        st.rerun()
     except StorageUnavailable as exc:
         st.error(str(exc))
         st.button("Thử lại", key="retry_read")

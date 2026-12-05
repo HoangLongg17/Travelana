@@ -21,7 +21,9 @@ class LocalEntryTests(unittest.TestCase):
         return code, out.getvalue(), err.getvalue()
 
     def test_validate_source_permissions(self):
-        self.assertEqual(load_permissions(ROOT / 'config/source_permissions.json')['public_csv'], frozenset())
+        policy = load_permissions(ROOT / 'config/source_permissions.json')
+        self.assertEqual(policy['public_csv'], {'osm', 'vihorec', 'dn_47_2026'})
+        self.assertEqual(policy['api_refresh'], set())
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / 'policy.json'
             for value in ({}, {'api_refresh': ['vihorec'], 'public_csv': []}, {'public_csv': 'osm', 'api_refresh': []}):

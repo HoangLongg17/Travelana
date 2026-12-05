@@ -1,4 +1,4 @@
 {
-  "public_csv": [],
+  "public_csv": ["osm", "vihorec", "dn_47_2026"],
   "api_refresh": []
 }
