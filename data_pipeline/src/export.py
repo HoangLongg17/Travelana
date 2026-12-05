@@ -7,15 +7,26 @@ from datetime import date, datetime
 
 if __package__ == 'data_pipeline.src':
     from ..collector_v2_1 import VIHOREC
-else:
+else:  # Standalone pipeline entry points.
     from collector_v2_1 import VIHOREC
 from .sources import FEES, LEGAL, OFFICIAL
+from .enrichment import read_changes
+from .enrichment_sources import registry, field_source
+from functools import lru_cache
 
 CREDITS = {
     'osm': '© OpenStreetMap contributors (ODbL 1.0) — https://www.openstreetmap.org/copyright',
     'vihorec': 'MinhDS / ViHoRec (CC BY-NC 4.0) — https://huggingface.co/datasets/MinhDS/ViHoRec',
     'dn_47_2026': 'HĐND thành phố Đà Nẵng, NQ 47/2026/NQ-HĐND',
 }
+CREDITS.update({sid: row['name'] + ' — ' + row['url'] for sid, row in registry().items()})
+
+
+@lru_cache(maxsize=1)
+def _enrichment_changes():
+    return read_changes()
+
+
 PUBLIC_FIELDS = ('name', 'kind', 'province', 'area', 'category', 'address', 'fee_status', 'fee_status_source',
                  'rating_score', 'rating_source', 'scale_min', 'scale_max', 'review_count', 'rating_period',
                  'rating_source_url', 'price_amount_vnd', 'price_unit', 'price_conditions', 'price_observed_at',
@@ -40,9 +51,14 @@ def _public_row(p, approved):
         raise PermissionError('Mã ngoài OSM không khớp nguồn địa điểm.')
     dependencies = {base}
     r, q = p.get('rating') or {}, p.get('price') or {}
-    for field in (r, q):
-        if field:
-            dependencies.add(_source_for_url(field.get('source_url')))
+    if r:
+        dependencies.add(_source_for_url(r.get('source_url')))
+    if q:
+        try:
+            sid = _source_for_url(q.get('source_url'))
+        except PermissionError:
+            sid = field_source(p['place_id'], 'price', q.get('source_url'))
+        dependencies.add(sid)
     fee_url = p.get('fee_status_source')
     if fee_url or p.get('fee_status') in ('osm_marked_paid', 'osm_marked_free'):
         dependencies.add(_source_for_url(fee_url))
@@ -51,6 +67,16 @@ def _public_row(p, approved):
     if not dependencies.issubset(approved):
         raise PermissionError('Tập đã lọc có nguồn chưa được phép xuất.')
     row = {key: p.get(key) for key in ('name', 'kind', 'province', 'area', 'address', 'source_name', 'source_url')}
+    # Do not attribute privately sourced locations to the original OSM or ViHoRec feed.
+    change = _enrichment_changes().get(p['place_id'], {})
+    for key in ('area', 'address'):
+        if key not in change.get('sources', {}):
+            continue
+        sid = field_source(p['place_id'], key, change['sources'][key])
+        if sid in approved and p.get(key) == change['fields'][key]:
+            dependencies.add(sid)
+        else:
+            row[key] = None
     row.update(category=p.get('category') if p['kind'] == 'attraction' else None,
                fee_status=p.get('fee_status') if p['kind'] == 'attraction' else None, fee_status_source=fee_url,
                rating_score=r.get('score'), rating_source=r.get('source_name'), scale_min=r.get('scale_min'),

@@ -24,7 +24,7 @@ HANDOFF = ROOT / 'handoff'
 HOTELS = read_import(HANDOFF / 'hotels.json')
 ATTRACTIONS = read_import(HANDOFF / 'attractions.json')
 PAID = next(p for p in ATTRACTIONS if p['price'])
-HOTEL = HOTELS[0]
+HOTEL = next(p for p in HOTELS if p['price'] is None)
 OSM = next(p for p in ATTRACTIONS if p['price'] is None)
 VERSION = datetime(2026, 12, 1, tzinfo=timezone.utc)
 
@@ -70,7 +70,8 @@ class ImportTests(unittest.TestCase):
             write_import_csv(f, records)
             plan = preview_import(read_import(f))
         self.assertEqual(plan.inserts, [firestore_payload(p) for p in records])
-        self.assertEqual(plan.coverage['attraction']['priced'], 4)
+        self.assertEqual(plan.coverage['attraction']['priced'], 37)
+        self.assertEqual(plan.coverage['hotel']['priced'], 327)
 
     def test_idempotent_replay_entire_snapshot(self):
         records = HOTELS + ATTRACTIONS
@@ -230,7 +231,7 @@ class AnalysisTests(unittest.TestCase):
 
 class ExportTests(unittest.TestCase):
     def test_exact_filtered_order_and_no_internal_fields(self):
-        records = [dict(p, updated_by='private', note='private') for p in HOTELS[:4]]
+        records = [dict(p, updated_by='private', note='private') for p in [r for r in HOTELS if r['price'] is None][:4]]
         subset = to_dataframe(records).iloc[[3, 1]]
         result = export_filtered_csv(subset, records, approved_sources={'vihorec'})
         self.assertTrue(result.startswith(b'\xef\xbb\xbf'))
@@ -440,6 +441,37 @@ class RefreshTests(unittest.TestCase):
                          dict(elements='invalid'), dict(remark='timeout', elements=[])]:
             with self.assertRaises(SourceError):
                 self.run_request(fetch=lambda *_: response, log=MemoryRefreshLog())
+
+    def test_rc3_rate_limit_retains_backend_exception(self):
+        from urllib.error import HTTPError
+        from src.refresh import SourceRateLimited
+        opener = Mock()
+        opener.open.side_effect = HTTPError('https://example.org', 429, 'rate limited', {}, None)
+        with patch('src.refresh.build_opener', return_value=opener), self.assertRaises(SourceRateLimited):
+            _query('test')
+        opener.open.assert_called_once()
+
+    def test_rc3_stages_preview_before_releasing_lease(self):
+        from src.refresh import request_refresh
+        def stage(preview):
+            self.assertEqual(self.log.runs[preview.run_id]['status'], 'running')
+            self.assertEqual(preview.status, 'preview_ready')
+        staged = Mock(side_effect=stage)
+        result = self.run_request(prepare_preview=staged, reviewed_free=frozenset())
+        staged.assert_called_once_with(result)
+        self.assertEqual(self.log.runs[result.run_id]['status'], 'preview_ready')
+
+    def test_rc3_failed_stage_records_failure(self):
+        staged = Mock(side_effect=OSError('stage failed'))
+        with self.assertRaises(OSError):
+            self.run_request(prepare_preview=staged)
+        self.assertEqual(next(iter(self.log.runs.values()))['status'], 'failed')
+
+    def test_rc3_invalid_source_timestamp_rejected(self):
+        with self.assertRaises(SourceError):
+            self.run_request(fetch=lambda *_: {'elements': [self.element()],
+                             'osm3s': {'timestamp_osm_base': 'invalid'}})
+        self.assertEqual(next(iter(self.log.runs.values()))['status'], 'failed')
 
     def test_http_transport_success_bad_http_and_partial(self):
         def transport(data):
