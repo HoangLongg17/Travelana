@@ -8,6 +8,8 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
 
+from src.sources import CONDITIONS
+from src.price_cleaning import restore_original_prices
 from src.analytics import calculate_statistics, filter_places, to_dataframe
 from src.import_adapter import preview_import, read_import
 
@@ -116,14 +118,45 @@ def checks(folder):
     priced = {p['external_id']: p['price']['amount_vnd'] for p in attractions if p['price']}
     for ext, amount in tariffs.items():
         check('Giá vé phổ thông (VND)', ext, amount, priced.get(ext))
-    fee = stats['attraction_price']
-    check('Số điểm có giá vé', 'Cùng điều kiện', len(tariffs), fee['valid'])
-    check('Thiếu giá vé', 'Điểm tham quan', len(attractions) - len(tariffs), fee['missing'])
+    additions = load_json(ROOT / 'data/enrichment/20261203/bo_sung.json')
+    source_records = records
+    if quality.get('package_version') == '3.3-rc5-price':
+        source_records, audit = restore_original_prices(records)
+        recorded = read_csv(folder / 'review_only/price_conditions_before_after.csv')
+        if recorded != [{k:str(v) for k,v in row.items()} for row in audit]:
+            raise ValueError('Price conditions audit differs from reversible source mapping')
+    by_id = {r['place_id']: r for r in source_records}
+    check('Mã bổ sung duy nhất', 'Phần A', len(additions), len({r['place_id'] for r in additions}))
+    mismatch = sum(any(by_id.get(r['place_id'], {}).get(k) != v for k, v in r['fields'].items())
+                   for r in additions)
+    check('Bản ghi sai khác so với dữ liệu bổ sung', 'Các trường mới', 0, mismatch)
+    for kind, part in [('hotel', hotels), ('attraction', attractions)]:
+        expected = sum(r['kind'] == kind and 'price' in r['fields'] for r in additions)
+        if kind == 'attraction':
+            expected += len(tariffs)
+        price = stats[kind + '_price']
+        check('Số mã có giá', kind, expected, price['valid'])
+        check('Số mã thiếu giá', kind, len(part) - expected, price['missing'])
+        check('Có dữ liệu giá', kind, expected > 0, price['available'])
+        amounts = defaultdict(list)
+        for place in part:
+            q = place.get('price')
+            if q:
+                amounts[q['unit'], q['conditions']].append(q['amount_vnd'])
+        groups = {(g['price_unit'], g['price_conditions']): g for g in price['groups']}
+        check('Nhóm giá theo điều kiện', kind, set(amounts) == set(groups), True)
+        for key, values in sorted(amounts.items()):
+            group = groups.get(key, {})
+            for field, value in [('n', len(values)), ('min', min(values)), ('max', max(values)),
+                                 ('mean', sum(values) / len(values))]:
+                check('Đối chiếu giá ' + field, kind + ' / ' + key[1], value, group.get(field))
+    legacy = [g for g in stats['attraction_price']['groups'] if g['price_conditions'] == CONDITIONS]
+    check('Nhóm bốn vé gốc', 'Đà Nẵng', 1, len(legacy))
     for key, expected in [('min', min(tariffs.values())), ('max', max(tariffs.values())),
                           ('mean', sum(tariffs.values()) / len(tariffs))]:
-        check('Giá vé ' + key, 'VND/người/lượt', expected, fee['groups'][0][key])
-    check('Giá phòng khả dụng', 'Khách sạn', False, stats['hotel_price']['available'])
+        check('Giá vé ' + key, 'Bốn vé gốc, VND/người/lượt', expected, legacy[0][key] if legacy else None)
     selected = filter_places(to_dataframe(records), {'kind': 'attraction', 'province': 'Đà Nẵng',
+                                                     'price_conditions': CONDITIONS,
                                                      'price_min': 20000, 'price_max': 50000})
     selected_stats = calculate_statistics(selected)
     expected_fees = [v for v in tariffs.values() if 20000 <= v <= 50000]

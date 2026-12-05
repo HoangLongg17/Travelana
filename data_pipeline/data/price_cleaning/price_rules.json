@@ -1,0 +1,222 @@
+{
+  "baseline_price_sha256": "1ca578fcb8821860fa41718aeb3954276a1b1d5456122e0a64167440bf037012",
+  "counts": {
+    "hotel": 560,
+    "attraction": 628,
+    "priced": 364,
+    "missing": 824
+  },
+  "rules": [
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "NQ 47/2026/NQ-HĐND, Điều 2 khoản 2; khách phổ thông Việt Nam/nước ngoài, không thuộc diện miễn hoặc giảm; hiệu lực từ 10/06/2026. Phí công bố, không phải báo giá trực tiếp.",
+      "compact": "NQ 47/2026/NQ-HĐND, Điều 2 khoản 2; khách phổ thông Việt Nam/nước ngoài, không thuộc diện miễn hoặc giảm; hiệu lực từ 10/06/2026. Phí công bố, không phải báo giá trực tiếp.",
+      "count": 4
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé gộp. Người lớn. Một vé chung hai khu trưng bày ở 1 Tràng Tiền và 216 Trần Quang Khải. Hai mã dùng chung vé, chỉ tính một lần. Kiểm tra lịch mở cửa từng khu. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé gộp – người lớn, 2 cơ sở; hai mã chung một vé; tham khảo",
+      "count": 2
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé phổ thông mỗi người mỗi lượt. Học sinh, nhóm được giảm hoặc miễn có điều kiện riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé phổ thông – Dân tộc học; miễn/giảm riêng; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Khách tham quan ban ngày, không thuộc diện miễn hoặc giảm. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé ban ngày – không miễn/giảm; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé toàn khu. Vé tham quan toàn khu di tích Cổ Loa theo biểu phí thành phố công bố. Nguồn nêu hiệu lực từ 2024-01-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé toàn khu Cổ Loa – biểu phí từ 01/01/2024; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Mức thông thường cho mỗi người mỗi lượt theo Thông tư 90/2025/TT-BTC. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé phổ thông – TT 90/2025/TT-BTC; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Khách cao trên 140 cm, thứ Hai đến thứ Sáu, chỉ vào thủy cung. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé thủy cung – cao trên 140 cm, thứ 2–6; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé vào cửa người lớn, chưa gồm dịch vụ tùy chọn. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé người lớn – chưa gồm dịch vụ tùy chọn; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé người lớn theo cổng thông tin du lịch Hà Nội. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé người lớn – nguồn du lịch Hà Nội; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé vào cổng Suối Voi tại Huế theo CSDL du lịch. Các dịch vụ thuê chòi tính riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé vào cổng Suối Voi – thuê chòi riêng; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé lẻ người lớn tham quan Đại Nội Huế. OSM ghi Đại Nội là tên khác của Hoàng Thành. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé lẻ người lớn – Đại Nội Huế; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé lẻ người lớn tham quan lăng vua Khải Định. Tên tiếng Anh và vị trí OSM nhận diện lăng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé lẻ người lớn – lăng Khải Định; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé lẻ người lớn tham quan Bảo tàng Cổ vật Cung đình Huế. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé lẻ người lớn – Bảo tàng Cổ vật Cung đình; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Khách người lớn tham quan ngọn Thủy Sơn. Thang máy tính riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé người lớn – Thủy Sơn; thang máy riêng; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé tham quan làng gốm Thanh Hà theo bảng tham khảo 2026 của thành phố. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé làng gốm Thanh Hà – bảng giá 2026; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé làng mộc Kim Bồng. Hai mã OSM trong danh mục cùng chỉ tên làng bằng tiếng Việt và tiếng Anh. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé làng mộc Kim Bồng – hai mã cùng làng; tham khảo",
+      "count": 2
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé người lớn vào công viên suối khoáng nóng Núi Thần Tài, bảng tham khảo năm 2026. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé người lớn – Núi Thần Tài; bảng giá 2026; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé KDL sinh thái Suối Lương theo bảng giá tham khảo năm 2026 của thành phố. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé KDL Suối Lương – bảng giá 2026; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé vào cổng Cổng trời Đông Giang cho người lớn. Dịch vụ cáp treo tính riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé người lớn – Cổng trời Đông Giang; cáp treo riêng; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé vào công viên Đảo Ký ức Hội An. Vé xem biểu diễn bán riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé Đảo Ký ức Hội An – chưa gồm biểu diễn; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Khách Việt Nam. Vé gồm phí tham quan và dịch vụ của khu di sản. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé khách Việt Nam – gồm dịch vụ khu di sản Mỹ Sơn; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Khách người lớn theo bảng tham khảo 2026 của thành phố. Trẻ em và khách từ 60 tuổi có mức riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé người lớn – VinWonders Nam Hội An; trẻ em, 60+ giá riêng; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé người lớn tại Bảo tàng Y học cổ truyền, 41 Hoàng Dư Khương. Nguồn nêu hiệu lực từ 2023-04-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé người lớn – FITO 41 Hoàng Dư Khương; từ 01/04/2023; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Khách 18–59 tuổi, vé giới hạn chỉ tham quan Dinh. Nguồn nêu hiệu lực từ 2026-01-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé chỉ tham quan Dinh – 18–59 tuổi; từ 01/01/2026; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Khách 18–59 tuổi, vé giới hạn chỉ tham quan Nhà Trưng bày. Nguồn nêu hiệu lực từ 2026-01-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé chỉ tham quan Nhà Trưng bày – 18–59 tuổi; từ 01/01/2026; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Mức thông thường mỗi khách mỗi lượt. Điều 2 và Điều 3 quy định các diện miễn hoặc giảm. Nguồn nêu hiệu lực từ 2026-10-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé phổ thông – miễn/giảm riêng; biểu phí từ 01/10/2026; tham khảo",
+      "count": 5
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé tham quan. Vé Bạch Dinh, mức thông thường, ngoài diện miễn hoặc giảm. Nguồn nêu hiệu lực từ 2026-10-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé phổ thông Bạch Dinh – không miễn/giảm; từ 01/10/2026; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "attraction",
+      "unit": "person/visit",
+      "original": "Vé toàn khu. Vé khu di tích Nhà tù Côn Đảo, bao gồm Bảo tàng Côn Đảo. Khách ngoài diện miễn hoặc giảm. Nguồn nêu hiệu lực từ 2026-10-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+      "compact": "Vé toàn khu Nhà tù Côn Đảo + Bảo tàng – không miễn/giảm; tham khảo",
+      "count": 1
+    },
+    {
+      "kind": "hotel",
+      "unit": "room/night",
+      "original": "Vietnam Booking, giá phòng từ theo đêm. Chưa rõ hạng phòng. Giá tham khảo, chưa chọn ngày và số khách, chưa xác nhận thuế phí hoặc phòng trống.",
+      "compact": "Vietnam Booking – giá từ, hạng chưa rõ; chưa chốt ngày, khách, thuế/phí, phòng trống; tham khảo",
+      "count": 326
+    },
+    {
+      "kind": "hotel",
+      "unit": "room/night",
+      "original": "Everland, hạng Superior No View Double, giá niêm yết mỗi phòng mỗi đêm. Giá tham khảo, chưa chọn ngày và số khách, chưa xác nhận thuế phí hoặc phòng trống.",
+      "compact": "Everland – Superior No View Double, giá niêm yết; chưa chốt ngày, khách, thuế/phí, phòng trống; tham khảo",
+      "count": 1
+    }
+  ],
+  "note": "Only shorten conditions; preserve grouping exactly and original wording in per-record audit. The four statutory tariff records remain unchanged."
+}

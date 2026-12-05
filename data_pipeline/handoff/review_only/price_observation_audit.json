@@ -1,0 +1,935 @@
+{
+  "status": "sensitivity_only_pending_identity_review",
+  "policy": "Same complete price observation and address/province for suspected hotel aliases; explicit shared tickets only. Not a confirmed unique-property count. Standard statistics are record-based.",
+  "groups": [
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/khach-san-sala-da-nang-beach.html",
+      "records": [
+        {
+          "place_id": "db037ef16abc8a6a06f564bcfd6ee4f4a02ac7e1d795c3e7d1411b98a790bbfe",
+          "external_id": "H0154",
+          "name": "Khách sạn SALA Đà Nẵng Beach"
+        },
+        {
+          "place_id": "de448b1ba4e5084f3a2a16769b9804715aca1c7367d66044d44b766aac534053",
+          "external_id": "H0156",
+          "name": "Sala Danang Beach Hotel"
+        }
+      ],
+      "representative_for_price_only": "db037ef16abc8a6a06f564bcfd6ee4f4a02ac7e1d795c3e7d1411b98a790bbfe",
+      "excluded_from_sensitivity_price_only": [
+        "de448b1ba4e5084f3a2a16769b9804715aca1c7367d66044d44b766aac534053"
+      ]
+    },
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/khach-san-malibu-beach-vung-tau.html",
+      "records": [
+        {
+          "place_id": "bbafbff86ce10d6f57b1488cca25692513f4efa28643737fd24babaca9f99021",
+          "external_id": "H0169",
+          "name": "Khách Sạn Malibu Beach Vũng Tàu"
+        },
+        {
+          "place_id": "e0445ef7ed9f6048db59f80dbf1e195e160dc9c268afcbb2e3f09e86f18fc5b0",
+          "external_id": "H0475",
+          "name": "Malibu Hotel"
+        }
+      ],
+      "representative_for_price_only": "bbafbff86ce10d6f57b1488cca25692513f4efa28643737fd24babaca9f99021",
+      "excluded_from_sensitivity_price_only": [
+        "e0445ef7ed9f6048db59f80dbf1e195e160dc9c268afcbb2e3f09e86f18fc5b0"
+      ]
+    },
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/khach-san-colline-da-lat.html",
+      "records": [
+        {
+          "place_id": "0a44d48eeb6bf12133dfc020c52a66737f039a4122e8a133be342a5026becbdd",
+          "external_id": "H0237",
+          "name": "Hôtel Colline Đà Lạt"
+        },
+        {
+          "place_id": "90701aadcb6cb9ec0f42182dc49b768aae13fdb0cba02f4dd8ae1dafda07f28d",
+          "external_id": "H0238",
+          "name": "Hôtel Colline Dalat"
+        }
+      ],
+      "representative_for_price_only": "0a44d48eeb6bf12133dfc020c52a66737f039a4122e8a133be342a5026becbdd",
+      "excluded_from_sensitivity_price_only": [
+        "90701aadcb6cb9ec0f42182dc49b768aae13fdb0cba02f4dd8ae1dafda07f28d"
+      ]
+    },
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/kings-da-lat.html",
+      "records": [
+        {
+          "place_id": "2e5e74db6c3fbe51326395d7966441e86898342a22f4a289fb727d2938106e76",
+          "external_id": "H0286",
+          "name": "Khách sạn Kings Đà Lạt"
+        },
+        {
+          "place_id": "67229412cc4759a157f135a3f13eb022a3b395eff98e591fd80f70f866b2a0f5",
+          "external_id": "H0332",
+          "name": "Kings Hotel Dalat"
+        }
+      ],
+      "representative_for_price_only": "2e5e74db6c3fbe51326395d7966441e86898342a22f4a289fb727d2938106e76",
+      "excluded_from_sensitivity_price_only": [
+        "67229412cc4759a157f135a3f13eb022a3b395eff98e591fd80f70f866b2a0f5"
+      ]
+    },
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/dalat-wonder-resort.html",
+      "records": [
+        {
+          "place_id": "87d1ec593cedb70e32581f7a261bf9bb5183f8ee7c084a93607b1613917dc308",
+          "external_id": "H0316",
+          "name": "Khu nghỉ dưỡng Đà Lạt Wonder"
+        },
+        {
+          "place_id": "fcad0e871edf79b799d48297798d701fa5fb8b164fd45ac6c889f5574b5b5213",
+          "external_id": "H0336",
+          "name": "Dalat Wonder Resort"
+        }
+      ],
+      "representative_for_price_only": "87d1ec593cedb70e32581f7a261bf9bb5183f8ee7c084a93607b1613917dc308",
+      "excluded_from_sensitivity_price_only": [
+        "fcad0e871edf79b799d48297798d701fa5fb8b164fd45ac6c889f5574b5b5213"
+      ]
+    },
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/vietsovpetro-resort-ho-tram.html",
+      "records": [
+        {
+          "place_id": "19086b257c91278ceb2ebd842cc312602f69324de058cc5aa54574a2b2df5868",
+          "external_id": "H0405",
+          "name": "Khu nghỉ dưỡng Vietsovpetro Hồ Tràm"
+        },
+        {
+          "place_id": "da385470caa0becc225475fadf79c441e6a85c92a5c9138e51c1c8030e07f19b",
+          "external_id": "H0558",
+          "name": "Vietsovpetro Resort"
+        }
+      ],
+      "representative_for_price_only": "19086b257c91278ceb2ebd842cc312602f69324de058cc5aa54574a2b2df5868",
+      "excluded_from_sensitivity_price_only": [
+        "da385470caa0becc225475fadf79c441e6a85c92a5c9138e51c1c8030e07f19b"
+      ]
+    },
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/thanh-lich-royal-boutique.html",
+      "records": [
+        {
+          "place_id": "45af810efa8b66f24d91f73d144437de64566576d2b9a8444e743fe75f11ed11",
+          "external_id": "H0423",
+          "name": "Khách sạn Thanh Lịch Royal Boutique Huế"
+        },
+        {
+          "place_id": "88d87ce8d8bb3c9dad4b22917eb59174b722e34f9d4c94a0c66b544722252a27",
+          "external_id": "H0458",
+          "name": "Thanh Lich Royal Boutique"
+        }
+      ],
+      "representative_for_price_only": "45af810efa8b66f24d91f73d144437de64566576d2b9a8444e743fe75f11ed11",
+      "excluded_from_sensitivity_price_only": [
+        "88d87ce8d8bb3c9dad4b22917eb59174b722e34f9d4c94a0c66b544722252a27"
+      ]
+    },
+    {
+      "reason": "suspected_hotel_alias",
+      "source_url": "https://www.vietnambooking.com/hotel/vietnam/rosaleen-boutique-hue.html",
+      "records": [
+        {
+          "place_id": "b8452a3e2c474276f60d0cd72d96e87745fa60949762ffb36cbaf1b09ee590b9",
+          "external_id": "H0432",
+          "name": "Khách sạn Rosaleen Boutique Huế"
+        },
+        {
+          "place_id": "3dc49b1f8957c6bd7302aa6ab85584e552cc96c9f1e5302f4231d286e1d6fcf8",
+          "external_id": "H0546",
+          "name": "Rosaleen Boutique Hotel"
+        }
+      ],
+      "representative_for_price_only": "b8452a3e2c474276f60d0cd72d96e87745fa60949762ffb36cbaf1b09ee590b9",
+      "excluded_from_sensitivity_price_only": [
+        "3dc49b1f8957c6bd7302aa6ab85584e552cc96c9f1e5302f4231d286e1d6fcf8"
+      ]
+    },
+    {
+      "reason": "shared_ticket",
+      "source_url": "https://baotanglichsu.vn/VI/Articles/3108/ve-va-le-phi",
+      "records": [
+        {
+          "place_id": "cb003d2efab4a56e151deace6176ede778bce68e9d604bd3b71facbe330cc184",
+          "external_id": "way/37933256",
+          "name": "Viện Bảo tàng Lịch sử Việt Nam"
+        },
+        {
+          "place_id": "dce47a9d434fd58447361b74f2aec0c5df90e97a78ca34c946ca9de84971187f",
+          "external_id": "way/37933258",
+          "name": "Viện Bảo tàng Cách mạng Việt Nam"
+        }
+      ],
+      "representative_for_price_only": "cb003d2efab4a56e151deace6176ede778bce68e9d604bd3b71facbe330cc184",
+      "excluded_from_sensitivity_price_only": [
+        "dce47a9d434fd58447361b74f2aec0c5df90e97a78ca34c946ca9de84971187f"
+      ]
+    },
+    {
+      "reason": "shared_ticket",
+      "source_url": "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich",
+      "records": [
+        {
+          "place_id": "18fa42d4a977514624b6cc6a24e8aa46d721ca0406aa28a75d5f8b24ea5edfc9",
+          "external_id": "node/10709738006",
+          "name": "Làng mộc Kim Bồng"
+        },
+        {
+          "place_id": "3f933defd61a2ffa4b17ed78559f157225aca9199b59f3a9d2cd38ad68f949d5",
+          "external_id": "node/4171971289",
+          "name": "Kim Bong Carpentry Village"
+        }
+      ],
+      "representative_for_price_only": "18fa42d4a977514624b6cc6a24e8aa46d721ca0406aa28a75d5f8b24ea5edfc9",
+      "excluded_from_sensitivity_price_only": [
+        "3f933defd61a2ffa4b17ed78559f157225aca9199b59f3a9d2cd38ad68f949d5"
+      ]
+    }
+  ],
+  "hotel_price": {
+    "valid": 319,
+    "missing": 233,
+    "groups": [
+      {
+        "price_unit": "room/night",
+        "price_conditions": "Everland, hạng Superior No View Double, giá niêm yết mỗi phòng mỗi đêm. Giá tham khảo, chưa chọn ngày và số khách, chưa xác nhận thuế phí hoặc phòng trống.",
+        "n": 1,
+        "min": 800000.0,
+        "max": 800000.0,
+        "mean": 800000.0,
+        "source_urls": [
+          "https://www.everlandhotel.com.vn/en/booking"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "room/night",
+        "price_conditions": "Vietnam Booking, giá phòng từ theo đêm. Chưa rõ hạng phòng. Giá tham khảo, chưa chọn ngày và số khách, chưa xác nhận thuế phí hoặc phòng trống.",
+        "n": 318,
+        "min": 345000.0,
+        "max": 22770000.0,
+        "mean": 2689565.751572327,
+        "source_urls": [
+          "https://www.vietnambooking.com/hotel/vietnam/alana-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/allegro-hoi-an-a-little-luxury-hotel-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/alma-resort-cam-ranh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/altara-suites-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/amarin-resort-spa-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/an-lam-retreats-ninh-van-bay.html",
+          "https://www.vietnambooking.com/hotel/vietnam/ana-mandara-villas-da-lat-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/anantara-hoi-an-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/anantara-mui-ne-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/anantara-quy-nhon-villas.html",
+          "https://www.vietnambooking.com/hotel/vietnam/angel-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/annata-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/anya-hotel-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/anya-premier-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/arapang-2-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/arapang-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/azerai-ke-ga-bay-resort-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/blooms-boutique-village-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/brilliant.html",
+          "https://www.vietnambooking.com/hotel/vietnam/cam-ranh-riviera-beach-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/can-ho-seashore-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/canvas-da-nang-beach.html",
+          "https://www.vietnambooking.com/hotel/vietnam/centara-mirage-resort-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/century-riverside-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/cereja-hotel-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/cherish-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/citadines-bayfront-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/citadines-pearl-hoi-an-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/coral-bay-resort-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/corvin-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/cozy-savvy-boutique-hoi-an-hotel.html",
+          "https://www.vietnambooking.com/hotel/vietnam/crowne-plaza-phu-quoc-starbay-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/da-lat-de-charme-village.html",
+          "https://www.vietnambooking.com/hotel/vietnam/da-nang-mikazuki-japanese-resorts-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/dalat-wonder-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/danang-marriott-resort-spa-non-nuoc-beach-villas.html",
+          "https://www.vietnambooking.com/hotel/vietnam/dankbaar-resort-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/delight-binh-dinh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/dragon-king-1-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/dtx-nha-trang-hotel.html",
+          "https://www.vietnambooking.com/hotel/vietnam/duyen-ha-resort-cam-ranh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/eldora-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/elwood-premier-resort-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/emerald-bay-hotel-spa-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/emm-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/flc-city-hotel-beach-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/flc-grand-hotel-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/flc-sea-tower-quy-nhon-enochnguyen.html",
+          "https://www.vietnambooking.com/hotel/vietnam/fleur-de-lys-resort-spa-long-hai.html",
+          "https://www.vietnambooking.com/hotel/vietnam/four-points-by-sheraton-danang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/fusion-resort-cam-ranh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/galliot-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/gold-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/golden-holiday-hotel-spa-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/golf-valley-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/grand-sea-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/haian-beach-hotel-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/halina-hotel-apartment-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/halona-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/ho-tram-beach-boutique-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/hoang-long-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/hoang-yen-1-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/hoi-an-memories-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/hoi-an-reverie-villas.html",
+          "https://www.vietnambooking.com/hotel/vietnam/hoi-an-riverside-villas-apartments.html",
+          "https://www.vietnambooking.com/hotel/vietnam/hoi-an-rose-garden-hotel.html",
+          "https://www.vietnambooking.com/hotel/vietnam/holiday-inn-resort-ho-tram-beach.html",
+          "https://www.vietnambooking.com/hotel/vietnam/huong-giang-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/ibis-styles-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/imperial-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/imperial-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/indochine-palace-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/intourco-resort-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-a-la-carte-danang-beach.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-aaron-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-alibaba-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-amona-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-anio-boutique-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-anrizon-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-aroma-boutique-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-blue-sky-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-colline-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-da-lat-du-parc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-da-lat-palace-heritage.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-da-lat-paradise.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-dalat-home.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-dendro-gold-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-dmz-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-du-lys-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-emm-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-fleur-de-lys-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-flower-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-fusion-suites-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-grand-hyams-quy-nhon-beach.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-green-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-hai-au-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-hilton-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-hoang-yen-canary-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-ibis-styles-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-imperial-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-iris-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-jade-scene-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-la-sapinette-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-la-vague-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-ladalat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-lasenta-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-le-soleil-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-ly-ky-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-majestic-premium-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-majestic-star-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-malibu-beach-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-marigold-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-melia-vinpearl-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-menora-grand-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-mermaid-seaside-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-minh-hung-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-minh-toan-safi-ocean-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-muong-thanh-grand-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-muong-thanh-holiday-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-muong-thanh-holiday-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-muong-thanh-luxury-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-muong-thanh-luxury-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-muong-thanh-luxury-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-muong-thanh-luxury-vien-trieu-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-new-wave-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-ngoc-phat-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-nice-dream-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-pavillon-garden-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-pho-nui-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-phuong-dong-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-premier-pearl-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-pullman-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-queen-ann-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-radisson-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-riva-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-romeliess-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-sai-gon-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-sala-da-nang-beach.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-sammy-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-sammy-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-san-ho-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-sandals-lily-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-saphir-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-seashells-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-senia-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-senkotel-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-stillus-boutique-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-sun-city-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-thanh-binh-central-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-thanh-van-1.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-the-luxe-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-thi-thao-gardenia-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-ttc-ngoc-lan-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-ttc-premium-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-v-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-vias-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-victorian-dalat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-victory-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-vipol-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-virgo-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-vnd-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-vuong-gia-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-white-lotus-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khach-san-wyndham-danang-golden-bay.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-allezboo-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-almanity-hoi-an-wellness.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-amiana-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-angsana-lang-co-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-arcadia-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-aroma-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-avani-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-banyan-tree-lang-co-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-bien-carmelina-ho-tram.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-casa-marina-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-cassia-cottage-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-crown-retreat-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-dusit-princess-moonrise-beach-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-edensee-lake-resort-spa-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-furama-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-hai-duong-intourco.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-hue-riverside-boutique.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-lahana-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-movenpick-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-naman-retreat-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-pandanus-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-premier-residences-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-pullman-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-radisson-blu-cam-ranh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-radisson-blu-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-river-beach-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-romana-resort-spa-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-seava-ho-tram.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-spa-marina-bay-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-terracotta-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-the-cliff-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-the-palm-garden-beach-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-the-shells-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-victoria-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/khu-nghi-duong-vinpearl-nha-trang-luxury.html",
+          "https://www.vietnambooking.com/hotel/vietnam/kim-hoa-resort-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/kings-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/kova-diamond-hotel-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/la-an-central-boutique-villa-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/la-mer-resort-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/la-sera-hotel-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/la-siesta-hoi-an-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/laluna-hoi-an-riverside-hotel-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/lalya-ninh-van-bay.html",
+          "https://www.vietnambooking.com/hotel/vietnam/lang-biet-thu-osaka-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/lasol-boutique-hotel-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/le-house-boutique-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/le-palmier-ho-tram.html",
+          "https://www.vietnambooking.com/hotel/vietnam/le-viva-mui-ne-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/liberty-central-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/little-riverside-hoi-an-a-luxury-hotel-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/lotus-village-resort-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/lucky-sun-hotel-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/maia-resort-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/marina-bay-con-dao.html",
+          "https://www.vietnambooking.com/hotel/vietnam/marriott-resort-spa-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/melia-da-nang-beach-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/melia-vinpearl-danang-riverfront.html",
+          "https://www.vietnambooking.com/hotel/vietnam/melia-vinpearl-nha-trang-empire.html",
+          "https://www.vietnambooking.com/hotel/vietnam/melia-vinpearl-phu-quoc-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/melissa-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/mento-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/mercure-da-lat-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/mercure-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/mercury-phu-quoc-resort-villas.html",
+          "https://www.vietnambooking.com/hotel/vietnam/merperle-beach-hotel-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/mia-resort-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/mira-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/moonlight-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/movenpick-resort-cam-ranh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/movenpick-resort-waverly-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/muine-bay-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/mulberry-collection-silk-village-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/muong-thanh-grand-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/muong-thanh-holiday-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/muong-thanh-holiday-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/muong-thanh-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/navada-beach-hotel.html",
+          "https://www.vietnambooking.com/hotel/vietnam/new-world-phu-quoc-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/nha-trang-marriott-resort-spa-hon-tre-island.html",
+          "https://www.vietnambooking.com/hotel/vietnam/nolis-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/novela-mui-ne-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/novotel-danang-premier-han-river.html",
+          "https://www.vietnambooking.com/hotel/vietnam/novotel-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/ocean-dunes-resort-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/orchid-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/paris-deli-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/pax-ana-doc-let-resort-spa-khanh-hoa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/poshanu-resort-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/poulo-condor-boutique-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/radisson-resort-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/resort-con-dao.html",
+          "https://www.vietnambooking.com/hotel/vietnam/resort-lan-rung-phuoc-hai.html",
+          "https://www.vietnambooking.com/hotel/vietnam/resort-novotel-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/resort-oceanami-villas-beach-club.html",
+          "https://www.vietnambooking.com/hotel/vietnam/resort-pullman-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/resort-seaside-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/resort-the-sailing-bay-beach.html",
+          "https://www.vietnambooking.com/hotel/vietnam/rex-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/risemount-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/rock-water-bay-beach-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/rosaleen-boutique-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/rosetta-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/roy-dala-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/royal-charm-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/saint-simeon-resort-spa-long-hai.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sanctuary-resort-ho-tram.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sandy-beach-non-nuoc-resort-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sea-castle-2-hotel-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/seagull-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/seahorse-resort-spa-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sekong-hotel-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/selectum-noa-resort-cam-ranh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sheraton-grand-danang-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/silk-path-grand-hotel-spa-hue.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sofiana-my-khe-hotel-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sol-by-melia-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/son-hoi-an-boutique-hotel-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/stella-maris-beach-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sunny-beach-resort-spa-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/sunset-sanato-resort-villas.html",
+          "https://www.vietnambooking.com/hotel/vietnam/swandor-cam-ranh-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/swiss-belresort-tuyen-lam-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/terracotta-resort-spa-phan-thiet.html",
+          "https://www.vietnambooking.com/hotel/vietnam/thanh-kieu-beach-resort-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/thanh-lich-royal-boutique.html",
+          "https://www.vietnambooking.com/hotel/vietnam/the-anam-mui-ne-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/the-anam-resort-cam-ranh.html",
+          "https://www.vietnambooking.com/hotel/vietnam/the-cap-hotel-vung-tau.html",
+          "https://www.vietnambooking.com/hotel/vietnam/the-grand-ho-tram-strip-resort-casino.html",
+          "https://www.vietnambooking.com/hotel/vietnam/the-kila-boutique-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/the-may-beach-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/the-palmy-resort-spa-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/tien-dat-resort-spa-mui-ne.html",
+          "https://www.vietnambooking.com/hotel/vietnam/tms-luxury-condotel-quy-nhon.html",
+          "https://www.vietnambooking.com/hotel/vietnam/tms-luxury-da-nang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/ttc-hotel-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/ttc-premium-ke-ga-resort.html",
+          "https://www.vietnambooking.com/hotel/vietnam/tulip-3-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/victoria-phan-thiet-beach-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vietsovpetro-hotel-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vietsovpetro-resort-ho-tram.html",
+          "https://www.vietnambooking.com/hotel/vietnam/villa-del-sol-beach-villas-resort-spa.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vinholidays-fiesta-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vinpearl-beachfront-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vinpearl-discovery-wonderworld-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vinpearl-resort-golf-nam-hoi-an.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vinpearl-resort-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vinpearl-resort-spa-nha-trang-bay.html",
+          "https://www.vietnambooking.com/hotel/vietnam/vinpearl-resort-spa-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/wyndham-grand-phu-quoc.html",
+          "https://www.vietnambooking.com/hotel/vietnam/yasaka-sai-gon-nha-trang.html",
+          "https://www.vietnambooking.com/hotel/vietnam/zen-valley-da-lat.html",
+          "https://www.vietnambooking.com/hotel/vietnam/zest-resort-spa-hoi-an.html"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      }
+    ],
+    "available": true,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "repeated_observations_excluded": 8
+  },
+  "attraction_price": {
+    "valid": 35,
+    "missing": 591,
+    "groups": [
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "NQ 47/2026/NQ-HĐND, Điều 2 khoản 2; khách phổ thông Việt Nam/nước ngoài, không thuộc diện miễn hoặc giảm; hiệu lực từ 10/06/2026. Phí công bố, không phải báo giá trực tiếp.",
+        "n": 4,
+        "min": 20000.0,
+        "max": 60000.0,
+        "mean": 42500.0,
+        "source_urls": [
+          "https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Nghi-quyet-47-2026-NQ-HDND-muc-thu-phi-tham-quan-cong-trinh-van-hoa-Bao-tang-Dieu-khac-Cham-Da-Nang-711974.aspx"
+        ],
+        "period_start": "2026-12-01",
+        "period_end": "2026-12-01"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé gộp. Người lớn. Một vé chung hai khu trưng bày ở 1 Tràng Tiền và 216 Trần Quang Khải. Hai mã dùng chung vé, chỉ tính một lần. Kiểm tra lịch mở cửa từng khu. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 40000.0,
+        "max": 40000.0,
+        "mean": 40000.0,
+        "source_urls": [
+          "https://baotanglichsu.vn/VI/Articles/3108/ve-va-le-phi"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Khách 18–59 tuổi, vé giới hạn chỉ tham quan Dinh. Nguồn nêu hiệu lực từ 2026-01-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 40000.0,
+        "max": 40000.0,
+        "mean": 40000.0,
+        "source_urls": [
+          "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Khách 18–59 tuổi, vé giới hạn chỉ tham quan Nhà Trưng bày. Nguồn nêu hiệu lực từ 2026-01-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 40000.0,
+        "max": 40000.0,
+        "mean": 40000.0,
+        "source_urls": [
+          "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Khách Việt Nam. Vé gồm phí tham quan và dịch vụ của khu di sản. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 100000.0,
+        "max": 100000.0,
+        "mean": 100000.0,
+        "source_urls": [
+          "https://disanvanhoamyson.vn/tin-tuc/gia-ve-tham-quan.html"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Khách cao trên 140 cm, thứ Hai đến thứ Sáu, chỉ vào thủy cung. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 190000.0,
+        "max": 190000.0,
+        "mean": 190000.0,
+        "source_urls": [
+          "https://static.vinwonders.com/production/0Kloc0qE-VKATC.pdf#page=2"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Khách người lớn tham quan ngọn Thủy Sơn. Thang máy tính riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 40000.0,
+        "max": 40000.0,
+        "mean": 40000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/en/di-san-canh-quan/danh-thang-ngu-hanh-son"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Khách người lớn theo bảng tham khảo 2026 của thành phố. Trẻ em và khách từ 60 tuổi có mức riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 650000.0,
+        "max": 650000.0,
+        "mean": 650000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Khách tham quan ban ngày, không thuộc diện miễn hoặc giảm. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 50000.0,
+        "max": 50000.0,
+        "mean": 50000.0,
+        "source_urls": [
+          "https://hoalo.vn/Articles/4/26034/thong-tin-ve-gia-ve-tham-quan-ban-ngay.html"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Mức thông thường cho mỗi người mỗi lượt theo Thông tư 90/2025/TT-BTC. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 40000.0,
+        "max": 40000.0,
+        "mean": 40000.0,
+        "source_urls": [
+          "https://xaydungchinhsach.chinhphu.vn/quy-dinh-muc-thu-phi-tham-quan-bao-tang-lich-su-quan-su-viet-nam-119250922151810758.htm"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Mức thông thường mỗi khách mỗi lượt. Điều 2 và Điều 3 quy định các diện miễn hoặc giảm. Nguồn nêu hiệu lực từ 2026-10-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 5,
+        "min": 60000.0,
+        "max": 60000.0,
+        "mean": 60000.0,
+        "source_urls": [
+          "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé Bạch Dinh, mức thông thường, ngoài diện miễn hoặc giảm. Nguồn nêu hiệu lực từ 2026-10-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 30000.0,
+        "max": 30000.0,
+        "mean": 30000.0,
+        "source_urls": [
+          "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé KDL sinh thái Suối Lương theo bảng giá tham khảo năm 2026 của thành phố. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 80000.0,
+        "max": 80000.0,
+        "mean": 80000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé làng mộc Kim Bồng. Hai mã OSM trong danh mục cùng chỉ tên làng bằng tiếng Việt và tiếng Anh. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 35000.0,
+        "max": 35000.0,
+        "mean": 35000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé lẻ người lớn tham quan Bảo tàng Cổ vật Cung đình Huế. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 50000.0,
+        "max": 50000.0,
+        "mean": 50000.0,
+        "source_urls": [
+          "https://phongdien.hue.gov.vn/Portals/0/Uploads/00.00.H57/Nam2026/Thang4/Thong_tin_ve_tham_quan.pdf#page=2"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé lẻ người lớn tham quan lăng vua Khải Định. Tên tiếng Anh và vị trí OSM nhận diện lăng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 150000.0,
+        "max": 150000.0,
+        "mean": 150000.0,
+        "source_urls": [
+          "https://phongdien.hue.gov.vn/Portals/0/Uploads/00.00.H57/Nam2026/Thang4/Thong_tin_ve_tham_quan.pdf#page=2"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé lẻ người lớn tham quan Đại Nội Huế. OSM ghi Đại Nội là tên khác của Hoàng Thành. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 200000.0,
+        "max": 200000.0,
+        "mean": 200000.0,
+        "source_urls": [
+          "https://phongdien.hue.gov.vn/Portals/0/Uploads/00.00.H57/Nam2026/Thang4/Thong_tin_ve_tham_quan.pdf#page=2"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé người lớn theo cổng thông tin du lịch Hà Nội. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 30000.0,
+        "max": 30000.0,
+        "mean": 30000.0,
+        "source_urls": [
+          "https://hanoigo.hanoi.gov.vn/destination/lang-van-hoa-du-lich-cac-dan-toc-viet-nam-xa-doai-phuong"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé người lớn tại Bảo tàng Y học cổ truyền, 41 Hoàng Dư Khương. Nguồn nêu hiệu lực từ 2023-04-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 180000.0,
+        "max": 180000.0,
+        "mean": 180000.0,
+        "source_urls": [
+          "https://fitomuseum.com.vn/bao-tang-y-hoc-co-truyen-viet-nam/"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé người lớn vào công viên suối khoáng nóng Núi Thần Tài, bảng tham khảo năm 2026. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 490000.0,
+        "max": 490000.0,
+        "mean": 490000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé phổ thông mỗi người mỗi lượt. Học sinh, nhóm được giảm hoặc miễn có điều kiện riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 40000.0,
+        "max": 40000.0,
+        "mean": 40000.0,
+        "source_urls": [
+          "https://vme.vass.gov.vn/ve-va-le-phi"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé tham quan làng gốm Thanh Hà theo bảng tham khảo 2026 của thành phố. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 35000.0,
+        "max": 35000.0,
+        "mean": 35000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé vào công viên Đảo Ký ức Hội An. Vé xem biểu diễn bán riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 100000.0,
+        "max": 100000.0,
+        "mean": 100000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé vào cổng Cổng trời Đông Giang cho người lớn. Dịch vụ cáp treo tính riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 300000.0,
+        "max": 300000.0,
+        "mean": 300000.0,
+        "source_urls": [
+          "https://danangfantasticity.com/cn/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé vào cổng Suối Voi tại Huế theo CSDL du lịch. Các dịch vụ thuê chòi tính riêng. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 10000.0,
+        "max": 10000.0,
+        "mean": 10000.0,
+        "source_urls": [
+          "https://csdl.vietnamtourism.gov.vn/vcgt/?item=739"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé tham quan. Vé vào cửa người lớn, chưa gồm dịch vụ tùy chọn. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 40000.0,
+        "max": 40000.0,
+        "mean": 40000.0,
+        "source_urls": [
+          "https://vnfam.vn/vi/tham-quan"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé toàn khu. Vé khu di tích Nhà tù Côn Đảo, bao gồm Bảo tàng Côn Đảo. Khách ngoài diện miễn hoặc giảm. Nguồn nêu hiệu lực từ 2026-10-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 60000.0,
+        "max": 60000.0,
+        "mean": 60000.0,
+        "source_urls": [
+          "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      },
+      {
+        "price_unit": "person/visit",
+        "price_conditions": "Vé toàn khu. Vé tham quan toàn khu di tích Cổ Loa theo biểu phí thành phố công bố. Nguồn nêu hiệu lực từ 2024-01-01. Cần kiểm tra hiệu lực tại ngày tham quan.",
+        "n": 1,
+        "min": 30000.0,
+        "max": 30000.0,
+        "mean": 30000.0,
+        "source_urls": [
+          "https://hanoi.gov.vn/hoat-dong-cua-hdnd-thanh-pho-ha-noi/quy-dinh-phi-tham-quan-danh-lam-thang-canh-di-tich-lich-su-cong-trinh-van-hoa-tren-dia-ban-thanh-pho-ap-dung-tu-1-1-2024-42861763.htm"
+        ],
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-03"
+      }
+    ],
+    "available": true,
+    "min": null,
+    "max": null,
+    "mean": null,
+    "repeated_observations_excluded": 2
+  }
+}

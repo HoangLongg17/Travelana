@@ -25,5 +25,275 @@
     "scope": "Four general-admission tariffs effective 2026-06-10; no copy of article text",
     "collected_at": "2026-12-01T10:53:24.798390+00:00",
     "notes": "Official listing: https://1022.vn/van-ban-phap-quy/quy-dinh-muc-thu-doi-tuong-che-do-thu-nop-quan-ly-va-su-dung-phi-tham-quan-cac-cong-trinh-van-hoa-thuoc-bao-tang-da-nang-va-bao-tang-dieu-khac-cham-da-nang/; legal basis: https://thuvienphapluat.vn/van-ban/So-huu-tri-tue/Van-ban-hop-nhat-160-2026-VBHN-LQ-VPQH-Luat-So-huu-tri-tue-728317.aspx?tab=3; verify changes before current-price claims."
+  },
+  {
+    "source_id": "enrich_baotanghochiminh_vn",
+    "name": "baotanghochiminh.vn",
+    "url": "https://baotanghochiminh.vn/bao-tang-ho-chi-minh-chi-nhanh-thanh-pho-ho-chi-minh.htm",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_baotanglichsu_vn",
+    "name": "baotanglichsu.vn",
+    "url": "https://baotanglichsu.vn/VI/Articles/3108/ve-va-le-phi",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_baotangphunu_com",
+    "name": "baotangphunu.com",
+    "url": "https://baotangphunu.com/lien-he/",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_baotangroberttaylor_com",
+    "name": "baotangroberttaylor.com",
+    "url": "https://baotangroberttaylor.com/",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_baotangtonducthang_vn",
+    "name": "baotangtonducthang.vn",
+    "url": "https://baotangtonducthang.vn/gioi-thieu-bao-tang",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_cityguide_vn",
+    "name": "cityguide.vn",
+    "url": "https://cityguide.vn/vn/da-nang/dia-diem/cau-song-han",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_csdl_vietnamtourism_gov_vn",
+    "name": "csdl.vietnamtourism.gov.vn",
+    "url": "https://csdl.vietnamtourism.gov.vn/",
+    "license": "review_required",
+    "scope": "Bổ sung: address, price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_dalat_vn",
+    "name": "Cổng du lịch Đà Lạt",
+    "url": "https://dalat.vn/",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_danangfantasticity_com",
+    "name": "danangfantasticity.com",
+    "url": "https://danangfantasticity.com/",
+    "license": "review_required",
+    "scope": "Bổ sung: address, price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_dinhdoclap_gov_vn",
+    "name": "dinhdoclap.gov.vn",
+    "url": "https://dinhdoclap.gov.vn/gio-tham-quan-va-gia-ve-moi-nhat-ap-dung-tu-01-8-2025-2/",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_disanvanhoamyson_vn",
+    "name": "disanvanhoamyson.vn",
+    "url": "https://disanvanhoamyson.vn/tin-tuc/gia-ve-tham-quan.html",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_fitomuseum_com_vn",
+    "name": "fitomuseum.com.vn",
+    "url": "https://fitomuseum.com.vn/bao-tang-y-hoc-co-truyen-viet-nam/",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_github_com",
+    "name": "Vietnamese Provinces Database (Thang Le Quoc)",
+    "url": "https://github.com/thanglequoc/vietnamese-provinces-database/tree/8b78ba5118715e1fa81769286724db79346abf52",
+    "license": "review_required",
+    "scope": "Bổ sung: area",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_hanoi_gov_vn",
+    "name": "hanoi.gov.vn",
+    "url": "https://hanoi.gov.vn/hoat-dong-cua-hdnd-thanh-pho-ha-noi/quy-dinh-phi-tham-quan-danh-lam-thang-canh-di-tich-lich-su-cong-trinh-van-hoa-tren-dia-ban-thanh-pho-ap-dung-tu-1-1-2024-42861763.htm",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_hanoigo_hanoi_gov_vn",
+    "name": "hanoigo.hanoi.gov.vn",
+    "url": "https://hanoigo.hanoi.gov.vn/destination/lang-van-hoa-du-lich-cac-dan-toc-viet-nam-xa-doai-phuong",
+    "license": "review_required",
+    "scope": "Bổ sung: address, price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_hoalo_vn",
+    "name": "hoalo.vn",
+    "url": "https://hoalo.vn/Articles/4/26034/thong-tin-ve-gia-ve-tham-quan-ban-ngay.html",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_hotelmix_vn",
+    "name": "Hotelmix",
+    "url": "https://hotelmix.vn/",
+    "license": "review_required",
+    "scope": "Bổ sung: address, category, description, latitude, longitude",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_phongdien_hue_gov_vn",
+    "name": "phongdien.hue.gov.vn",
+    "url": "https://phongdien.hue.gov.vn/Portals/0/Uploads/00.00.H57/Nam2026/Thang4/Thong_tin_ve_tham_quan.pdf#page=2",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_static_vinwonders_com",
+    "name": "static.vinwonders.com",
+    "url": "https://static.vinwonders.com/production/0Kloc0qE-VKATC.pdf#page=2",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_staynow_vn",
+    "name": "StayNow",
+    "url": "https://staynow.vn/",
+    "license": "review_required",
+    "scope": "Bổ sung: address, category, description, latitude, longitude",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_tphcm_cdnchinhphu_vn",
+    "name": "tphcm.cdnchinhphu.vn",
+    "url": "https://tphcm.cdnchinhphu.vn/document/2026/10/8/292026nq-hdnd-17914300272591444856588.pdf#page=2",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_visithcmc_vn",
+    "name": "visithcmc.vn",
+    "url": "https://visithcmc.vn/vi/cac-bao-tang-noi-tieng-nhat-o-hcm-danh-cho-nguoi-yeu-nghe-thuat/",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_vme_vass_gov_vn",
+    "name": "vme.vass.gov.vn",
+    "url": "https://vme.vass.gov.vn/ve-va-le-phi",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_vnfam_vn",
+    "name": "vnfam.vn",
+    "url": "https://vnfam.vn/vi/tham-quan",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_www_baotangbrvt_org_vn",
+    "name": "www.baotangbrvt.org.vn",
+    "url": "https://www.baotangbrvt.org.vn/lien-he/",
+    "license": "review_required",
+    "scope": "Bổ sung: address",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_www_everlandhotel_com_vn",
+    "name": "Everland Hotel",
+    "url": "https://www.everlandhotel.com.vn/",
+    "license": "review_required",
+    "scope": "Bổ sung: address, category, price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_www_ivivu_com",
+    "name": "iVIVU",
+    "url": "https://www.ivivu.com/",
+    "license": "review_required",
+    "scope": "Bổ sung: address, category, description, latitude, longitude",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_www_vietnambooking_com",
+    "name": "Vietnam Booking",
+    "url": "https://www.vietnambooking.com/",
+    "license": "review_required",
+    "scope": "Bổ sung: address, category, description, latitude, longitude, price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_www_wikidata_org",
+    "name": "Wikidata",
+    "url": "https://www.wikidata.org/",
+    "license": "review_required",
+    "scope": "Bổ sung: description",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
+  },
+  {
+    "source_id": "enrich_xaydungchinhsach_chinhphu_vn",
+    "name": "xaydungchinhsach.chinhphu.vn",
+    "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-muc-thu-phi-tham-quan-bao-tang-lich-su-quan-su-viet-nam-119250922151810758.htm",
+    "license": "review_required",
+    "scope": "Bổ sung: price",
+    "collected_at": "2026-12-03T00:00:00+00:00",
+    "notes": "Ngày quan sát 03/12/2026; giờ không xác định. URL theo từng trường trong bo_sung.json; chưa duyệt quyền tái sử dụng hoặc công bố."
   }
 ]

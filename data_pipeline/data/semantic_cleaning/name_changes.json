@@ -1,0 +1,499 @@
+{
+  "status": "local_rc5_name_normalization_not_seed_approved",
+  "baseline_sha256": "d46dfed407dc9d8e56e317be825779334708fbe0e49533ede0508a914ab622ff",
+  "changes": [
+    {
+      "place_id": "349bdbe0511f96d489a60a1cf5c866ca17f3b22ccb9ec56a7c6d3658dc4126fd",
+      "external_id": "node/8474743417",
+      "old_name": "Bảo tàng Phật giáo",
+      "new_name": "Bảo tàng Phật giáo",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/8474743417",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "2edaa86cd3654974aeabfa42b8d44e959ca50778080a1efb73826b095bb10594",
+      "external_id": "node/5276547123",
+      "old_name": "Cau Nguyen Van Troi Bridge",
+      "new_name": "Cầu Nguyễn Văn Trỗi",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/5276547123",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "97fe5837b4c547211c725fbdc4dd7d49f84189a686f8c8c6d446131111cb7e10",
+      "external_id": "node/4171889289",
+      "old_name": "Thanh Chuong Viet Palace",
+      "new_name": "Việt Phủ Thành Chương",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4171889289",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "3aff229850b0fcd98ff6c1141f704826c3f54cbac69fcf014c53887836a92177",
+      "external_id": "node/4889087244",
+      "old_name": "Bảo Tàng Hậu Cần",
+      "new_name": "Bảo tàng Hậu cần",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4889087244",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "8b2526703be7f0809b4535df82d2409631fc6b6f74a338c0ccf77035f8b77fca",
+      "external_id": "node/10709738109",
+      "old_name": "đền Chử Đồng Tử",
+      "new_name": "Đền Chử Đồng Tử",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/10709738109",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "9e3ba1de0548861e1f287332e6534aea9e5e9b7e19ee18df55ee41a88bb3ce57",
+      "external_id": "way/37629570",
+      "old_name": "Phủ Chủ Tịch",
+      "new_name": "Phủ Chủ tịch",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/37629570",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "6018e14014fce2f4a9e41859f75aabfceee943a54fdd018f17db9375b1a939b5",
+      "external_id": "way/291706038",
+      "old_name": "Bảo tàng lực lượng Tăng Thiết Giáp",
+      "new_name": "Bảo tàng Lực lượng Tăng Thiết Giáp",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/291706038",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "51332e13ba8b481e0aee5025921cac5d8846695becd2259773cb411b1ab72936",
+      "external_id": "way/1194336118",
+      "old_name": "Du lịch Ðầm Long Xanh",
+      "new_name": "Du lịch Đầm Long Xanh",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/1194336118",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "40f835be5d52134d73d215ead7f7011476484aab408086ca1a164173751079f2",
+      "external_id": "way/1316353973",
+      "old_name": "Bảo tàng Vũ Khí",
+      "new_name": "Bảo tàng Vũ khí",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/1316353973",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "ff25a9f2c7a81f22f65e2afe1bff095d653ae24d8bdcd73c81d3bb7aa0b9d755",
+      "external_id": "node/1981026588",
+      "old_name": "Suoi Voi",
+      "new_name": "Suối Voi",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/1981026588",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "fb4f7e25c98fb9a7e12757cd2afdf7f40111dff13fb8f112b08bd1fdee157138",
+      "external_id": "node/4171968896",
+      "old_name": "Bach Ma National Park",
+      "new_name": "Vườn quốc gia Bạch Mã",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4171968896",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "144b66cb0bfc5375b53505632732136a097fe4c9385e2bfdb38fbeb53d31b0b2",
+      "external_id": "node/5299153429",
+      "old_name": "Quoc Hoc",
+      "new_name": "Quốc Học",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/5299153429",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "6fea0914fa0a077826f8b0e643dbcb1ab1c1a5de477b8c426e551cd3c9dbbbed",
+      "external_id": "node/11171564836",
+      "old_name": "Thích Quảng Đức xe",
+      "new_name": "Xe của Thích Quảng Đức",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/11171564836",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "31c14cb6721c6f69c7c88a1f58ebeb47e5525de8b985929bc8efaba93ad75731",
+      "external_id": "way/118792054",
+      "old_name": "Nhà Thờ Phủ Cam",
+      "new_name": "Nhà thờ Phủ Cam",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/118792054",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "c242c316cc4cd4a1fa08ccf9c4fabb8e55a9bea61e21d99eee8ae00803d3c84c",
+      "external_id": "way/369017963",
+      "old_name": "Nha Trung Bay Nong Cu",
+      "new_name": "Nhà trưng bày nông cụ",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/369017963",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "42b472b408a387b2823293315dccb2e37b4a123a36b9e962a529f61f666941cd",
+      "external_id": "way/771244228",
+      "old_name": "Quoc Tu Dieu De",
+      "new_name": "Quốc tự Diệu Đế",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/771244228",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "24f0c0b8eb05a4f51827c248ee6c51e781cd7d959857809b947506b0e8f66c24",
+      "external_id": "way/1167513732",
+      "old_name": "Ironwood Foot Bridge",
+      "new_name": "Cầu đi bộ gỗ lim",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/1167513732",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "967f85db971eb299e4a8fcbfa4b7df7e5c1b986d1b6359b1a9560c5d045a6989",
+      "external_id": "way/1453749845",
+      "old_name": "Ho Thuy Tien",
+      "new_name": "Hồ Thủy Tiên",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/1453749845",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "3ff47463b7b69712f3fbbcdfe896b3e7ed8141393a3ba42edabf7d15546717e6",
+      "external_id": "node/6315496285",
+      "old_name": "Cho Ga",
+      "new_name": "Chợ Ga",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/6315496285",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "4aa871a9ca51001f153ef04d6d0b9a7984b6b68431a93bdbfc60ad84c3f45e66",
+      "external_id": "node/14086666270",
+      "old_name": "Bao Tàng Quan Khu 3",
+      "new_name": "Bảo tàng Quân khu 3",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/14086666270",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "255f5fc88cadfa464193169556a3cdc1914f2c32b4d12124b6cb7c9602f9a8c0",
+      "external_id": "way/1461311678",
+      "old_name": "Hospital Cave",
+      "new_name": "Hang Quân Y",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/1461311678",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "affdc4d8e0d3ae50cdf5121adca7056f56b9cc9c01e69810368e325fd21fabec",
+      "external_id": "way/1573997427",
+      "old_name": "AO LƯƠN",
+      "new_name": "Ao Lươn",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/1573997427",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "88eae4c153f01810684251ee4b6a96522579505d7861415b666c4a1c2f1608b2",
+      "external_id": "node/4172034499",
+      "old_name": "Non Nuoc Beach",
+      "new_name": "Bãi biển Non Nước",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4172034499",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "9c2a7d889d4e50220e7773544afe03d985a29b32c07ad87c21229cf16e790df6",
+      "external_id": "node/7127442985",
+      "old_name": "Hoi An Traditional Art Performance House",
+      "new_name": "Nhà biểu diễn nghệ thuật cổ truyền Hội An",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/7127442985",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "1f2449c3387748bd97e13fdcdb6c684a16eb8971ce7b08504e06d3f381ef75f8",
+      "external_id": "node/7127464285",
+      "old_name": "Hoi An Museum of Traditional Medicine",
+      "new_name": "Bảo tàng Y học cổ truyền Hội An",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/7127464285",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "f566060137098d57ddd177142ee8439c97897ea86d55b95a3f7c746dd821edac",
+      "external_id": "node/12622064034",
+      "old_name": "Marble Mountains Museum",
+      "new_name": "Bảo tàng Ngũ Hành Sơn",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/12622064034",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "4ac52c71e3935f99fea9ae544bb8b9ab38225b78cb0e768d7df3e8b411fbcad6",
+      "external_id": "node/12982910801",
+      "old_name": "Dong Giang Gate of Heaven Eco-tourism Area",
+      "new_name": "Khu du lịch sinh thái Cổng Trời Đông Giang",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/12982910801",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "182e66f59986ca1c39bf963e3fbe275078c531debc0c63f54a98d781f1ed6303",
+      "external_id": "node/14389889520",
+      "old_name": "Thanh That Hoi An",
+      "new_name": "Thánh thất Hội An",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/14389889520",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "e8b66768a1050625fc46378b3a4b1cf8869573dee34af4abd8e052056821f79f",
+      "external_id": "way/14131302",
+      "old_name": "Hoi An Memories Land",
+      "new_name": "Công viên Ấn tượng Hội An (Hoi An Memories Land)",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/14131302",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "540808471a088b3ae6120f124bb4343482f9a50c41897784bf79fff6c13ba527",
+      "external_id": "way/627379326",
+      "old_name": "My Son Museum",
+      "new_name": "Bảo tàng Mỹ Sơn",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/627379326",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "4b4cc792628f802a2b32a2f03db25ba27e7b30a4617db982757c913366b83b4e",
+      "external_id": "node/1001114513",
+      "old_name": "Bảo Tàng Địa Chất",
+      "new_name": "Bảo tàng Địa chất",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/1001114513",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "3562cefe280116996afc77f1b04479d5c2de88e3722de53383b83ccdee0cd89b",
+      "external_id": "node/1276258120",
+      "old_name": "HỒ CÓC",
+      "new_name": "Hồ Cốc",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/1276258120",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "9ccf4df6174b204b6e466bd74110ea538554146074ea0a17c1d10a77d59e6e33",
+      "external_id": "node/1276258153",
+      "old_name": "Thích ca Phật Đài",
+      "new_name": "Thích Ca Phật Đài",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/1276258153",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "3d2c0b9fe510b49900aada71005623bec1ece57beedef871586185716437b767",
+      "external_id": "node/4110078089",
+      "old_name": "Bảo Tàng FITO",
+      "new_name": "Bảo tàng FITO",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4110078089",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "be0b8e4cd9fc81f9da4f9f912f917d69edf95f1627fff1549e57095f07d7ce0c",
+      "external_id": "node/4131348092",
+      "old_name": "Bảo Tàng Áo Dài",
+      "new_name": "Bảo tàng Áo Dài",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4131348092",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "a7f930d5a1314697add4f7e89b70d2fa482977d49119f655c7674f7a8175883c",
+      "external_id": "node/4171823889",
+      "old_name": "Cu Chi Wildlife Rescue Station",
+      "new_name": "Trạm cứu hộ động vật hoang dã Củ Chi",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4171823889",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "18edec4a95852a79f77064682a995e27dff1f76a18616195b2e002586eef9913",
+      "external_id": "node/4223828694",
+      "old_name": "Dai Nam Zoo",
+      "new_name": "Vườn thú Đại Nam",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/4223828694",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "2939c426cb4ad25091b524b79f066b5eee01b18ef3fad5940907eec0c89bcee3",
+      "external_id": "node/10291730841",
+      "old_name": "Ancient Artillary Battlefield",
+      "new_name": "Trận địa pháo cổ",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/10291730841",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "1016e2201b73df6707c3cc37d7ab55663051f3ffd8d562d4bf67a27ed5f30aa2",
+      "external_id": "node/11708010270",
+      "old_name": "Đường Sách",
+      "new_name": "Đường sách",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/11708010270",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "ecc63a266b7e932aacbe8cde3f966f29ebcebe898f31ce1cc3a8c90bdf4c96f5",
+      "external_id": "node/12505622801",
+      "old_name": "cầu lê văn việt",
+      "new_name": "Cầu Lê Văn Việt",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/12505622801",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "ce87d40fee2eb590fb09d93fffc00b6c8945777720a00502e59a08e7514dda3e",
+      "external_id": "node/13420414198",
+      "old_name": "Viewpoint Mũi Chim Chim",
+      "new_name": "Điểm ngắm cảnh Mũi Chim Chim",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/node/13420414198",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "06a6de906d5e7d1c729f29fe7f432cc857f5174c37d4f912f1292344ad490099",
+      "external_id": "way/187895174",
+      "old_name": "chung cư 42 Nguyễn Huệ",
+      "new_name": "Chung cư 42 Nguyễn Huệ",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/187895174",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "a7bda4f8bfe38ea6bee5f7f4085cb9a5561d1bc8f9eb8ce1ad87756231b2a7a1",
+      "external_id": "way/1023704926",
+      "old_name": "Nhà Truyền Thống Thủ Đức",
+      "new_name": "Nhà truyền thống Thủ Đức",
+      "method": "language_normalization",
+      "reason": "Chuẩn hóa cách viết/Việt hóa tên hiện có; không xác nhận độc lập thực địa.",
+      "source_url": "https://www.openstreetmap.org/way/1023704926",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "6cd97b35991bcb383269b53e3f74d87723a114f6c53d97620b36d302c680f96a",
+      "external_id": "node/11841089975",
+      "old_name": "5 lakes",
+      "new_name": "Ngũ Hồ (5 lakes)",
+      "method": "language_normalization",
+      "reason": "Dịch trực tiếp tên OSM, giữ tên gốc để tìm kiếm; nguồn đối chiếu không bổ sung thuộc tính mới.",
+      "source_url": "https://www.openstreetmap.org/node/11841089975",
+      "evidence_urls": [
+        "https://scov.gov.vn/dat-nuoc-con-nguoi/kham-pha-vuon-quoc-gia-bach-ma.html",
+        "https://mapcarta.com/N11841089975"
+      ]
+    },
+    {
+      "place_id": "b62e377c0ba2e1f547443b75815ca9cda100e752b1263b6af88b2d571aa49ba1",
+      "external_id": "node/4921481226",
+      "old_name": "Lối vào đại đức",
+      "new_name": "Lối vào đại đức",
+      "method": "unicode_nfc",
+      "reason": "Chỉ đổi biểu diễn Unicode tương đương; giữ nguyên mọi cờ rà soát.",
+      "source_url": "https://www.openstreetmap.org/node/4921481226",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "dd19ae66d9b128866f93804917c5bd06089d8c867b5899ac5084919c78a3288b",
+      "external_id": "node/4196982091",
+      "old_name": "Hội quán 99",
+      "new_name": "Hội quán 99",
+      "method": "unicode_nfc",
+      "reason": "Chỉ đổi biểu diễn Unicode tương đương; giữ nguyên mọi cờ rà soát.",
+      "source_url": "https://www.openstreetmap.org/node/4196982091",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "ff868a9abcaceea9af49698d01af2ecf1fa1fd036a95df2e3f1f19f0e92a4913",
+      "external_id": "node/5059962424",
+      "old_name": "nha may tin hoa sen . ben cát binh duong",
+      "new_name": "nha may tin hoa sen . ben cát binh duong",
+      "method": "unicode_nfc",
+      "reason": "Chỉ đổi biểu diễn Unicode tương đương; giữ nguyên mọi cờ rà soát.",
+      "source_url": "https://www.openstreetmap.org/node/5059962424",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "29ca7036d1924d60cd1e0b1b38818093e74592c37ca3dd751adeee51f061f302",
+      "external_id": "node/5059984021",
+      "old_name": "yamaha town thủy tuyen phát",
+      "new_name": "yamaha town thủy tuyen phát",
+      "method": "unicode_nfc",
+      "reason": "Chỉ đổi biểu diễn Unicode tương đương; giữ nguyên mọi cờ rà soát.",
+      "source_url": "https://www.openstreetmap.org/node/5059984021",
+      "evidence_urls": []
+    },
+    {
+      "place_id": "23d8abdfe991725cf37e1f718f7d9f2bb3d0ebe2b04fcea845132421dfd13481",
+      "external_id": "node/5355918921",
+      "old_name": "Công Ty CJ FRESHWAY VIỆT NAM",
+      "new_name": "Công Ty CJ FRESHWAY VIỆT NAM",
+      "method": "unicode_nfc",
+      "reason": "Chỉ đổi biểu diễn Unicode tương đương; giữ nguyên mọi cờ rà soát.",
+      "source_url": "https://www.openstreetmap.org/node/5355918921",
+      "evidence_urls": []
+    }
+  ]
+}

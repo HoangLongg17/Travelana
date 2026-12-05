@@ -23,12 +23,26 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(len(search_places(self.frame, {"query": "XYZ vắng mặt"})), 0)
         self.assertEqual(len(search_places(self.frame)), 1188)
 
-    def test_verified_attraction_prices_and_missing_hotel_prices(self):
+    def test_verified_attraction_prices_and_hotel_price_groups(self):
         filters = {"kind": "attraction", "province": "Đà Nẵng", "price_min": 20000, "price_max": 50000}
+        with self.assertRaises(TravelanaError):
+            search_places(self.frame, filters, "price_asc")
+        ordinary = next(p["price"]["conditions"] for p in self.attractions
+                        if p.get("price") and p["price"]["conditions"].startswith("NQ 47/2026"))
+        filters["price_group"] = ("attraction", "person/visit", ordinary)
         self.assertEqual(search_places(self.frame, filters, "price_asc").price_amount_vnd.tolist(),
                          [20000, 40000, 50000])
-        self.assertFalse(metric_groups(self.frame[self.frame.kind.eq("hotel")], "price"))
-        self.assertTrue(search_places(self.frame, {"kind": "hotel", "price_max": 0}).empty)
+        hotels = self.frame[self.frame.kind.eq("hotel")]
+        self.assertEqual(len(metric_groups(hotels, "price")), 2)
+        self.assertEqual(hotels.price_amount_vnd.notna().sum(), 327)
+        with self.assertRaises(TravelanaError):
+            search_places(self.frame, {"kind": "hotel", "price_max": 0})
+        starting = next(g for g in metric_groups(hotels, "price") if g[2].startswith("Vietnam Booking"))
+        self.assertTrue(search_places(self.frame, {"kind": "hotel", "price_group": starting, "price_max": 0}).empty)
+        result = search_places(self.frame, {"kind": "hotel", "price_group": starting,
+                                           "price_min": 500000, "price_max": 1000000}, "price_asc")
+        self.assertEqual(len(result), 50)
+        self.assertTrue(result.price_amount_vnd.is_monotonic_increasing)
         fee = search_places(self.frame, {"kind": "attraction", "fee_status": "osm_marked_free"})
         self.assertTrue(len(fee) > 0 and fee.fee_status_source.notna().all())
 

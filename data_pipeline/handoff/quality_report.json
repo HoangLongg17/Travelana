@@ -1,18 +1,18 @@
 {
   "version": "3.2",
-  "status": "technical_handoff_internal",
+  "status": "technical_handoff_local_review",
   "scope": "Selected Vietnamese destinations; no nationwide coverage",
   "groups": {
     "hotel": {
       "count": 560,
       "rated": 560,
-      "priced": 0,
-      "coordinates": 0
+      "priced": 327,
+      "coordinates": 416
     },
     "attraction": {
       "count": 628,
       "rated": 0,
-      "priced": 4,
+      "priced": 37,
       "coordinates": 628
     }
   },
@@ -28,12 +28,56 @@
   },
   "technical_ready": true,
   "seed_ready": false,
-  "price_policy": "4 verified statutory tariff facts; all other price candidates quarantined; room prices null",
+  "enrichment": {
+    "observed_date": "2026-12-03",
+    "changed_records": 1101,
+    "missing_price": 824,
+    "pending_price_review": 184,
+    "field_sources": "data/enrichment/20261203/bo_sung.json",
+    "missing_report": "review_only/con_thieu.csv"
+  },
+  "price_policy": "Original statutory fees retained. Additional dated reference prices include terms and source. No booking availability is implied.",
   "source_rights": "ViHoRec CC BY-NC 4.0 publisher declaration; upstream rights and combined publication review remain. OSM ODbL attribution/share-alike. No public release or seed authorization implied.",
   "remaining_limits": [
-    "No confirmed room prices or hotel coordinates; attraction ratings not required.",
+    "Check current room rates, location precision and fee terms. Attraction ratings remain optional.",
     "No independent verification of all OSM entities; possible aliases remain.",
     "Use A preview payloads with UTC datetimes. B assigns server timestamps and checks write preconditions.",
-    "Group must review source permissions and approve import; Firestore/Streamlit integration outside A."
-  ]
+    "Group must review source permissions and approve import; Firestore/Streamlit integration outside A.",
+    "Price condition labels shortened without merging groups; original terms retained in review_only. New hash requires separate approval.",
+    "292 flagged identities/scope remain; no automatic removal or merge. RC4 approval does not cover RC5. OSM refresh may restore original names; coordinate with B before live refresh."
+  ],
+  "package_version": "3.3-rc5-price",
+  "price_compaction": {
+    "changed_records": 360,
+    "priced_records": 364,
+    "missing_price": 824,
+    "groups_before": 30,
+    "groups_after": 30,
+    "groups_merged": 0,
+    "legal_records_unchanged": 4,
+    "same_amounts_units_sources_dates": true,
+    "same_group_statistics": true,
+    "max_length_of_changed_labels": 105,
+    "rule_sha256": "a1893958d64d308cd56a895bff5b772eba90b12466345171c324498682cef599",
+    "original_terms": "review_only/price_conditions_before_after.csv",
+    "source_audits": "Original observations retained",
+    "status": "local_review_not_seed_approved"
+  },
+  "semantic_cleaning": {
+    "reviewed": 628,
+    "renamed": 49,
+    "review_pending": 292,
+    "deleted": 0,
+    "inserted": 0,
+    "hypothetical_exclusions": 159,
+    "scope": "Name normalization only, no identity verification or automatic quarantine; reference scenario is not application data."
+  },
+  "cloud_write_authorized": false,
+  "price_audit": {
+    "report": "review_only/price_observation_audit.json",
+    "status": "sensitivity_only_pending_identity_review",
+    "hotel_observation_duplicates": 8,
+    "shared_ticket_observation_duplicates": 2,
+    "standard_statistics": "record_based"
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "package_version": "3.3-rc2",
+  "contract_version": "3.2",
+  "approved_for_seed": true,
+  "scope": "internal_academic_seed_only",
+  "approval_date": "2026-12-04",
+  "approval_reference": "Project member reports group approval in chat on 2026-12-04; no independent meeting minutes supplied.",
+  "project": "travelana-21226",
+  "dataset_sha256": {
+    "attractions.json": "d46dfed407dc9d8e56e317be825779334708fbe0e49533ede0508a914ab622ff",
+    "hotels.json": "36552f512482fd9f2daae61a206beb17af7f784c5ef68dca81e35586aa40c640"
+  },
+  "reviewed_dry_run_sha256": "4df9e10fb94d4053dcf8823dbd29a624833e72c6dae5de7467d90fb0c7d4406a",
+  "cloud_write_authorized": false,
+  "public_csv_authorized": false,
+  "api_refresh_authorized": false
+}
