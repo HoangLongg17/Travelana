@@ -47,4 +47,6 @@ class SemanticTests(unittest.TestCase):
     def test_old_approval_rejected(self):
         with tempfile.TemporaryDirectory() as t, self.assertRaises(ValueError):
             build(Path(t)/'out',ROOT/'data/semantic_cleaning/rc4_seed_approval_archived.json')
-        report=json.loads((ROOT/'handoff/quality_report.json').read_text());self.assertFalse(report['seed_ready']);self.assertFalse(report['cloud_write_authorized'])
+        report=json.loads((ROOT/'handoff/quality_report.json').read_text(encoding='utf-8'))
+        self.assertTrue(report['seed_ready']);self.assertTrue(report['cloud_write_authorized'])
+        self.assertEqual(report['seed_approval']['package_version'],'3.3-rc5-price')

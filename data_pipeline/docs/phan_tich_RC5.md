@@ -103,7 +103,7 @@ Bản đồ có 1044 mã có cặp tọa độ trong phạm vi. Các bản ghi t
 
 - Đây là phân tích snapshot RC5 nội bộ, không phải kết quả Dashboard production. 49 tên chuẩn hóa; 360 điều kiện giá rút gọn, không gộp nhóm; 292 mã còn cờ xác minh; không xóa/gộp.
 - Giá quan sát và đánh giá lịch sử không phản ánh chắc chắn thị trường hiện tại. Còn thiếu dữ liệu và nghi alias; không kết luận quan hệ nhân quả, không ngoại suy toàn quốc.
-- Phê duyệt seed RC4 không áp dụng RC5; quyền ghi cloud, xuất CSV công khai, refresh API vẫn riêng biệt. Không công bố file dữ liệu mới vào repo public khi chưa có quyền.
+- RC5 đã được thành viên A xác nhận nhóm phê duyệt cho Firebase thử nghiệm nội bộ theo đúng SHA-256; không mở thêm quyền xuất CSV công khai hoặc refresh API. Việc đối chiếu toàn bộ dữ liệu Firestore và quyền công bố nguồn vẫn riêng biệt.
 - B/C còn kiểm thử tích hợp trên Emulator và dữ liệu được phép; giữ schema 3.2 và API cũ.
 
 ## 9. Tái lập và nguồn dữ liệu

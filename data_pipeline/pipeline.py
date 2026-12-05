@@ -19,28 +19,41 @@ from src.price_cleaning import compact_prices
 BASE_KEYS='place_id name kind province area category address description latitude longitude source_id source_name source_url external_id collected_at manual_override'.split()
 RATING_KEYS='score scale_min scale_max review_count period source_name source_url'.split()
 
-def _seed_approval(path, out, technical_ready):
+def _seed_approval(path, out, technical_ready, *, package_version='3.3-rc2'):
     if path is None:
         return None
     approval = read(Path(path))
     expected = {name: sha(out / name) for name in ('hotels.json', 'attractions.json')}
-    require(technical_ready and approval.get('approved_for_seed') is True
-            and approval.get('scope') == 'internal_academic_seed_only'
-            and approval.get('package_version') == '3.3-rc2'
+    policies = {
+        '3.3-rc2': ('internal_academic_seed_only', False),
+        '3.3-rc5-price': ('firebase_test_only', True),
+    }
+    policy = policies.get(package_version)
+    require(isinstance(approval, dict) and policy is not None
+            and technical_ready and approval.get('approved_for_seed') is True
+            and approval.get('scope') == policy[0]
+            and approval.get('package_version') == package_version
             and approval.get('contract_version') == '3.2'
             and approval.get('project') == 'travelana-21226'
             and approval.get('dataset_sha256') == expected
             and isinstance(approval.get('approval_reference'), str)
             and bool(approval['approval_reference'].strip())
-            and approval.get('cloud_write_authorized') is False
+            and approval.get('cloud_write_authorized') is policy[1]
             and approval.get('public_csv_authorized') is False
             and approval.get('api_refresh_authorized') is False,
             'Seed approval missing, invalid or not for this exact dataset')
+    if package_version == '3.3-rc5-price':
+        from datetime import date
+        try:
+            approved_date = approval.get('approval_date')
+            valid_date = isinstance(approved_date, str) and date.fromisoformat(approved_date).isoformat() == approved_date
+        except ValueError:
+            valid_date = False
+        require(valid_date, 'RC5 approval date missing or invalid')
     return approval
 
 
 def _generate(out, seed_approval=None, *, semantic_cleaning=True):
-    require(not semantic_cleaning or seed_approval is None, "RC5 has no seed approval; use local review only")
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     require(not (out/'ready.json').exists(),'Refusing to overwrite seed-ready folder')
     with tempfile.TemporaryDirectory() as temp:
@@ -94,15 +107,30 @@ def _generate(out, seed_approval=None, *, semantic_cleaning=True):
             report['remaining_limits'].append('Price condition labels shortened without merging groups; original terms retained in review_only. New hash requires separate approval.')
             report['remaining_limits'].append('292 flagged identities/scope remain; no automatic removal or merge. RC4 approval does not cover RC5. OSM refresh may restore original names; coordinate with B before live refresh.')
         report['price_audit']={'report':'review_only/price_observation_audit.json','status':audit['status'],'hotel_observation_duplicates':audit['hotel_price']['repeated_observations_excluded'],'shared_ticket_observation_duplicates':audit['attraction_price']['repeated_observations_excluded'],'standard_statistics':'record_based'}
-        approval = _seed_approval(seed_approval, out, report['technical_ready'])
+        approval = _seed_approval(seed_approval, out, report['technical_ready'],
+                                  package_version=report['package_version'])
         if approval is not None:
             report.update(seed_ready=True, status='seed_approved_internal', seed_approval=approval)
-            report['source_rights'] = ('Group approval for internal academic seed reported by project member; '
-                'upstream rights and public distribution not independently verified. '
-                'ViHoRec CC BY-NC 4.0 publisher declaration; OSM ODbL attribution/share-alike. '
-                'No public export or cloud write authorization.')
-            report['remaining_limits'][-1] = ('Group approved internal seed; Firestore remains read-only '
-                'until separately authorized. Emulator integration and public-use rights remain separate.')
+            if semantic_cleaning:
+                report['cloud_write_authorized'] = approval['cloud_write_authorized']
+                report['price_compaction']['status'] = 'approved_for_firebase_test_only'
+                report['source_rights'] = ('Group approval for RC5 internal academic Firebase test integration reported by member A; '
+                    'upstream rights and public distribution not independently verified. '
+                    'ViHoRec CC BY-NC 4.0 publisher declaration; OSM ODbL attribution/share-alike. '
+                    'No new public export or API refresh rights granted by this approval.')
+                report['remaining_limits'][3] = ('RC5 internal test import approved by group as reported by member A; '
+                    'live Firestore reconciliation and Streamlit integration acceptance remain separate.')
+                report['remaining_limits'][4] = ('Price condition labels shortened without merging groups; original terms retained '
+                    'in review_only. Approval applies only to exact RC5 hashes; changed hashes require new approval.')
+                report['remaining_limits'][5] = ('292 flagged identities/scope remain; no automatic removal or merge. '
+                    'OSM refresh may restore original names; coordinate with B before live refresh.')
+            else:
+                report['source_rights'] = ('Group approval for internal academic seed reported by project member; '
+                    'upstream rights and public distribution not independently verified. '
+                    'ViHoRec CC BY-NC 4.0 publisher declaration; OSM ODbL attribution/share-alike. '
+                    'No public export or cloud write authorization.')
+                report['remaining_limits'][-1] = ('Group approved internal seed; Firestore remains read-only '
+                    'until separately authorized. Emulator integration and public-use rights remain separate.')
         write(out/'quality_report.json',report)
         write(out/'manifest.json',{'version':'3.2','inputs':{p.relative_to(DATA).as_posix():sha(p) for p in sorted(DATA.rglob('*'), key=lambda p: p.relative_to(DATA).as_posix()) if p.is_file()},'outputs':{p.relative_to(out).as_posix():sha(p) for p in sorted(out.rglob('*'), key=lambda p: p.relative_to(out).as_posix()) if p.is_file() and p.name!='manifest.json'}})
         return report
@@ -112,6 +140,10 @@ def build(out, seed_approval=None, *, semantic_cleaning=True):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'handoff');p.add_argument('--seed-approval',type=Path,default=None,help='Legacy RC4 exact-dataset approval only');p.add_argument('--legacy-rc4',action='store_true',help='Reproduce pre-cleaning baseline in a separate output folder');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,default=ROOT/'handoff');p.add_argument('--seed-approval',type=Path,default=None,help='Exact-dataset approval for RC5 or legacy RC4');p.add_argument('--legacy-rc4',action='store_true',help='Reproduce pre-cleaning baseline in a separate output folder');args=p.parse_args()
     if args.legacy_rc4 and args.output.resolve()==(ROOT/'handoff').resolve():p.error('Choose separate --output for legacy RC4')
+    if not args.legacy_rc4 and args.output.resolve()==(ROOT/'handoff').resolve() and args.seed_approval is None:
+        configured = ROOT/'config/seed_approval.json'
+        if configured.is_file() and read(configured).get('approved_for_seed') is True:
+            args.seed_approval = configured
     print(json.dumps(build(args.output,args.seed_approval,semantic_cleaning=not args.legacy_rc4),ensure_ascii=False,indent=2))

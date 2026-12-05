@@ -6,5 +6,12 @@
   "public_csv_authorized": false,
   "api_refresh_authorized": false,
   "scope": "firebase_test_only",
-  "reason": "RC5 approved for Firebase test integration on 2026-12-05"
+  "project": "travelana-21226",
+  "approval_date": "2026-12-05",
+  "approval_reference": "Project member A reports group agreement on RC5 for internal Firebase test integration on 2026-12-05; independent minutes not supplied.",
+  "dataset_sha256": {
+    "hotels.json": "c5e742324e1f840d6dd2d874f7400fc49b709a4687eb923f7a4eaff391872149",
+    "attractions.json": "c0b3d0ddbb6aab4a9bcbc9653b8ef917d07ac826ca634b86f9f2d9adb18f518d"
+  },
+  "reason": "RC5 approved for internal Firebase test integration only; no new public CSV or API refresh rights."
 }

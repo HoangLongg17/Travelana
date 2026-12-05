@@ -1,6 +1,6 @@
 {
   "version": "3.2",
-  "status": "technical_handoff_local_review",
+  "status": "seed_approved_internal",
   "scope": "Selected Vietnamese destinations; no nationwide coverage",
   "groups": {
     "hotel": {
@@ -27,7 +27,7 @@
     "unique_ids": true
   },
   "technical_ready": true,
-  "seed_ready": false,
+  "seed_ready": true,
   "enrichment": {
     "observed_date": "2026-12-03",
     "changed_records": 1101,
@@ -37,14 +37,14 @@
     "missing_report": "review_only/con_thieu.csv"
   },
   "price_policy": "Original statutory fees retained. Additional dated reference prices include terms and source. No booking availability is implied.",
-  "source_rights": "ViHoRec CC BY-NC 4.0 publisher declaration; upstream rights and combined publication review remain. OSM ODbL attribution/share-alike. No public release or seed authorization implied.",
+  "source_rights": "Group approval for RC5 internal academic Firebase test integration reported by member A; upstream rights and public distribution not independently verified. ViHoRec CC BY-NC 4.0 publisher declaration; OSM ODbL attribution/share-alike. No new public export or API refresh rights granted by this approval.",
   "remaining_limits": [
     "Check current room rates, location precision and fee terms. Attraction ratings remain optional.",
     "No independent verification of all OSM entities; possible aliases remain.",
     "Use A preview payloads with UTC datetimes. B assigns server timestamps and checks write preconditions.",
-    "Group must review source permissions and approve import; Firestore/Streamlit integration outside A.",
-    "Price condition labels shortened without merging groups; original terms retained in review_only. New hash requires separate approval.",
-    "292 flagged identities/scope remain; no automatic removal or merge. RC4 approval does not cover RC5. OSM refresh may restore original names; coordinate with B before live refresh."
+    "RC5 internal test import approved by group as reported by member A; live Firestore reconciliation and Streamlit integration acceptance remain separate.",
+    "Price condition labels shortened without merging groups; original terms retained in review_only. Approval applies only to exact RC5 hashes; changed hashes require new approval.",
+    "292 flagged identities/scope remain; no automatic removal or merge. OSM refresh may restore original names; coordinate with B before live refresh."
   ],
   "package_version": "3.3-rc5-price",
   "price_compaction": {
@@ -61,7 +61,7 @@
     "rule_sha256": "a1893958d64d308cd56a895bff5b772eba90b12466345171c324498682cef599",
     "original_terms": "review_only/price_conditions_before_after.csv",
     "source_audits": "Original observations retained",
-    "status": "local_review_not_seed_approved"
+    "status": "approved_for_firebase_test_only"
   },
   "semantic_cleaning": {
     "reviewed": 628,
@@ -72,12 +72,29 @@
     "hypothetical_exclusions": 159,
     "scope": "Name normalization only, no identity verification or automatic quarantine; reference scenario is not application data."
   },
-  "cloud_write_authorized": false,
+  "cloud_write_authorized": true,
   "price_audit": {
     "report": "review_only/price_observation_audit.json",
     "status": "sensitivity_only_pending_identity_review",
     "hotel_observation_duplicates": 8,
     "shared_ticket_observation_duplicates": 2,
     "standard_statistics": "record_based"
+  },
+  "seed_approval": {
+    "package_version": "3.3-rc5-price",
+    "contract_version": "3.2",
+    "approved_for_seed": true,
+    "cloud_write_authorized": true,
+    "public_csv_authorized": false,
+    "api_refresh_authorized": false,
+    "scope": "firebase_test_only",
+    "project": "travelana-21226",
+    "approval_date": "2026-12-05",
+    "approval_reference": "Project member A reports group agreement on RC5 for internal Firebase test integration on 2026-12-05; independent minutes not supplied.",
+    "dataset_sha256": {
+      "hotels.json": "c5e742324e1f840d6dd2d874f7400fc49b709a4687eb923f7a4eaff391872149",
+      "attractions.json": "c0b3d0ddbb6aab4a9bcbc9653b8ef917d07ac826ca634b86f9f2d9adb18f518d"
+    },
+    "reason": "RC5 approved for internal Firebase test integration only; no new public CSV or API refresh rights."
   }
 }
