@@ -43,10 +43,38 @@ class PriceCleaningTests(unittest.TestCase):
         with (ROOT/'handoff/review_only/price_conditions_before_after.csv').open(encoding='utf-8-sig',newline='') as f:actual=list(csv.DictReader(f))
         self.assertEqual(actual,[{k:str(v) for k,v in row.items()} for row in self.audit])
         results=checks(ROOT/'handoff');self.assertEqual(len(results),229);self.assertTrue(all(r[-1]=='Đạt' for r in results))
-    def test_pipeline_reproduces_price_dataset_and_denies_seed(self):
+    def test_pipeline_reproduces_price_dataset_and_denies_unapproved_seed(self):
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)/'handoff';report=build(out)
             self.assertFalse(report['seed_ready']);self.assertFalse(report['cloud_write_authorized'])
-            for n in ('hotels.json','attractions.json','statistics.json','places_import.csv','manifest.json'):
+            for n in ('hotels.json','attractions.json','statistics.json','places_import.csv'):
                 self.assertEqual((out/n).read_bytes(),(ROOT/'handoff'/n).read_bytes(),n)
-            with self.assertRaises(ValueError):build(Path(tmp)/'approved',ROOT/'config/seed_approval.json')
+            original=json.loads((ROOT/'handoff/manifest.json').read_text(encoding='utf-8'))
+            preview=json.loads((out/'manifest.json').read_text(encoding='utf-8'))
+            self.assertEqual(original['inputs'],preview['inputs'])
+            self.assertEqual({k:v for k,v in original['outputs'].items() if k!='quality_report.json'},
+                             {k:v for k,v in preview['outputs'].items() if k!='quality_report.json'})
+            invalid=Path(tmp)/'invalid.json'
+            invalid.write_text(json.dumps(dict(json.loads((ROOT/'config/seed_approval.json').read_text(encoding='utf-8')),approved_for_seed=False)),encoding='utf-8')
+            with self.assertRaises(ValueError):build(Path(tmp)/'denied',invalid)
+
+    def test_rc5_exact_approval_and_reproducible_handoff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/'approved'
+            report=build(out,ROOT/'config/seed_approval.json')
+            self.assertTrue(report['seed_ready']);self.assertTrue(report['cloud_write_authorized'])
+            self.assertEqual(report['price_compaction']['status'],'approved_for_firebase_test_only')
+            self.assertEqual((out/'manifest.json').read_bytes(),(ROOT/'handoff/manifest.json').read_bytes())
+            self.assertEqual((out/'quality_report.json').read_bytes(),(ROOT/'handoff/quality_report.json').read_bytes())
+            from pipeline import _seed_approval
+            approval=json.loads((ROOT/'config/seed_approval.json').read_text(encoding='utf-8'))
+            changes=[{'package_version':'3.3-rc2'},{'contract_version':'wrong'}, {'project':'other-project'},
+                     {'scope':'public'}, {'approved_for_seed':False}, {'cloud_write_authorized':False},
+                     {'public_csv_authorized':True},{'api_refresh_authorized':True},
+                     {'approval_reference':''}, {'approval_date':'not-a-date'},
+                     {'dataset_sha256':dict(approval['dataset_sha256'],**{'hotels.json':'0'*64})}]
+            for change in changes:
+                with self.subTest(change=change):
+                    bad=Path(tmp)/'bad.json';bad.write_text(json.dumps(dict(approval,**change)),encoding='utf-8')
+                    with self.assertRaises(ValueError):_seed_approval(bad,out,True,package_version='3.3-rc5-price')
+            with self.assertRaises(ValueError):_seed_approval(ROOT/'config/seed_approval.json',out,False,package_version='3.3-rc5-price')
