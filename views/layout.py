@@ -53,10 +53,21 @@ def topbar(screen, logged_in):
             st.html(f'<div class="ta-brand"><img alt="" src="{icon("brand-mark")}">'
                     '<div><b>Vietnam Travel</b><small>A N A L Y T I C S</small></div></div>')
         with links, st.container(horizontal=True, gap="small", key="ta_nav_links"):
-            for title, key in (("Tổng quan", "overview"), ("Tra cứu", "catalog"), ("Bản đồ", "map"), ("So sánh", "compare")):
-                active = key == "catalog" and not screen.startswith(("login", "admin_"))
-                st.button(title, key="nav_" + key + ("_active" if active else ""), width=96,
-                          disabled=key != "catalog", on_click=go, args=("catalog",))
+            nav_items = (
+                ("Tổng quan", "overview", ("overview",)),
+                ("Tra cứu", "catalog", ("catalog", "search", "filter", "place")),
+                ("Bản đồ", "map", ("map",)),
+                ("So sánh", "compare", ("compare",)),
+            )
+            for title, target, group in nav_items:
+                active = screen in group
+                st.button(
+                    title,
+                    key="nav_" + target + ("_active" if active else ""),
+                    width=96,
+                    on_click=go,
+                    args=(target,),
+                )
         with account, st.container(horizontal=True, horizontal_alignment="right", key="ta_account"):
             st.button("Khu quản trị" if logged_in else "Quản trị", key="nav_admin", width=125,
                       type="primary" if logged_in or screen.startswith("login") else "secondary",

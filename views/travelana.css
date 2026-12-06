@@ -167,3 +167,67 @@
   .st-key-ta_login .ta-login-card { width:100%; }
   .ta-login-card img { max-height:220px; }
 }
+
+/* Active state cho cả 4 nút điều hướng topbar */
+.st-key-nav_overview_active.stButton button, .st-key-nav_overview_active .stButton button,
+.st-key-nav_map_active.stButton button, .st-key-nav_map_active .stButton button,
+.st-key-nav_compare_active.stButton button, .st-key-nav_compare_active .stButton button {
+  background: var(--ta-sage); color: var(--ta-green); border-color: transparent;
+}
+
+/* Hero Banner (Trang Tổng quan) */
+.st-key-ta_hero [data-testid="stHorizontalBlock"]:has(.ta-hero-copy) {
+  background: #123b32; border-radius: 18px; overflow: hidden; margin-bottom: 18px;
+}
+.ta-hero-copy { padding: 34px 32px 16px; color: #fff; }
+.ta-hero-copy small { font: 500 10px/15px var(--ta-mono); letter-spacing: 1.4px; color: #dce9dc; }
+.ta-hero-copy h1 { font: 500 44px/1.18 var(--ta-serif); color: #fff; margin: 12px 0 14px; }
+.ta-hero-copy p { font: 400 14px/22px var(--ta-sans); color: #e6eee4; margin: 0; }
+.st-key-ta_hero_cta { padding: 0 32px 28px; }
+.st-key-ta_hero_cta button[kind="primary"] { background: #e8b04b; border-color: #e8b04b; color: #172f2a; font-weight: 600; }
+.ta-hero-media { position: relative; height: 100%; min-height: 290px; }
+.ta-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ta-hero-media span {
+  position: absolute; right: 14px; bottom: 14px; padding: 4px 10px; border-radius: 6px;
+  background: rgba(18, 59, 50, 0.82); color: #fff; font: 500 10px/14px var(--ta-mono); letter-spacing: 1px;
+}
+
+/* 4 thẻ KPI & thẻ phân bố/độ phủ */
+.ta-kpi-card {
+  padding: 18px 20px; border: 1px solid var(--ta-line); border-radius: 12px; background: #fff;
+}
+.ta-kpi-card b { display: block; font: 600 28px/36px var(--ta-sans); color: var(--ta-ink); }
+.ta-kpi-card span { display: block; font: 500 13px/19px var(--ta-sans); color: var(--ta-ink); margin-top: 4px; }
+.ta-kpi-card small { display: block; font: 400 11px/16px var(--ta-sans); color: var(--ta-muted); margin-top: 2px; }
+
+.st-key-ta_dash_card_left, .st-key-ta_dash_card_right {
+  padding: 18px 20px; border: 1px solid var(--ta-line); border-radius: 12px; background: #fff; height: 100%;
+}
+.st-key-ta_dash_card_right { background: #f5edda; border-color: transparent; }
+.ta-coverage-big { font: 600 28px/36px var(--ta-sans); color: var(--ta-ink); margin: 8px 0 6px; }
+.ta-coverage-big span { font-size: 18px; color: var(--ta-muted); font-weight: 500; }
+.ta-coverage-box p { font: 400 13px/20px var(--ta-sans); color: var(--ta-muted); margin: 0 0 12px; }
+
+/* Thanh phân bố ngang */
+.ta-hbar-list { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 14px; }
+.ta-hbar-meta { display: flex; justify-content: space-between; font: 400 13px/18px var(--ta-sans); margin-bottom: 4px; }
+.ta-hbar-meta b { font-weight: 600; }
+.ta-hbar-track { height: 7px; border-radius: 999px; background: #e8eee7; overflow: hidden; }
+.ta-hbar-fill { height: 100%; border-radius: 999px; }
+
+/* Chip tối & bảng so sánh */
+.ta-chip-dark {
+  display: inline-block; padding: 5px 14px; border-radius: 20px;
+  background: var(--ta-green); color: #fff; font: 500 11px/16px var(--ta-sans);
+}
+.ta-cmp-wrap {
+  border: 1px solid var(--ta-line); border-radius: 12px; background: #fff; overflow-x: auto; margin: 8px 0;
+}
+.ta-cmp-table { width: 100%; border-collapse: collapse; font: 400 13px/20px var(--ta-sans); }
+.ta-cmp-table th, .ta-cmp-table td {
+  padding: 13px 16px; border-bottom: 1px solid var(--ta-line); text-align: left; vertical-align: top;
+}
+.ta-cmp-table tbody tr:last-child th, .ta-cmp-table tbody tr:last-child td { border-bottom: 0; }
+.ta-cmp-table tbody th { width: 190px; color: var(--ta-muted); font-weight: 500; }
+.ta-cmp-col-head b { display: block; font: 600 15px/21px var(--ta-sans); color: var(--ta-ink); }
+.ta-cmp-col-head span { display: block; font: 400 12px/18px var(--ta-sans); color: var(--ta-muted); margin-top: 2px; }

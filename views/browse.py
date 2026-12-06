@@ -281,7 +281,7 @@ def public_place(service):
         with info, st.container(key="ta_place_info"):
             st.html('<h2 class="ta-profile-title">Thông tin địa điểm</h2>')
             facts = [("Tỉnh / thành", row["province"]), ("Khu vực", row["area"] or "Chưa có dữ liệu"),
-                     ("Địa chỉ", row["address"] or "Chưa có dữ liệu")]
+                     ("Địa chỉ", row["address"] or "Chưa có địa chỉ chi tiết")]
             if kind == "hotel":
                 facts.append(("Đánh giá", rating_text(row)))
             else:
@@ -301,10 +301,19 @@ def public_place(service):
                 foot = FEES.get(row["fee_status"], "Chưa rõ tình trạng phí")
             st.html(f'<section class="ta-metric"><span class="ta-overline">{title.upper()}</span>'
                     f'<h2>{escape(score)}</h2><p>{escape(context)}</p><small>{escape(foot)}</small></section>')
+            has_coords = pd.notna(row.get("latitude")) and pd.notna(row.get("longitude"))
             with st.container(horizontal=True):
-                st.button("So sánh mẫu", disabled=True)
+                if st.button("So sánh mẫu", type="primary"):
+                    from .compare import add_to_compare
+                    add_to_compare(row["place_id"])
+                    st.rerun()
+                st.button(
+                    "Xem trên bản đồ",
+                    disabled=not has_coords,
+                    help=None if has_coords else "Địa điểm này chưa có tọa độ xác minh.",
+                    on_click=lambda: st.session_state.update(map_selected_id=row["place_id"], screen="map"),
+                )
                 st.button("Về danh sách", on_click=go, args=("catalog",))
-                st.button("Làm mới", on_click=service.refresh)
             st.caption("Mô tả · " + (row["description"] or "Chưa có dữ liệu"))
         query = ", ".join(v for v in (row["name"], row["address"], row["province"]) if v)
         st.link_button("Google Maps", "https://www.google.com/maps/search/?" + urlencode({"api": 1, "query": query}))
