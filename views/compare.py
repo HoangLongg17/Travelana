@@ -268,11 +268,18 @@ def compare_page(service):
             s_min, s_max = chosen["scale_min"].iloc[0], chosen["scale_max"].iloc[0]
             with st.container(key="ta_place_info"):
                 st.html(f'<h2 class="ta-section-title">Điểm đánh giá lịch sử · {escape(str(src_name))} · thang {s_min:g}–{s_max:g}</h2>')
-                st.plotly_chart(
-                    _compare_chart(chosen["name"].tolist(), chosen["rating_score"].tolist(), float(s_max), f" / {s_max:g}"),
-                    width="stretch",
-                    config={"displayModeBar": False},
-                )
+                bars = []
+                for r in chosen.itertuples():
+                    pct = max(4.0, min(100.0, (float(r.rating_score) / float(s_max)) * 100.0)) if float(s_max) > 0 else 0.0
+                    rev = f" · {int(r.review_count)} lượt" if pd.notna(r.review_count) else ""
+                    score_txt = f"{float(r.rating_score):.2f}".replace(".", ",") + f" / {s_max:g}{rev}"
+                    bars.append(
+                        f'<div class="ta-hbar-row">'
+                        f'<div class="ta-hbar-meta"><span>{escape(str(r.name))}</span><b>{escape(score_txt)}</b></div>'
+                        f'<div class="ta-hbar-track"><div class="ta-vbar-hfill" style="width:{pct:.1f}%;"></div></div>'
+                        f'</div>'
+                    )
+                st.html('<div class="ta-hbar-list">' + "".join(bars) + "</div>")
         else:
             notice(
                 "Không vẽ biểu đồ điểm đánh giá",

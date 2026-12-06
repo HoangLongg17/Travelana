@@ -284,6 +284,22 @@ def _tab_distribution(stats):
             _horizontal_bars(prov_items, stats["total"], accent_second=True)
 
 
+def _column_chart_html(labels, values):
+    max_val = max(values) if values and max(values) > 0 else 1
+    cols = []
+    for label, val in zip(labels, values):
+        pct = max(4.0, (val / max_val) * 100.0) if val > 0 else 2.0
+        val_fmt = f"{val:,}".replace(",", ".")
+        cols.append(
+            f'<div class="ta-vbar-col">'
+            f'<span class="ta-vbar-val">{val_fmt}</span>'
+            f'<div class="ta-vbar-track"><div class="ta-vbar-fill" style="height:{pct:.1f}%;"></div></div>'
+            f'<span class="ta-vbar-lbl">{escape(str(label))}</span>'
+            f'</div>'
+        )
+    return '<div class="ta-vbar-chart">' + "".join(cols) + "</div>"
+
+
 def _tab_ratings(stats):
     dists = stats["hotel_distributions"]
     rating_summary = stats["hotel_rating"]
@@ -309,9 +325,10 @@ def _tab_ratings(stats):
     total_hotels = stats["by_kind"].get("hotel", 0)
     period = f"{grp['period_start']} – {grp['period_end']}" if grp["period_start"] and grp["period_end"] else "Dữ liệu lịch sử"
     reviews_sum = dist["representative_reviews"] or 0
+    source_display = grp["rating_source"] if str(grp["rating_source"]).startswith("ViHoRec") else f"ViHoRec / {grp['rating_source']}"
 
     details([
-        ("Nguồn / thang điểm", f"ViHoRec / {grp['rating_source']} · {grp['scale_min']:g}–{grp['scale_max']:g}"),
+        ("Nguồn / thang điểm", f"{source_display} · {grp['scale_min']:g}–{grp['scale_max']:g}"),
         ("Số khách sạn có điểm", f"{grp['n']} / {total_hotels}"),
         ("Điểm thấp nhất", f"{grp['min']:.2f} / {grp['scale_max']:g}".replace(".", ",")),
         ("Điểm cao nhất", f"{grp['max']:.2f} / {grp['scale_max']:g}".replace(".", ",")),
@@ -334,13 +351,7 @@ def _tab_ratings(stats):
             sep = "–" if b["upper_inclusive"] else "–<"
             bin_labels.append(f"{b['lower']:g}{sep}{b['upper']:g}")
             bin_values.append(b["hotels"])
-        st.plotly_chart(
-            _bar_chart(bin_labels, bin_values, color=GREEN, height=280, x_title="Khoảng điểm", y_title="Số khách sạn"),
-            width="stretch",
-            config={"displayModeBar": False},
-        )
-
-
+        st.html(_column_chart_html(bin_labels, bin_values))
 def _tab_prices(stats):
     att_price = stats["attraction_price"]
     hot_price = stats["hotel_price"]
