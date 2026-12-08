@@ -49,25 +49,35 @@ def rating_text(row):
     return " · ".join(parts)
 
 
+def rating_text(row):
+    val = pd.to_numeric(row.get("rating_score"), errors="coerce")
+    if pd.isna(val):
+        return "Chưa có đánh giá"
+    scale = pd.to_numeric(row.get("scale_max"), errors="coerce")
+    scale_str = f"/{int(scale) if pd.notna(scale) and float(scale).is_integer() else f'{float(scale):g}'}" if pd.notna(scale) else ""
+    score_str = f"{float(val):.2f}".replace(".", ",") + scale_str
+    rev = pd.to_numeric(row.get("review_count"), errors="coerce")
+    if pd.notna(rev):
+        return f"{score_str} · {int(rev):,} lượt".replace(",", ".")
+    return score_str
+
+
 def price_text(row):
-    pmin = pd.to_numeric(row.get("price_min"), errors="coerce")
-    pmax = pd.to_numeric(row.get("price_max"), errors="coerce")
-    if pd.isna(pmin) and pd.isna(pmax):
+    val = pd.to_numeric(row.get("price_amount_vnd"), errors="coerce")
+    if pd.isna(val):
         return "Liên hệ / Chưa rõ"
     unit = UNITS.get(row.get("price_unit"), row.get("price_unit") or "")
     suffix = f" / {unit}" if unit else ""
-    if pd.notna(pmin) and pd.notna(pmax) and float(pmin) != float(pmax):
-        return f"{int(pmin):,} - {int(pmax):,} đ{suffix}"
-    val = pmin if pd.notna(pmin) else pmax
-    return f"{int(val):,} đ{suffix}"
+    amount = f"{int(round(float(val))):,}".replace(",", ".")
+    return f"{amount} đ{suffix}"
 
 
 def card_summary(row):
     if row["kind"] == "hotel":
-        metric = rating_text(row) if pd.notna(row["rating_score"]) else row["province"]
+        metric = rating_text(row) if pd.notna(pd.to_numeric(row.get("rating_score"), errors="coerce")) else row["province"]
         return f"Khách sạn · {metric}"
     category = CATEGORIES.get(row["category"], row["category"]) or "Điểm tham quan"
-    metric = price_text(row) if pd.notna(row["price_amount_vnd"]) else row["province"]
+    metric = price_text(row) if pd.notna(pd.to_numeric(row.get("price_amount_vnd"), errors="coerce")) else row["province"]
     return f"{category} · {metric}"
 
 

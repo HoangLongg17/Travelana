@@ -229,17 +229,17 @@ def map_view_page(service):
     map_id = str(setting("GOOGLE_MAPS_MAP_ID", "") or "").strip() or None
     use_google = provider == "google" and bool(browser_key)
 
+    st.html('<div style="height: 20px;"></div>')
+
     map_col, side_col = st.columns([680, 440], gap="large")
     with map_col:
+        st.html('<div style="height: 12px;"></div>')
         if use_google:
             _render_google_maps_embed(valid_points, selected_id, browser_key, map_id)
             st.caption("Bản đồ nhúng: Google Maps JavaScript API · © OpenStreetMap contributors · Màu xanh: Điểm tham quan, màu nâu đỏ: Khách sạn.")
         else:
             _render_pydeck_fallback(valid_points, selected_id)
-            st.caption(
-                "Chế độ bản đồ dự phòng (PyDeck) do chưa cấu hình GOOGLE_MAPS_BROWSER_KEY · "
-                "© OpenStreetMap contributors · Bấm Google Maps ở khung bên phải để mở bản đồ trực tiếp."
-            )
+            st.caption("© OpenStreetMap contributors · Bấm Google Maps ở khung bên phải để mở bản đồ trực tiếp.")
 
     with side_col:
         st.html(f'<h2 class="ta-section-title">{len(valid_points):,} điểm có tọa độ</h2>'.replace(",", "."))
