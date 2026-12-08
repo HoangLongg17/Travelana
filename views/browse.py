@@ -10,6 +10,7 @@ from src.errors import PlaceNotFound, TravelanaError
 from src.search import metric_groups, search_places
 from .layout import CATEGORIES, FEES, KINDS, UNITS, details, go, heading, markdown_text, notice, pager, show
 
+AREAS = {"north": "Miền Bắc", "central": "Miền Trung", "south": "Miền Nam"}
 
 SORTS = {"name_asc": "Tên từ A đến Z", "name_desc": "Tên từ Z đến A",
          "rating_desc": "Điểm đánh giá giảm dần", "rating_asc": "Điểm đánh giá tăng dần",
@@ -34,21 +35,31 @@ def open_place(place_id):
     st.session_state.update(public_place_id=place_id, screen="place")
 
 
-def price_text(row):
-    value = row["price_amount_vnd"]
-    if pd.isna(value):
-        return "Chưa có dữ liệu"
-    return f"{value:,.0f}".replace(",", ".") + " ₫ / " + UNITS.get(row["price_unit"], str(row["price_unit"]))
-
-
 def rating_text(row):
-    if pd.isna(row["rating_score"]):
-        return "Chưa có dữ liệu"
-    score = f"{row['rating_score']:.2f}".replace(".", ",")
-    text = f"{score}/{row['scale_max']:g}"
-    if pd.notna(row["review_count"]):
-        text += f" · {int(row['review_count'])} lượt"
-    return text
+    val = pd.to_numeric(row.get("rating_value"), errors="coerce")
+    if pd.isna(val):
+        return "Chưa có đánh giá"
+    scale = pd.to_numeric(row.get("rating_scale"), errors="coerce")
+    scale_str = f"/{int(scale) if pd.notna(scale) and float(scale).is_integer() else scale}" if pd.notna(scale) else ""
+    parts = [f"{float(val):g}{scale_str}"]
+    if row.get("rating_source"):
+        parts.append(str(row["rating_source"]))
+    if row.get("rating_period"):
+        parts.append(str(row["rating_period"]))
+    return " · ".join(parts)
+
+
+def price_text(row):
+    pmin = pd.to_numeric(row.get("price_min"), errors="coerce")
+    pmax = pd.to_numeric(row.get("price_max"), errors="coerce")
+    if pd.isna(pmin) and pd.isna(pmax):
+        return "Liên hệ / Chưa rõ"
+    unit = UNITS.get(row.get("price_unit"), row.get("price_unit") or "")
+    suffix = f" / {unit}" if unit else ""
+    if pd.notna(pmin) and pd.notna(pmax) and float(pmin) != float(pmax):
+        return f"{int(pmin):,} - {int(pmax):,} đ{suffix}"
+    val = pmin if pd.notna(pmin) else pmax
+    return f"{int(val):,} đ{suffix}"
 
 
 def card_summary(row):
@@ -267,41 +278,44 @@ def public_place(service):
     try:
         row = service.public_detail(st.session_state["public_place_id"])
     except PlaceNotFound:
-        heading("HỒ SƠ ĐỊA ĐIỂM", "Địa điểm không còn khả dụng")
+        heading("Hồ sơ địa điểm", "Địa điểm không còn khả dụng")
         notice("Bản ghi đã thay đổi", "Hãy quay lại danh mục và làm mới dữ liệu.")
         st.button("Về danh sách", on_click=go, args=("catalog",))
         return
     with st.container(key="ta_profile"):
         kind = row["kind"]
-        province = row["province"]
-        heading("HỒ SƠ ĐỊA ĐIỂM  /  " + province.upper(), row["name"],
-                f"{province} · {row['area'] or 'Khu vực chưa có dữ liệu'}")
-        st.html(f'<span class="ta-chip">{KINDS[kind]}</span>')
-        info, metric = st.columns([664, 480])
-        with info, st.container(key="ta_place_info"):
-            st.html('<h2 class="ta-profile-title">Thông tin địa điểm</h2>')
-            facts = [("Tỉnh / thành", row["province"]), ("Khu vực", row["area"] or "Chưa có dữ liệu"),
-                     ("Địa chỉ", row["address"] or "Chưa có địa chỉ chi tiết")]
+        province = row.get("province") or "Chưa rõ"
+        heading("Hồ sơ địa điểm", row["name"], f"{KINDS[kind]} · {AREAS.get(row.get('area'), row.get('area') or 'Chưa rõ')} · {province}")
+        info, metric = st.columns([1.35, 1], gap="medium")
+        with info:
+            st.html('<h2 class="ta-section-title">Thông tin cơ bản</h2>')
+            facts = [("Khu vực", AREAS.get(row.get("area"), row.get("area") or "Chưa rõ")),
+                     ("Tỉnh / thành", province),
+                     ("Địa chỉ", row.get("address") or "Chưa có địa chỉ chi tiết")]
             if kind == "hotel":
                 facts.append(("Đánh giá", rating_text(row)))
             else:
-                facts.extend([("Loại hình", CATEGORIES.get(row["category"], row["category"]) or "Chưa có dữ liệu"),
-                              ("Tình trạng phí", FEES.get(row["fee_status"], "Chưa rõ"))])
+                facts.extend([("Loại hình", CATEGORIES.get(row.get("category"), row.get("category")) or "Chưa có dữ liệu"),
+                              ("Tình trạng phí", FEES.get(row.get("fee_status"), "Chưa rõ"))])
             details(facts)
         with metric:
             if kind == "hotel":
                 title = "Đánh giá lịch sử"
                 score = rating_text(row).split(" · ")[0].replace("/", " / ")
-                reviews = f"{int(row['review_count'])} lượt" if pd.notna(row["review_count"]) else ""
-                context = " · ".join(v for v in (reviews, row["rating_source"], row["rating_period"]) if v)
+                rev = pd.to_numeric(row.get("review_count"), errors="coerce")
+                reviews = f"{int(rev)} lượt" if pd.notna(rev) else ""
+                context = " · ".join(v for v in (reviews, row.get("rating_source"), row.get("rating_period")) if v)
                 foot = "Giá phòng · " + price_text(row)
             else:
                 title, score = "Giá tham quan", price_text(row)
-                context = row["price_conditions"] or "Chưa có điều kiện giá được xác minh."
-                foot = FEES.get(row["fee_status"], "Chưa rõ tình trạng phí")
+                context = row.get("price_conditions") or "Chưa có điều kiện giá được xác minh."
+                foot = FEES.get(row.get("fee_status"), "Chưa rõ tình trạng phí")
             st.html(f'<section class="ta-metric"><span class="ta-overline">{title.upper()}</span>'
                     f'<h2>{escape(score)}</h2><p>{escape(context)}</p><small>{escape(foot)}</small></section>')
-            has_coords = pd.notna(row.get("latitude")) and pd.notna(row.get("longitude"))
+            has_coords = bool(
+                pd.notna(pd.to_numeric(row.get("latitude"), errors="coerce"))
+                and pd.notna(pd.to_numeric(row.get("longitude"), errors="coerce"))
+            )
             with st.container(horizontal=True):
                 if st.button("So sánh mẫu", type="primary"):
                     from .compare import add_to_compare
@@ -310,13 +324,13 @@ def public_place(service):
                 st.button(
                     "Xem trên bản đồ",
                     disabled=not has_coords,
-                    help=None if has_coords else "Địa điểm này chưa có tọa độ xác minh.",
+                    help="" if has_coords else "Địa điểm này chưa có tọa độ xác minh.",
                     on_click=lambda: st.session_state.update(map_selected_id=row["place_id"], screen="map"),
                 )
                 st.button("Về danh sách", on_click=go, args=("catalog",))
-            st.caption("Mô tả · " + (row["description"] or "Chưa có dữ liệu"))
-        query = ", ".join(v for v in (row["name"], row["address"], row["province"]) if v)
+            st.caption("Mô tả · " + (row.get("description") or "Chưa có dữ liệu"))
+        query = ", ".join(v for v in (row["name"], row.get("address"), province) if v)
         st.link_button("Google Maps", "https://www.google.com/maps/search/?" + urlencode({"api": 1, "query": query}))
-        collected = pd.to_datetime(row["collected_at"], errors="coerce", utc=True)
-        source = row["source_name"] or "Chưa có dữ liệu"
-        st.caption(f"Nguồn · {source}" + (collected.strftime(" · Thu thập %d/%m/%Y") if pd.notna(collected) else ""))
+        collected = pd.to_datetime(row.get("collected_at"), errors="coerce", utc=True)
+        source = row.get("source_name") or "Chưa có dữ liệu"
+        st.caption(f"Nguồn · {source}" + (f" · Thu thập {collected.strftime('%d/%m/%Y')}" if pd.notna(collected) else ""))

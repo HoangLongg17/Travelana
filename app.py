@@ -16,7 +16,7 @@ def main():
     st.set_page_config(page_title="Vietnam Travel Analytics", layout="wide")
     styles()
     token = st.session_state.get("id_token")
-    start_screen = "admin_manage" if st.query_params.get("page") == "admin" else "overview"
+    start_screen = "admin_manage" if st.query_params.get("page") == "admin" else "catalog"
     screen = st.session_state.get("screen", start_screen)
     topbar(screen, bool(token))
     try:
