@@ -57,8 +57,4 @@ Nhật ký Firestore ngày 03/12/2026 ghi nhận nhập và đối chiếu thàn
 
 `config/seed_approval.json` lưu phê duyệt do thành viên A xác nhận, giới hạn đúng SHA-256 của hai JSON RC5 và project nêu trên. `technical_ready` và `seed_ready` là trạng thái gói ngoại tuyến; không thay cho Firebase Security Rules, IAM hay xác nhận đã ghi cloud. Không dùng phê duyệt cũ cho hash mới. `quality_report.json` và `manifest.json` được tái tạo tự động; không sửa hash bằng tay.
 
-Không cấp thêm quyền CSV công khai hay refresh API qua seed approval. [Cấu hình quyền nguồn](config/source_permissions.json) hiện giữ chính sách xuất theo từng nguồn (`osm`, `vihorec`, `dn_47_2026`), lọc/chặn trường hoặc dòng không được phép; không cho phép xuất toàn bộ dataset. Quyền refresh API vẫn rỗng. Chính sách theo nguồn này không phải xác nhận quyền công bố toàn bộ RC5. Tuân thủ attribution/share-alike OSM, ViHoRec phi thương mại theo công bố nguồn và rà soát quyền của nguồn gốc trước khi công bố.
-
 Kết quả 69/69 và 101/101 ở trên là minh chứng lịch sử v3.2.2, không phải kết quả kiểm thử mới. Chạy lại toàn bộ unittest và `verify_part_a.py` cho bản phê duyệt RC5; kiểm thử tích hợp Firestore/Streamlit và nghiệm thu cùng B/C vẫn tách riêng.
-
-Tài liệu căn cứ của nhóm gồm [bảng phân công](https://docs.google.com/document/d/1QSYZlApXxwbXZYpxuek1s-roba14pjwwZGSw91w4tXQ/edit), [Mini-SRS v1.4](https://docs.google.com/document/d/1VYqtSgAWDEcGT89S66eu2RkMt4Lko561OvwXhMyvXXE/edit) và [KTHT v1.3](https://docs.google.com/document/d/1SCgwgCVo-YRFfPr2B5vbuDMX5JFhKvE1gc1nucR-KsU/edit).
